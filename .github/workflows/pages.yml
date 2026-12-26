@@ -1,0 +1,44 @@
+# Builds the site from the plugins' repositories and puts it on GitHub Pages.
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *" # takes over new README texts
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  site:
+    if: vars.PAGES == 'on' # set this variable once this repository and those switched on in src/plugins.mjs are public
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        continue-on-error: true # one that is off may still be private; the build stops when one that is on is missing
+        with:
+          repository: wizards-hq/pi-roam-wizards-apps
+          path: sources/pi-roam-wizards-apps
+      - uses: actions/checkout@v7
+        continue-on-error: true # one that is off may still be private; the build stops when one that is on is missing
+        with:
+          repository: wizards-hq/pi-roam-connections
+          path: sources/pi-roam-connections
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v5

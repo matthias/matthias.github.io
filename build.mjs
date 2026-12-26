@@ -1,0 +1,340 @@
+// Writes the site to `dist`: a folder for each repository, complete in itself, with its page and one for each plugin
+// made from its README. The repositories are read from `sources` (GitHub Actions) or from beside this one (at home).
+
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, posix } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Marked } from "marked";
+import { icon } from "./src/icons.mjs";
+import { DRIVE, GMAIL } from "./src/logos.mjs";
+import { ON, PAGES, prompt, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
+
+const ROOT = fileURLToPath(new URL("./", import.meta.url));
+const DIST = join(ROOT, "dist");
+const read = (...path) => readFileSync(join(...path), "utf8");
+const json = (...path) => JSON.parse(read(...path));
+const esc = (text) =>
+	String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/** A page with what its repository says about it and its plugins. */
+function described(page) {
+	const at = [join(ROOT, "sources", page.slug), join(ROOT, "..", page.folder)].find(existsSync);
+	if (at === undefined) throw new Error(`No checkout of ${page.slug}`);
+	const manifest = json(at, "package.json");
+	const github = `${page.owner}/${page.slug}`;
+	const url = `https://github.com/${github}`;
+	const pi = manifest.peerDependencies["@earendil-works/pi-roam"].replace(/^\^(\d+\.\d+).*$/, "$1");
+	const plugin = (one) => {
+		const readme = one.readme ?? `${one.folder}/README.md`;
+		// Without the title, and the package's name, which stands beside the text.
+		const rest = read(at, readme)
+			.trim()
+			.split(/\n{2,}/)
+			.slice(1)
+			.filter((part) => !part.startsWith("The package is "));
+		const first = rest[0].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
+		const own = one.folder === "" || one.readme ? {} : json(at, one.folder, "plugin.json");
+		return {
+			...one,
+			version: own.version ?? manifest.version,
+			text: one.text ?? first,
+			licence: one.licence ?? "MIT",
+			// The first paragraph, or this site's own words, stand above the README's text.
+			body: rest.slice(1).join("\n\n"),
+			readme,
+			source: `${url}${one.folder === "" ? "" : `/tree/main/${one.folder}`}`,
+		};
+	};
+	return { ...page, at, github, url, pi, topics: page.topics.map((topic) => ({ ...topic, plugins: topic.plugins.map(plugin) })) };
+}
+const pages = PAGES.filter((page) => ON[page.id]).map(described);
+const pluginsOf = (page) => page.topics.flatMap((topic) => topic.plugins.map((plugin) => ({ ...plugin, topic })));
+
+const command = (name) => `pi-roam plugin install npm:${name}`;
+const copyable = (text, label, kind = "") =>
+	`<div class="command${kind}"><code tabindex="0">${esc(text)}</code><button type="button" data-copy="${esc(text)}" aria-label="${esc(label)}">Copy</button></div>`;
+/** Stands in place of the ways to install until a repository is out. */
+const LATER = "Not released yet. You can look around, and install it here once it is out.";
+const SOON = `<p class="soon">${LATER}</p>`;
+/** Links to code and packages that aren't out lead nowhere: their text stays. */
+const reachable = (html) =>
+	PAGES.filter((page) => !RELEASED[page.id]).reduce((all, page) => {
+		const packages = page.topics.flatMap((topic) => topic.plugins.map((plugin) => plugin.package)).concat(page.start.package);
+		const to = [`github\\.com/${page.owner}/${page.slug}`, ...packages.map((name) => `www\\.npmjs\\.com/package/${name}`)].join("|");
+		return all.replace(new RegExp(`<a [^>]*href="https://(?:${to})(?:[/#?][^"]*)?"[^>]*>([\\s\\S]*?)</a>`, "g"), "$1");
+	}, html);
+
+/** The ways to install a package: a line to copy in each tab. Radio buttons, so they work without a script. */
+function tabs(name, needs) {
+	const ways = [
+		["Prompt", prompt(name, needs?.package), "Paste it into a chat in Pi."],
+		["Plugins page", `npm:${name}`, "In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it."],
+		["Terminal", command(name), "Needs the <code>pi-roam</code> command, which the Mac app alone doesn’t add."],
+	];
+	return `<fieldset class="tabs"><legend>Ways to install</legend>
+${ways.map(([way], i) => `<label><input type="radio" name="way"${i === 0 ? " checked" : ""}>${way}</label>`).join("\n")}
+${ways.map(([way, text, hint]) => `<div class="panel">${copyable(text, `Copy: ${way}`)}<p>${hint}</p></div>`).join("\n")}
+</fieldset>`;
+}
+/** `up` leads to the folder of the page's repository. */
+const shot = (pic, up) =>
+	`<picture>${pic.phone ? `<source media="(max-width: 640px)" srcset="${up}shots/m-${pic.name}.webp" width="${pic.phone[0]}" height="${pic.phone[1]}">` : ""}<img src="${up}shots/${pic.phone ? "d-" : ""}${pic.name}.webp" width="${pic.width}" height="${pic.height}" alt="${esc(pic.alt)}" loading="lazy"></picture>`;
+/** One of our figures in a square of `size` pixels; `src/figures.tsx` makes it move. */
+const figure = (kind, size) =>
+	`<span class="figure" data-figure="${kind}" style="--size: ${size}px" aria-hidden="true"><img src="./figures/${kind}.webp" width="${size}" height="${size}" alt=""></span>`;
+/** The READMEs still say app for what Pi Roam calls a plugin; code stays as it is. In Connections an app is one of Google's. */
+const plugins = (page, text) => (page.id === "connections" ? text : text.replace(/(`+)[\s\S]*?\1|\b(an )?(A|a)pp(s?)\b/g, (all, code, an, a, many) => (code ? all : `${an ? "a " : ""}${a === "A" ? "P" : "p"}lugin${many}`)));
+
+/** What a README says that isn't for this site, and what stands there instead. */
+const INSTEAD = [
+	[/ for example, and all of them without Setup as `npm:@wizards\/pi-roam-apps`\./g, " for example."],
+	[/, agents and \w+$/gm, " and agents"],
+	[/who: "\w+", id: \w+,/g, 'who: "server", id: "",'],
+];
+const quiet = (text) => INSTEAD.reduce((all, [said, instead]) => all.replace(said, instead), text);
+
+/** Our words with links to the other pages: `{apps}`. */
+const linked = (text) => text.replace(/\{(\w+)\}/g, (_, id) => `../${pages.find((page) => page.id === id).slug}/`);
+
+/** README text as HTML; its links lead to the file on GitHub, commands can be copied. */
+function html(plugin, page, needs) {
+	const base = posix.dirname(plugin.readme);
+	const marked = new Marked({
+		renderer: {
+			link({ href, tokens }) {
+				const to = /^(?:https?:|#)/.test(href) ? href : `${page.url}/blob/main/${posix.join(base, href)}`;
+				return `<a href="${esc(to)}">${this.parser.parseInline(tokens)}</a>`;
+			},
+			code({ text, lang }) {
+				// The ways to install it stand above the README.
+				if (/^pi-roam plugin install npm:\S+$/.test(text)) return "";
+				if (lang === "bash") return copyable(text, "Copy the command", " terminal");
+				return `<pre tabindex="0"><code>${esc(text)}</code></pre>`;
+			},
+		},
+	});
+	return marked.parse(plugins(page, quiet(plugin.body).replace(/^.*install both:$/m, "")));
+}
+
+/** What chats and social networks show for a link: a picture of the repository's plugins. They need its whole address. */
+const shared = (page, path) => `<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${page.slug}/${path}">
+<meta property="og:image" content="${SITE}${page.slug}/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(page.preview)}">
+<meta name="twitter:card" content="summary_large_image">`;
+
+/** `up` leads to the folder of the page's repository, `current` says whether this is its own page. */
+function frame({ page, title, description, path, up, current, body }) {
+	const to = (other) => (other === page ? up : `${up}../${other.slug}/`);
+	return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${page.slug}/${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${shared(page, path)}
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${up}site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="${to(pages[0])}" aria-label="wizards"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>wizards</span></a>
+<nav aria-label="Site">
+${pages.map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.name)}</a>`).join("\n")}
+${RELEASED[page.id] ? `<a class="github" href="${page.url}">GitHub</a>` : ""}
+</nav>
+</div></header>
+${body}
+<footer class="foot"><div class="wrap">
+<ul>
+${pages.map((one) => `<li><a href="${to(one)}">${esc(one.name)}</a></li>`).join("\n")}
+</ul>
+<p>Pi and Pi Roam are made by <a href="${ROAM}">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="${up}copy.js" defer></script>
+${body.includes('class="slides"') ? `<script src="${up}slides.js" defer></script>\n` : ""}${current ? `<script src="${up}figures.js" defer></script>\n` : ""}</body>
+</html>
+`;
+}
+
+const row = (plugin, needs, page) => `<li>
+${icon(plugin.id, 64)}
+<div class="what"><h3><a href="${plugin.id}/">${esc(plugin.name)}</a></h3>
+<p>${esc(plugin.text)}</p></div>
+${RELEASED[page.id] ? `<button type="button" class="ask" data-copy="${esc(prompt(plugin.package, needs?.package))}" aria-label="Copy the prompt that installs ${esc(plugin.name)}">Copy the prompt</button>` : ""}
+</li>`;
+
+/** Pictures side by side that tell one story. */
+const show = ({ name, text, pictures }, id) => `<section class="show" aria-labelledby="${id}-show">
+<h3 id="${id}-show">${esc(name)}</h3>
+<p>${esc(text)}</p>
+<div class="pair" style="--ratio: ${pictures.map((pic) => `${(pic.width / pic.height).toFixed(3)}fr`).join(" ")}">
+${pictures.map((pic) => `<figure>${shot(pic, "./")}<figcaption>${esc(pic.says)}</figcaption></figure>`).join("\n")}
+</div>
+</section>`;
+
+/** What a page has inside, shown on its card on the other pages. */
+const INSIDE = {
+	apps: () => ["contacts", "offers", "invoices", "projects", "tasks", "time", "knowledge"].map((id) => icon(id, 40)).join(""),
+	connections: (page) =>
+		[GMAIL, DRIVE, ...["notion", "linear", "canva", "monday-icon"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
+};
+/** As a picture of its own, so its ids and styles stay in it. */
+const logo = (page, name) =>
+	`<img src="data:image/svg+xml;base64,${readFileSync(join(page.at, `plugins/connections/web/logos/${name}.svg`)).toString("base64")}" width="24" height="24" alt="">`;
+
+/** Pictures side by side: swiped, or chosen by their names; `src/slides.js` adds the arrows. */
+const slides = ({ id, name, slides }) => `<div class="slides" role="group" aria-label="${esc(name)} in pictures">
+<ul class="names">
+${slides.map((slide, i) => `<li><a href="#${id}-${i + 1}"${i === 0 ? ' aria-current="true"' : ""}>${esc(slide.name)}</a></li>`).join("\n")}
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+${slides.map((slide, i) => `<figure id="${id}-${i + 1}">${shot(slide.picture, "./")}<figcaption>${esc(slide.text)}</figcaption></figure>`).join("\n")}
+</div>
+</div>`;
+
+function start(page) {
+	const { package: id, name, more, last } = page.start;
+	return `<section class="start" id="start" aria-labelledby="start-name"><div class="wrap">
+<h2 id="start-name">Get started</h2>
+<ol>
+<li><h3><a href="${ROAM}">Get Pi Roam</a></h3>
+<p>You need version ${page.pi} or newer. If you have it, go on with step 2.</p></li>
+<li><h3>${esc(name)}</h3>
+${tabs(id)}</li>
+<li><h3>${esc(last.name)}</h3>
+<p>${last.text}</p></li>
+</ol>
+${more ? `<p class="note">${linked(more)}</p>` : ""}
+</div></section>`;
+}
+
+function home(page) {
+	const others = pages.filter((one) => one !== page);
+	return frame({
+		page,
+		title: `${page.name}${page.headline.includes("Pi Roam") ? "" : " for Pi Roam"}: ${page.headline}`,
+		description: page.short,
+		path: "",
+		up: "./",
+		current: true,
+		body: `<main>
+<section class="intro"><div class="wrap">
+<div class="words">
+<h1>${esc(page.headline)}</h1>
+<p>${esc(page.lead)}</p>
+${page.note || !RELEASED[page.id] ? `<p class="testing">${esc(RELEASED[page.id] ? page.note : LATER)}</p>` : ""}
+</div>
+<div class="figures">${page.figures.map(([kind, size]) => figure(kind, size)).join("")}</div>
+</div></section>
+${RELEASED[page.id] ? start(page) : ""}
+<div class="wrap list" id="plugins">
+${page.topics
+	.map(
+		(topic) => `<section class="topic" id="${topic.id}" aria-labelledby="${topic.id}-name">
+<div class="title"><h2 id="${topic.id}-name">${esc(topic.name)}</h2>
+<p>${esc(topic.text)}</p></div>
+<div class="body">
+${topic.slides ? slides(topic) : ""}
+${topic.plugins.length ? `<ul class="rows">
+${topic.plugins.map((plugin) => row(plugin, pluginsOf(page).find((one) => one.id === plugin.needs), page)).join("\n")}
+</ul>` : ""}
+</div>
+</section>`,
+	)
+	.join("\n")}
+${page.show ? show(page.show, page.id) : ""}
+${RELEASED[page.id] ? `<p class="about code">The code is on GitHub in <a href="${page.url}">${esc(page.github)}</a>. Questions and bugs go to the <a href="${page.url}/issues">issues</a> there.</p>` : ""}
+</div>
+<section class="wrap more" aria-labelledby="more-name">
+<h2 id="more-name">More for your Pi</h2>
+<ul>
+${others.map((one) => `<li><a href="../${one.slug}/">${figure(one.figures.at(-1)[0], 130)}<h3>${esc(one.name)}</h3><p>${esc(one.short)}${RELEASED[one.id] ? "" : " Not released yet."}</p><span class="inside" aria-hidden="true">${INSIDE[one.id](one)}</span></a></li>`).join("\n")}
+</ul>
+</section>
+</main>`,
+	});
+}
+
+function detail(plugin, page) {
+	const { picture: pic } = plugin;
+	const all = pluginsOf(page);
+	const beside = (plugin.topic.plugins.length > 1 ? plugin.topic.plugins : all).filter((other) => other.id !== plugin.id);
+	const needs = all.find((one) => one.id === plugin.needs);
+	return frame({
+		page,
+		title: `${plugin.name} for Pi Roam`,
+		description: plugin.text,
+		path: `${plugin.id}/`,
+		up: "../",
+		current: false,
+		body: `<main class="wrap plugin">
+<p class="back"><a href="../${page.topics.length > 1 ? `#${plugin.topic.id}` : ""}">${esc(page.topics.length > 1 ? `${page.name}: ${plugin.topic.name}` : `All about ${page.name}`)}</a></p>
+<div class="head">${icon(plugin.id, 104)}<div><h1>${esc(plugin.name)}</h1>
+<p class="says">${esc(plugin.text)}</p></div></div>
+<div class="sides">
+<article class="prose">
+${pic ? shot(pic, "../") : ""}
+${plugin.second ? shot(plugin.second, "../") : ""}
+${plugin.ask ? `<h2>Ask an agent, for example</h2>\n${copyable(plugin.ask, "Copy the request", " request")}` : ""}
+<h2 id="install">Install</h2>
+${RELEASED[page.id] ? tabs(plugin.package, needs) : SOON}
+${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so install that first.</p>` : ""}
+${html(plugin, page, needs)}
+</article>
+<aside aria-label="Facts"><dl>
+<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>
+<div><dt>Version</dt><dd>${esc(plugin.version)}</dd></div>
+<div><dt>Needs</dt><dd>Pi Roam ${esc(page.pi)} or newer${needs ? ` and <a href="../${needs.id}/">${esc(needs.name)}</a>` : ""}</dd></div>
+<div><dt>Licence</dt><dd>${esc(plugin.licence)}</dd></div>
+${RELEASED[page.id] ? `<div><dt>Code</dt><dd><a href="${plugin.source}">${esc(page.github)}</a></dd></div>` : ""}
+${beside.length ? `<div><dt>See also</dt><dd>${beside.map((other) => `<a href="../${other.id}/">${esc(other.name)}</a>`).join("<br>")}</dd></div>` : ""}
+</dl></aside>
+</div>
+</main>`,
+	});
+}
+
+rmSync(DIST, { recursive: true, force: true });
+for (const page of pages) {
+	const to = join(DIST, page.slug);
+	const files = new Map([["index.html", home(page)]]);
+	for (const plugin of pluginsOf(page)) files.set(`${plugin.id}/index.html`, detail(plugin, page));
+	mkdirSync(join(to, "fonts"), { recursive: true });
+	for (const [name, text] of files) {
+		// What an off repository is called must not be read anywhere: say it differently above, or in `INSTEAD`.
+		const words = text.replace(/<a class="brand"[\s\S]*?<\/a>/, "").replace(/<script[\s\S]*?<\/script>|<[^>]+>/g, " ").replace(/@?wizards[-/.][\w/.-]+|[\w-]+-wizards[\w/.-]*/g, "");
+		for (const off of PAGES.filter((one) => !ON[one.id])) {
+			const found = words.match(new RegExp(`.{0,60}\\b${off.name.slice(0, -1)}s?\\b.{0,60}`, "i"));
+			if (found || text.includes(`/${off.slug}/`)) throw new Error(`${page.slug}/${name} mentions ${off.name}: ${found?.[0]}`);
+		}
+		mkdirSync(join(to, posix.dirname(name)), { recursive: true });
+		writeFileSync(join(to, name), reachable(text));
+	}
+	// Only the pictures this repository's pages show.
+	const used = new Set([...files.values()].flatMap((text) => text.match(/(?:shots|figures)\/[\w-]+\.webp/g) ?? []));
+	for (const file of [...used, "favicon.svg"]) cpSync(join(ROOT, "assets", file), join(to, file));
+	cpSync(join(ROOT, `assets/previews/${page.id}.jpg`), join(to, "preview.jpg"));
+	for (const file of ["site.css", "copy.js", "slides.js"]) cpSync(join(ROOT, "src", file), join(to, file));
+	cpSync(join(ROOT, ".cache/figures.js"), join(to, "figures.js"));
+	for (const font of ["geist", "space-grotesk"])
+		cpSync(
+			join(ROOT, `node_modules/@fontsource-variable/${font}/files/${font}-latin-wght-normal.woff2`),
+			join(to, `fonts/${font}.woff2`),
+		);
+	console.log(`${page.slug}: ${files.size - 1} plugins`);
+}
+// The bare address leads to the first page.
+writeFileSync(
+	join(DIST, "index.html"),
+	`<!doctype html>\n<meta charset="utf-8">\n<title>wizards</title>\n<meta property="og:title" content="${esc(pages[0].headline)}">\n<meta property="og:description" content="${esc(pages[0].short)}">\n${shared(pages[0], "")}\n<meta http-equiv="refresh" content="0; url=./${pages[0].slug}/">\n<a href="./${pages[0].slug}/">${esc(pages[0].headline)}</a>\n`,
+);
+// GitHub Pages serves the files as they are.
+writeFileSync(join(DIST, ".nojekyll"), "");

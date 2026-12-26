@@ -1,0 +1,22 @@
+{
+	"name": "wizards-hq-site",
+	"version": "0.1.0",
+	"private": true,
+	"description": "The list of our plugins for Pi Roam, made from their repositories.",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "vite build --logLevel warn && node build.mjs"
+	},
+	"dependencies": {
+		"@fontsource-variable/geist": "^5.2.8",
+		"@fontsource-variable/space-grotesk": "^5.2.10",
+		"marked": "^18.0.0",
+		"preact": "^11.3.0"
+	},
+	"devDependencies": {
+		"vite": "^8.4.6"
+	}
+}
