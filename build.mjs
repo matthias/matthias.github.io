@@ -113,7 +113,9 @@ function html(plugin, page, needs) {
 			},
 		},
 	});
-	return marked.parse(plugins(page, quiet(plugin.body).replace(/^.*install both:$/m, "")));
+	const body = quiet(plugin.body).replace(/^.*install both:$/m, "");
+	// Nobody should install by a name before the package is on npm.
+	return marked.parse(plugins(page, RELEASED[page.id] ? body : body.replace(/, `npm:\S+` for example\./g, ".")));
 }
 
 /** What chats and social networks show for a link: a picture of the repository's plugins. They need its whole address. */
@@ -290,7 +292,7 @@ ${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so inst
 ${html(plugin, page, needs)}
 </article>
 <aside aria-label="Facts"><dl>
-<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>
+${RELEASED[page.id] ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
 <div><dt>Version</dt><dd>${esc(plugin.version)}</dd></div>
 <div><dt>Needs</dt><dd>Pi Roam ${esc(page.pi)} or newer${needs ? ` and <a href="../${needs.id}/">${esc(needs.name)}</a>` : ""}</dd></div>
 <div><dt>Licence</dt><dd>${esc(plugin.licence)}</dd></div>
