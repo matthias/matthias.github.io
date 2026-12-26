@@ -88,6 +88,7 @@ const plugins = (page, text) => (page.id === "connections" ? text : text.replace
 /** What a README says that isn't for this site, and what stands there instead. */
 const INSTEAD = [
 	[/ for example, and all of them without Setup as `npm:@wizards\/pi-roam-apps`\./g, " for example."],
+	[/@wizards\//g, "@getwizards/"], // our packages' new name; the READMEs still say the old one
 	[/, agents and \w+$/gm, " and agents"],
 	[/who: "\w+", id: \w+,/g, 'who: "server", id: "",'],
 ];

@@ -24,12 +24,12 @@ jobs:
       - uses: actions/checkout@v7
         continue-on-error: true # one that is off may still be private; the build stops when one that is on is missing
         with:
-          repository: wizards-hq/pi-roam-wizards-apps
+          repository: matthias/pi-roam-wizards-apps
           path: sources/pi-roam-wizards-apps
       - uses: actions/checkout@v7
         continue-on-error: true # one that is off may still be private; the build stops when one that is on is missing
         with:
-          repository: wizards-hq/pi-roam-connections
+          repository: getwizards/pi-roam-connections
           path: sources/pi-roam-connections
       - uses: actions/setup-node@v7
         with:
