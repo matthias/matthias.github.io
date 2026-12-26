@@ -10,10 +10,10 @@ export const ROAM = "https://pi.dev/roam";
 export const ON = { apps: true, connections: true };
 
 /**
- * Which repositories people can get: public, and their packages on npm. The page of one that isn't out says so, and has
+ * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: false, connections: false };
+export const RELEASED = { apps: false, connections: true };
 
 /** What a person pastes into a chat in Pi, so an agent installs a plugin. */
 export const prompt = (name, needs) =>
@@ -257,15 +257,16 @@ export const PAGES = [
 		name: "Connections",
 		short: "Gmail, Google Drive and other services for your agents.",
 		slug: "pi-roam-connections",
-		owner: "getwizards",
+		owner: "matthias",
 		folder: "wizards-google",
 		headline: "Connect your mail and files",
 		preview: "Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.",
 		lead: "With Connections, Pi’s agents can work with Gmail, Google Drive, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
-		note: "Connections is still in testing.",
+		note: "This is an early version. gSales, LinkedIn and X have only been tested against simulated services so far, not with real accounts.",
 		figures: [["round", 220], ["sprout", 180]],
 		start: {
 			package: "@getwizards/pi-roam-connections",
+			git: "git:github.com/matthias/pi-roam-connections@plugin", // until the package is on npm
 			name: "Install Connections",
 			last: {
 				name: "Connect a service",

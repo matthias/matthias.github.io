@@ -76,6 +76,12 @@ ${ways.map(([way], i) => `<label><input type="radio" name="way"${i === 0 ? " che
 ${ways.map(([way, text, hint]) => `<div class="panel">${copyable(text, `Copy: ${way}`)}<p>${hint}</p></div>`).join("\n")}
 </fieldset>`;
 }
+/** The way to install from GitHub, for a page whose package isn't on npm. */
+const address = (git) => `<div class="tabs one"><div class="panel">${copyable(git, "Copy the address")}
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div></div>`;
+/** The ways to install a plugin of a page. */
+const ways = (page, name, needs) => (page.start.git ? address(page.start.git) : tabs(name, needs));
 /** `up` leads to the folder of the page's repository. */
 const shot = (pic, up) =>
 	`<picture>${pic.phone ? `<source media="(max-width: 640px)" srcset="${up}shots/m-${pic.name}.webp" width="${pic.phone[0]}" height="${pic.phone[1]}">` : ""}<img src="${up}shots/${pic.phone ? "d-" : ""}${pic.name}.webp" width="${pic.width}" height="${pic.height}" alt="${esc(pic.alt)}" loading="lazy"></picture>`;
@@ -88,7 +94,10 @@ const plugins = (page, text) => (page.id === "connections" ? text : text.replace
 /** What a README says that isn't for this site, and what stands there instead. */
 const INSTEAD = [
 	[/ for example, and all of them without Setup as `npm:@getwizards\/pi-roam-apps`\./g, " for example."],
-	[/@wizards\//g, "@getwizards/"], // our packages' new name; the README of Connections still says the old one
+	// The ways to install stand above the README.
+	[/^It needs Pi Roam [\d.]+ or newer\.\n+/gm, ""],
+	[/^\*\*In the Mac app\*\*.*\n+/gm, ""],
+	[/^\*\*With npm\b.*\n+/gm, ""],
 	[/, agents and \w+$/gm, " and agents"],
 	[/who: "\w+", id: \w+,/g, 'who: "server", id: "",'],
 ];
@@ -171,7 +180,7 @@ const row = (plugin, needs, page) => `<li>
 ${icon(plugin.id, 64)}
 <div class="what"><h3><a href="${plugin.id}/">${esc(plugin.name)}</a></h3>
 <p>${esc(plugin.text)}</p></div>
-${RELEASED[page.id] ? `<button type="button" class="ask" data-copy="${esc(prompt(plugin.package, needs?.package))}" aria-label="Copy the prompt that installs ${esc(plugin.name)}">Copy the prompt</button>` : ""}
+${RELEASED[page.id] && !page.start.git ? `<button type="button" class="ask" data-copy="${esc(prompt(plugin.package, needs?.package))}" aria-label="Copy the prompt that installs ${esc(plugin.name)}">Copy the prompt</button>` : ""}
 </li>`;
 
 /** Pictures side by side that tell one story. */
@@ -211,7 +220,7 @@ function start(page) {
 <li><h3><a href="${ROAM}">Get Pi Roam</a></h3>
 <p>You need version ${page.pi} or newer. If you have it, go on with step 2.</p></li>
 <li><h3>${esc(name)}</h3>
-${tabs(id)}</li>
+${ways(page, id)}</li>
 <li><h3>${esc(last.name)}</h3>
 <p>${last.text}</p></li>
 </ol>
@@ -288,12 +297,12 @@ ${pic ? shot(pic, "../") : ""}
 ${plugin.second ? shot(plugin.second, "../") : ""}
 ${plugin.ask ? `<h2>Ask an agent, for example</h2>\n${copyable(plugin.ask, "Copy the request", " request")}` : ""}
 <h2 id="install">Install</h2>
-${RELEASED[page.id] ? tabs(plugin.package, needs) : SOON}
+${RELEASED[page.id] ? ways(page, plugin.package, needs) : SOON}
 ${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so install that first.</p>` : ""}
 ${html(plugin, page, needs)}
 </article>
 <aside aria-label="Facts"><dl>
-${RELEASED[page.id] ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
+${RELEASED[page.id] && !page.start.git ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
 <div><dt>Version</dt><dd>${esc(plugin.version)}</dd></div>
 <div><dt>Needs</dt><dd>Pi Roam ${esc(page.pi)} or newer${needs ? ` and <a href="../${needs.id}/">${esc(needs.name)}</a>` : ""}</dd></div>
 <div><dt>Licence</dt><dd>${esc(plugin.licence)}</dd></div>

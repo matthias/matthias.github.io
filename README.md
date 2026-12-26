@@ -16,7 +16,7 @@ npm run build
 
 This writes the site to `dist`, with a folder for each repository that is complete in itself. The plugins' repositories are read from `sources`, or from beside this one.
 
-`RELEASED` in `src/plugins.mjs` says for each repository whether people can get it: it is public, and its packages are on npm. Until then its page says so, and nothing links to its code or packages.
+`RELEASED` in `src/plugins.mjs` says for each repository whether people can get it: it is public, and has a way to install that was tried. Until then its page says so, and nothing links to its code or packages.
 
 GitHub can only build the site when every repository on it is public. Until then build it here, and `sh deploy.sh` puts `dist` on the branch `gh-pages`, which GitHub Pages serves. Later set the variable `PAGES` to `on` and let Pages build from the workflow.
 
