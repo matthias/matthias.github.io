@@ -13,7 +13,7 @@ export const ON = { apps: true, connections: true };
  * Which repositories people can get: public, and their packages on npm. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: false, connections: false };
+export const RELEASED = { apps: true, connections: false };
 
 /** What a person pastes into a chat in Pi, so an agent installs a plugin. */
 export const prompt = (name, needs) =>
