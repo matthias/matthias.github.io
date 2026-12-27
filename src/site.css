@@ -618,6 +618,34 @@ picture img {
 .prose pre code {
 	font: inherit;
 }
+.prose h3 {
+	margin-top: 26px;
+	font-size: 18px;
+}
+.prose > img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+.table {
+	overflow-x: auto;
+}
+.table table {
+	border-collapse: collapse;
+	font-size: 15px;
+}
+.table th,
+.table td {
+	padding: 10px 16px 10px 0;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+.table img {
+	min-width: 36px;
+}
 
 
 .plugin {

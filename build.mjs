@@ -23,7 +23,10 @@ function described(page) {
 	const manifest = json(at, "package.json");
 	const github = `${page.owner}/${page.slug}`;
 	const url = `https://github.com/${github}`;
-	const pi = manifest.peerDependencies["@earendil-works/pi-roam"].replace(/^\^(\d+\.\d+).*$/, "$1");
+	// The README's word counts: it can ask for more than the package does.
+	const pi =
+		read(at, "README.md").match(/^It needs \[?Pi Roam\b\S* (\d+\.\d+) or newer/m)?.[1] ??
+		manifest.peerDependencies["@earendil-works/pi-roam"].replace(/^\^(\d+\.\d+).*$/, "$1");
 	const plugin = (one) => {
 		const readme = one.readme ?? `${one.folder}/README.md`;
 		// Without the title, and the package's name, which stands beside the text.
@@ -72,7 +75,7 @@ ${copyable(folder, "Copy the folder")}
 <p>Keep the folder: Pi runs the plugins from there. Tested on a Mac with Apple silicon.</p>`;
 /** Without npm: a page with one plugin, from GitHub. */
 const address = (git) => `${copyable(git, "Copy the address")}
-<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it.</p>
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
 <p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p>`;
 /** The ways to install a plugin of a page. Radio buttons, so they work without a script. */
 const ways = ({ start }, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
@@ -95,7 +98,8 @@ const plugins = (page, text) => (page.id === "connections" ? text : text.replace
 const INSTEAD = [
 	[/ for example, and all of them without Setup as `npm:@getwizards\/pi-roam-apps`\./g, " for example."],
 	// The ways to install stand above the README.
-	[/^It needs Pi Roam [\d.]+ or newer\.\n+/gm, ""],
+	[/^It needs \[?Pi Roam\b\S* [\d.]+ or newer\.\n+/gm, ""],
+	[/^## Install\n+### Ask Pi\n[\s\S]*?(?=^This is an early version)/m, ""],
 	[/^\*\*In the Mac app\*\*.*\n+/gm, ""],
 	[/^\*\*With npm\b.*\n+/gm, ""],
 	// The download brings all of them, and then Setup is where one starts.
@@ -108,6 +112,16 @@ const quiet = (text) => INSTEAD.reduce((all, [said, instead]) => all.replace(sai
 /** Our words with links to the other pages: `{apps}`. */
 const linked = (text) => text.replace(/\{(\w+)\}/g, (_, id) => `../${pages.find((page) => page.id === id).slug}/`);
 
+/** Pictures a README shows, kept in its repository. They are copied beside the pages. */
+const PICTURES = ".github/readme/";
+function pictured(html, at) {
+	return html.replaceAll(/<img src="\.github\/readme\/([^"]+)"([^>]*)>/g, (_, file, rest) => {
+		if (!file.endsWith(".png")) return `<img src="../readme/${file}"${rest} loading="lazy">`;
+		const png = readFileSync(join(at, PICTURES, file));
+		return `<img src="../readme/${file}" width="${png.readUInt32BE(16)}" height="${png.readUInt32BE(20)}"${rest.replace(/ width="\d+"/, "")} loading="lazy">`;
+	});
+}
+
 /** README text as HTML; its links lead to the file on GitHub, commands can be copied. */
 function html(plugin, page, needs) {
 	const base = posix.dirname(plugin.readme);
@@ -116,6 +130,11 @@ function html(plugin, page, needs) {
 			link({ href, tokens }) {
 				const to = /^(?:https?:|#)/.test(href) ? href : `${page.url}/blob/main/${posix.join(base, href)}`;
 				return `<a href="${esc(to)}">${this.parser.parseInline(tokens)}</a>`;
+			},
+			heading({ tokens, depth, text }) {
+				// Only headings the text links to need a name.
+				const id = text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s/g, "-");
+				return `<h${depth}${body.includes(`](#${id})`) ? ` id="${id}"` : ""}>${this.parser.parseInline(tokens)}</h${depth}>\n`;
 			},
 			code({ text, lang }) {
 				// The ways to install it stand above the README.
@@ -127,7 +146,9 @@ function html(plugin, page, needs) {
 	});
 	const body = quiet(plugin.body).replace(/^.*install both:$/m, "");
 	// Nobody should install by a name before the package is on npm.
-	return marked.parse(plugins(page, RELEASED[page.id] ? body : body.replace(/, `npm:\S+` for example\./g, ".")));
+	return pictured(marked.parse(plugins(page, RELEASED[page.id] ? body : body.replace(/, `npm:\S+` for example\./g, "."))), page.at)
+		.replaceAll("<table>", '<div class="table" role="group" aria-label="Table" tabindex="0"><table>')
+		.replaceAll("</table>", "</table></div>");
 }
 
 /** What chats and social networks show for a link: a picture of the repository's plugins. They need its whole address. */
@@ -334,6 +355,7 @@ for (const page of pages) {
 	// Only the pictures this repository's pages show.
 	const used = new Set([...files.values()].flatMap((text) => text.match(/(?:shots|figures)\/[\w-]+\.webp/g) ?? []));
 	for (const file of [...used, "favicon.svg"]) cpSync(join(ROOT, "assets", file), join(to, file));
+	for (const [, file] of [...files.values()].join("").matchAll(/"\.\.\/readme\/([^"]+)"/g)) cpSync(join(page.at, PICTURES, file), join(to, "readme", file));
 	cpSync(join(ROOT, `assets/previews/${page.id}.jpg`), join(to, "preview.jpg"));
 	for (const file of ["site.css", "copy.js", "slides.js"]) cpSync(join(ROOT, "src", file), join(to, file));
 	cpSync(join(ROOT, ".cache/figures.js"), join(to, "figures.js"));
