@@ -250,6 +250,14 @@ ${more ? `<p class="note">${linked(more)}</p>` : ""}
 </div></section>`;
 }
 
+/** The site's other repositories, at the end of a page. */
+const more = (others) => `<section class="wrap more" aria-labelledby="more-name">
+<h2 id="more-name">More for your Pi</h2>
+<ul>
+${others.map((one) => `<li><a href="../${one.slug}/">${figure(one.figures.at(-1)[0], 130)}<h3>${esc(one.name)}</h3><p>${esc(one.short)}${RELEASED[one.id] ? "" : " Not released yet."}</p><span class="inside" aria-hidden="true">${INSIDE[one.id](one)}</span></a></li>`).join("\n")}
+</ul>
+</section>`;
+
 function home(page) {
 	const others = pages.filter((one) => one !== page);
 	return frame({
@@ -287,12 +295,7 @@ ${topic.plugins.map((plugin) => row(plugin)).join("\n")}
 ${page.show ? show(page.show, page.id) : ""}
 ${RELEASED[page.id] ? `<p class="about code">The code is on GitHub in <a href="${page.url}">${esc(page.github)}</a>. Questions and bugs go to the <a href="${page.url}/issues">issues</a> there.</p>` : ""}
 </div>
-<section class="wrap more" aria-labelledby="more-name">
-<h2 id="more-name">More for your Pi</h2>
-<ul>
-${others.map((one) => `<li><a href="../${one.slug}/">${figure(one.figures.at(-1)[0], 130)}<h3>${esc(one.name)}</h3><p>${esc(one.short)}${RELEASED[one.id] ? "" : " Not released yet."}</p><span class="inside" aria-hidden="true">${INSIDE[one.id](one)}</span></a></li>`).join("\n")}
-</ul>
-</section>
+${others.length ? more(others) : ""}
 </main>`,
 	});
 }

@@ -7,7 +7,7 @@ export const ROAM = "https://pi.dev/roam";
  * Which repositories the site shows. One that is off has no page, no entry in the menu and no card, and the others
  * don't mention it. Its page stays below, ready to be switched on.
  */
-export const ON = { apps: true, connections: true };
+export const ON = { apps: false, connections: true };
 
 /**
  * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
