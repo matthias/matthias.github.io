@@ -100,6 +100,10 @@ const INSTEAD = [
 	// The ways to install stand above the README.
 	[/^It needs \[?Pi Roam\b\S* [\d.]+ or newer\.\n+/gm, ""],
 	[/^## Install\n+### Ask Pi\n[\s\S]*?(?=^This is an early version)/m, ""],
+	// What was tested with which accounts is nothing for this site.
+	[/^\| \| Service \|.*\| Tested with \|\n(?:\|.*\n)+/gm, (table) => table.replace(/ [^|\n]+\|$/gm, "")],
+	[/^We haven't tried each of these\. /gm, ""],
+	[/^Whether Google lets private @gmail\.com accounts use its Chat server isn't tested yet\./gm, "Google may not let private @gmail.com accounts use its Chat server."],
 	[/^\*\*In the Mac app\*\*.*\n+/gm, ""],
 	[/^\*\*With npm\b.*\n+/gm, ""],
 	// The download brings all of them, and then Setup is where one starts.

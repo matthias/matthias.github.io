@@ -259,7 +259,7 @@ export const PAGES = [
 		headline: "Connect your mail and files",
 		preview: "Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.",
 		lead: "With Connections, Pi’s agents can work with Gmail, Google Drive, Google Calendar, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
-		note: "This is an early version. Google Docs, Sheets, Slides, Tasks, Contacts and Chat, and gSales, LinkedIn and X, have only been tested against simulated services so far, not with real accounts.",
+		note: "This is an early version. Feedback is welcome.",
 		figures: [["round", 220], ["sprout", 180]],
 		start: {
 			package: "@getwizards/pi-roam-connections",
