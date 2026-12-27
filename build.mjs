@@ -83,7 +83,7 @@ const ways = ({ start }, name) => `<fieldset class="tabs"><legend>Ways to instal
 <label><input type="radio" name="way">With npm</label>
 <div class="panel">${start.git ? address(start.git) : download(start.download)}</div>
 <div class="panel">${copyable(command(name), "Copy the command")}
-<p>Only where your Pi Roam has npm. The Mac app doesn’t.</p></div>
+<p>Only where your Pi Roam has npm. The Mac app doesn’t.</p>${start.npm ? `\n<p>${start.npm}</p>` : ""}</div>
 </fieldset>`;
 /** `up` leads to the folder of the page's repository. */
 const shot = (pic, up) =>

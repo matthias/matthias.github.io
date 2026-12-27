@@ -264,10 +264,12 @@ export const PAGES = [
 		start: {
 			package: "@getwizards/pi-roam-connections",
 			git: "git:github.com/matthias/pi-roam-connections@plugin",
+			// While npm is behind; take it out when the newest version is there.
+			npm: "npm still has version 0.1.0, without the button under a new chat and without Connections in Cmd+K. There, open Connections in your settings.",
 			name: "Install Connections",
 			last: {
 				name: "Connect a service",
-				text: "Open your settings in Pi and choose <strong>Connections</strong>. Press <strong>Connect</strong> beside a service, and say whether the account is only for you or for the team. For Gmail and Google Drive, Pi walks you through what Google needs the first time.",
+				text: "Press <strong>Connect Gmail, Drive and more</strong> under a new chat. Once something is connected, press Cmd+K and choose <strong>Connections</strong>. Then press <strong>Connect</strong> beside a service, and say whether the account is only for you or for the team. For Gmail and Google Drive, Pi walks you through what Google needs the first time.",
 			},
 		},
 		topics: [
