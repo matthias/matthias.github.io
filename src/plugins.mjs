@@ -264,8 +264,6 @@ export const PAGES = [
 		start: {
 			package: "@getwizards/pi-roam-connections",
 			git: "git:github.com/matthias/pi-roam-connections@plugin",
-			// While npm is behind; take it out when the newest version is there.
-			npm: "npm still has version 0.1.0, without the button under a new chat, Connections in Cmd+K, the shorter Google setup and Google services other than Gmail and Drive. There, open Connections in your settings.",
 			name: "Install Connections",
 			last: {
 				name: "Connect a service",
