@@ -487,20 +487,6 @@ picture img {
 	font: 500 14px/1 "Geist", sans-serif;
 	cursor: pointer;
 }
-.ask {
-	min-width: 156px;
-	min-height: 44px;
-	padding: 0 18px;
-	border: 0;
-	border-radius: 8px;
-	background: var(--field);
-	color: var(--link);
-	font: 500 15px/1 "Geist", sans-serif;
-	cursor: pointer;
-}
-.ask:hover {
-	text-decoration: underline;
-}
 /* One dark box: the names of the ways, and a line to copy. */
 .tabs {
 	color-scheme: dark;
@@ -783,10 +769,6 @@ aside dd {
 		align-self: start;
 		width: 60px;
 		height: 60px;
-	}
-	.rows .ask {
-		grid-column: 2;
-		justify-self: start;
 	}
 	.head {
 		display: block;

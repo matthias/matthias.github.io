@@ -13,11 +13,7 @@ export const ON = { apps: true, connections: true };
  * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: false, connections: true };
-
-/** What a person pastes into a chat in Pi, so an agent installs a plugin. */
-export const prompt = (name, needs) =>
-	`Install the plugin npm:${name} in this Pi with your plugin tool${needs ? `, and npm:${needs} first if it is missing` : ""}. Then tell me how to start.`;
+export const RELEASED = { apps: true, connections: true };
 
 const picture = (name, width, height, phone, alt) => ({ name, width, height, phone, alt });
 const ORGANIZATION = picture("organization", 1960, 1328, [860, 1240], "Organization in Pi, for Larkfield Studio, with its info, its brand, its pricing and its own data.");
@@ -50,18 +46,19 @@ export const PAGES = [
 		figures: [["oval", 170], ["drop", 260], ["bean", 190]],
 		start: {
 			package: "@getwizards/pi-roam-wizards-apps-setup",
+			download: { url: "https://github.com/matthias/pi-roam-wizards-apps/releases/latest/download/wizards-apps.tar.gz", folder: "~/wizards-apps" },
 			name: "Install the plugins",
 			last: {
 				name: "Set up your organization",
-				text: "Open the new tile <strong>Organization</strong> on Pi’s home page. Enter a name and choose your plugins. Then Setup reads your website and fills them in with what you choose.",
+				text: "Choose <strong>Set up your organization</strong> in the sidebar. Enter a name and choose your plugins. Then Setup reads your website and fills them in with what you choose.",
 			},
-			more: "Every plugin also runs on its own, so you can start with a single one from the list.",
+			more: "The download has all plugins. Turn off what you don’t need. To update them, download the folder again. Installing a single one needs a Pi Roam with npm.",
 		},
 		topics: [
 			{
 				id: "whole",
 				name: "Whole organization",
-				text: "Start here, and it brings the others along.",
+				text: "Start here. It sets up the others for you.",
 				plugins: [
 					{
 						id: "setup",

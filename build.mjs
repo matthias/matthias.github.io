@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { icon } from "./src/icons.mjs";
 import { DRIVE, GMAIL } from "./src/logos.mjs";
-import { ON, PAGES, prompt, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
+import { ON, PAGES, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
 
 const ROOT = fileURLToPath(new URL("./", import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -64,24 +64,24 @@ const reachable = (html) =>
 		return all.replace(new RegExp(`<a [^>]*href="https://(?:${to})(?:[/#?][^"]*)?"[^>]*>([\\s\\S]*?)</a>`, "g"), "$1");
 	}, html);
 
-/** The ways to install a package: a line to copy in each tab. Radio buttons, so they work without a script. */
-function tabs(name, needs) {
-	const ways = [
-		["Prompt", prompt(name, needs?.package), "Paste it into a chat in Pi."],
-		["Plugins page", `npm:${name}`, "In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it."],
-		["Terminal", command(name), "Needs the <code>pi-roam</code> command, which the Mac app alone doesn’t add."],
-	];
-	return `<fieldset class="tabs"><legend>Ways to install</legend>
-${ways.map(([way], i) => `<label><input type="radio" name="way"${i === 0 ? " checked" : ""}>${way}</label>`).join("\n")}
-${ways.map(([way, text, hint]) => `<div class="panel">${copyable(text, `Copy: ${way}`)}<p>${hint}</p></div>`).join("\n")}
+/** The ways to install a plugin: all at once from a download, or one from npm. Radio buttons, so they work without a script. */
+const tabs = ({ url, folder }, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>Mac</label>
+<label><input type="radio" name="way">With npm</label>
+<div class="panel"><p>Paste this into Terminal. It downloads all plugins into a folder.</p>
+${copyable(`curl -fL ${url} | tar xz -C ~`, "Copy the command for Terminal")}
+<p>Then in Pi, press Cmd+K, type “plugins”, choose Add plugin and paste the folder.</p>
+${copyable(folder, "Copy the folder")}
+<p>Keep the folder: Pi runs the plugins from there. Tested on a Mac with Apple silicon.</p></div>
+<div class="panel">${copyable(command(name), "Copy the command")}
+<p>Only where your Pi Roam has npm. The Mac app doesn’t.</p></div>
 </fieldset>`;
-}
 /** The way to install from GitHub, for a page whose package isn't on npm. */
 const address = (git) => `<div class="tabs one"><div class="panel">${copyable(git, "Copy the address")}
 <p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it.</p>
 <p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div></div>`;
 /** The ways to install a plugin of a page. */
-const ways = (page, name, needs) => (page.start.git ? address(page.start.git) : tabs(name, needs));
+const ways = ({ start: { git, download } }, name) => (git ? address(git) : tabs(download, name));
 /** `up` leads to the folder of the page's repository. */
 const shot = (pic, up) =>
 	`<picture>${pic.phone ? `<source media="(max-width: 640px)" srcset="${up}shots/m-${pic.name}.webp" width="${pic.phone[0]}" height="${pic.phone[1]}">` : ""}<img src="${up}shots/${pic.phone ? "d-" : ""}${pic.name}.webp" width="${pic.width}" height="${pic.height}" alt="${esc(pic.alt)}" loading="lazy"></picture>`;
@@ -98,6 +98,8 @@ const INSTEAD = [
 	[/^It needs Pi Roam [\d.]+ or newer\.\n+/gm, ""],
 	[/^\*\*In the Mac app\*\*.*\n+/gm, ""],
 	[/^\*\*With npm\b.*\n+/gm, ""],
+	// The download brings all of them, and then Setup is where one starts.
+	[/^Then choose \*\*Start with/gm, "With all plugins, choose **Set up your organization** in the sidebar. With this one alone, choose **Start with"],
 	[/, agents and \w+$/gm, " and agents"],
 	[/who: "\w+", id: \w+,/g, 'who: "server", id: "",'],
 ];
@@ -176,11 +178,10 @@ ${body.includes('class="slides"') ? `<script src="${up}slides.js" defer></script
 `;
 }
 
-const row = (plugin, needs, page) => `<li>
+const row = (plugin) => `<li>
 ${icon(plugin.id, 64)}
 <div class="what"><h3><a href="${plugin.id}/">${esc(plugin.name)}</a></h3>
 <p>${esc(plugin.text)}</p></div>
-${RELEASED[page.id] && !page.start.git ? `<button type="button" class="ask" data-copy="${esc(prompt(plugin.package, needs?.package))}" aria-label="Copy the prompt that installs ${esc(plugin.name)}">Copy the prompt</button>` : ""}
 </li>`;
 
 /** Pictures side by side that tell one story. */
@@ -256,7 +257,7 @@ ${page.topics
 <div class="body">
 ${topic.slides ? slides(topic) : ""}
 ${topic.plugins.length ? `<ul class="rows">
-${topic.plugins.map((plugin) => row(plugin, pluginsOf(page).find((one) => one.id === plugin.needs), page)).join("\n")}
+${topic.plugins.map((plugin) => row(plugin)).join("\n")}
 </ul>` : ""}
 </div>
 </section>`,
@@ -297,7 +298,7 @@ ${pic ? shot(pic, "../") : ""}
 ${plugin.second ? shot(plugin.second, "../") : ""}
 ${plugin.ask ? `<h2>Ask an agent, for example</h2>\n${copyable(plugin.ask, "Copy the request", " request")}` : ""}
 <h2 id="install">Install</h2>
-${RELEASED[page.id] ? ways(page, plugin.package, needs) : SOON}
+${RELEASED[page.id] ? ways(page, plugin.package) : SOON}
 ${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so install that first.</p>` : ""}
 ${html(plugin, page, needs)}
 </article>
