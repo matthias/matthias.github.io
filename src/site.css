@@ -544,12 +544,7 @@ picture img {
 .tabs:has(label:nth-of-type(3) :checked) .panel:nth-of-type(3) {
 	display: block;
 }
-/* Only one way, so no names above it. */
-.one .panel {
-	display: block;
-	border: 0;
-}
-.one .panel p + p {
+.tabs .panel p + p {
 	margin-top: 6px;
 }
 .tabs .panel p {

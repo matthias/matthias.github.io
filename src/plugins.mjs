@@ -263,7 +263,7 @@ export const PAGES = [
 		figures: [["round", 220], ["sprout", 180]],
 		start: {
 			package: "@getwizards/pi-roam-connections",
-			git: "git:github.com/matthias/pi-roam-connections@plugin", // until the package is on npm
+			git: "git:github.com/matthias/pi-roam-connections@plugin",
 			name: "Install Connections",
 			last: {
 				name: "Connect a service",

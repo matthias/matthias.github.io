@@ -64,24 +64,24 @@ const reachable = (html) =>
 		return all.replace(new RegExp(`<a [^>]*href="https://(?:${to})(?:[/#?][^"]*)?"[^>]*>([\\s\\S]*?)</a>`, "g"), "$1");
 	}, html);
 
-/** The ways to install a plugin: all at once from a download, or one from npm. Radio buttons, so they work without a script. */
-const tabs = ({ url, folder }, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
-<label><input type="radio" name="way" checked>Mac</label>
-<label><input type="radio" name="way">With npm</label>
-<div class="panel"><p>Paste this into Terminal. It downloads all plugins into a folder.</p>
+/** Without npm: all plugins of a page from its download. */
+const download = ({ url, folder }) => `<p>Paste this into Terminal. It downloads all plugins into a folder.</p>
 ${copyable(`curl -fL ${url} | tar xz -C ~`, "Copy the command for Terminal")}
 <p>Then in Pi, press Cmd+K, type “plugins”, choose Add plugin and paste the folder.</p>
 ${copyable(folder, "Copy the folder")}
-<p>Keep the folder: Pi runs the plugins from there. Tested on a Mac with Apple silicon.</p></div>
+<p>Keep the folder: Pi runs the plugins from there. Tested on a Mac with Apple silicon.</p>`;
+/** Without npm: a page with one plugin, from GitHub. */
+const address = (git) => `${copyable(git, "Copy the address")}
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p>`;
+/** The ways to install a plugin of a page. Radio buttons, so they work without a script. */
+const ways = ({ start }, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>Mac</label>
+<label><input type="radio" name="way">With npm</label>
+<div class="panel">${start.git ? address(start.git) : download(start.download)}</div>
 <div class="panel">${copyable(command(name), "Copy the command")}
 <p>Only where your Pi Roam has npm. The Mac app doesn’t.</p></div>
 </fieldset>`;
-/** The way to install from GitHub, for a page whose package isn't on npm. */
-const address = (git) => `<div class="tabs one"><div class="panel">${copyable(git, "Copy the address")}
-<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it.</p>
-<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div></div>`;
-/** The ways to install a plugin of a page. */
-const ways = ({ start: { git, download } }, name) => (git ? address(git) : tabs(download, name));
 /** `up` leads to the folder of the page's repository. */
 const shot = (pic, up) =>
 	`<picture>${pic.phone ? `<source media="(max-width: 640px)" srcset="${up}shots/m-${pic.name}.webp" width="${pic.phone[0]}" height="${pic.phone[1]}">` : ""}<img src="${up}shots/${pic.phone ? "d-" : ""}${pic.name}.webp" width="${pic.width}" height="${pic.height}" alt="${esc(pic.alt)}" loading="lazy"></picture>`;
@@ -303,7 +303,7 @@ ${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so inst
 ${html(plugin, page, needs)}
 </article>
 <aside aria-label="Facts"><dl>
-${RELEASED[page.id] && !page.start.git ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
+${RELEASED[page.id] ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
 <div><dt>Version</dt><dd>${esc(plugin.version)}</dd></div>
 <div><dt>Needs</dt><dd>Pi Roam ${esc(page.pi)} or newer${needs ? ` and <a href="../${needs.id}/">${esc(needs.name)}</a>` : ""}</dd></div>
 <div><dt>Licence</dt><dd>${esc(plugin.licence)}</dd></div>
