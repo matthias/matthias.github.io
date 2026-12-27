@@ -258,18 +258,18 @@ export const PAGES = [
 		folder: "wizards-google",
 		headline: "Connect your mail and files",
 		preview: "Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.",
-		lead: "With Connections, Pi’s agents can work with Gmail, Google Drive, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
-		note: "This is an early version. gSales, LinkedIn and X have only been tested against simulated services so far, not with real accounts.",
+		lead: "With Connections, Pi’s agents can work with Gmail, Google Drive, Google Calendar, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
+		note: "This is an early version. Google Docs, Sheets, Slides, Tasks, Contacts and Chat, and gSales, LinkedIn and X, have only been tested against simulated services so far, not with real accounts.",
 		figures: [["round", 220], ["sprout", 180]],
 		start: {
 			package: "@getwizards/pi-roam-connections",
 			git: "git:github.com/matthias/pi-roam-connections@plugin",
 			// While npm is behind; take it out when the newest version is there.
-			npm: "npm still has version 0.1.0, without the button under a new chat and without Connections in Cmd+K. There, open Connections in your settings.",
+			npm: "npm still has version 0.1.0, without the button under a new chat, Connections in Cmd+K, the shorter Google setup and Google services other than Gmail and Drive. There, open Connections in your settings.",
 			name: "Install Connections",
 			last: {
 				name: "Connect a service",
-				text: "Press <strong>Connect Gmail, Drive and more</strong> under a new chat. Once something is connected, press Cmd+K and choose <strong>Connections</strong>. Then press <strong>Connect</strong> beside a service, and say whether the account is only for you or for the team. For Gmail and Google Drive, Pi walks you through what Google needs the first time.",
+				text: "Press <strong>Connect Accounts &amp; Services</strong> under a new chat. Once something is connected, press Cmd+K and choose <strong>Connections</strong>. Then press <strong>Connect</strong> beside a service, and say whether the account is only for you or for the team. The first time with a Google account, Pi asks for a key you make at Google, and shows you how. Private @gmail.com addresses work too.",
 			},
 		},
 		topics: [
