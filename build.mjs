@@ -220,7 +220,7 @@ ${pictures.map((pic) => `<figure>${shot(pic, "./")}<figcaption>${esc(pic.says)}<
 
 /** What a page has inside, shown on its card on the other pages. */
 const INSIDE = {
-	apps: () => ["contacts", "offers", "invoices", "projects", "tasks", "time", "knowledge"].map((id) => icon(id, 40)).join(""),
+	apps: () => ["contacts", "offers", "time", "invoices", "projects", "tasks", "knowledge"].map((id) => icon(id, 40)).join(""),
 	connections: (page) =>
 		[GMAIL, DRIVE, ...["notion", "linear", "canva", "monday-icon"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
 };

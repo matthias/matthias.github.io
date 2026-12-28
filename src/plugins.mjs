@@ -36,7 +36,7 @@ export const PAGES = [
 	{
 		id: "apps",
 		name: "Apps & Plugins",
-		short: "Contacts, offers, invoices, projects, time and knowledge.",
+		short: "Contacts, offers, time, invoices, projects and knowledge.",
 		slug: "pi-roam-wizards-apps",
 		owner: "matthias",
 		folder: "engenty-roam",
@@ -125,7 +125,7 @@ export const PAGES = [
 			{
 				id: "commercial",
 				name: "Commercial",
-				text: "From the first offer to the paid invoice.",
+				text: "From the first offer, through the hours you work, to the paid invoice.",
 				slides: [
 					{
 						name: "Offer",
@@ -157,6 +157,14 @@ export const PAGES = [
 						text: "Offers in phases and positions, with versions and a PDF. Tell an agent what the client can spend, and it works out a version that fits.",
 						picture: CHAT,
 						second: OFFER,
+					},
+					{
+						id: "time",
+						folder: "plugins/time",
+						name: "Time tracking",
+						package: "@getwizards/pi-roam-time",
+						text: "Hours by person, project and task, in a week or a calendar, with reports. Invoices can be written from them.",
+						picture: picture("time", 1688, 816, [860, 1096], "A week in Time tracking with hours on the tasks of the project Harbour Bakery website."),
 					},
 					{
 						id: "invoices",
@@ -208,14 +216,6 @@ export const PAGES = [
 						package: "@getwizards/pi-roam-tasks",
 						text: "One list of tasks for people and agents. Give one to an agent, and it starts working in a chat.",
 						picture: picture("tasks", 1852, 1954, [860, 2052], "Ten tasks in four groups: planned, working, waiting for you and done. They belong to Mia Lark, Tom Reed and Ida Moser, and the one that waits belongs to the agent."),
-					},
-					{
-						id: "time",
-						folder: "plugins/time",
-						name: "Time tracking",
-						package: "@getwizards/pi-roam-time",
-						text: "Hours by person, project and task, in a week or a calendar, with reports. Invoices can be written from them.",
-						picture: picture("time", 1688, 816, [860, 1096], "A week in Time tracking with hours on the tasks of the project Harbour Bakery website."),
 					},
 				],
 			},
