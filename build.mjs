@@ -18,6 +18,8 @@ const esc = (text) =>
 
 /** A page with what its repository says about it and its plugins. */
 function described(page) {
+	// Nothing of it is out yet: its words are all in `src/plugins.mjs`.
+	if (!RELEASED[page.id] && page.pi) return page;
 	const at = [join(ROOT, "sources", page.slug), join(ROOT, "..", page.folder)].find(existsSync);
 	if (at === undefined) throw new Error(`No checkout of ${page.slug}`);
 	// A plugin that installs from GitHub without npm has no package.json.
@@ -82,7 +84,18 @@ const address = (git) => `${copyable(git, "Copy the address")}
 <p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
 <p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p>`;
 /** The ways to install a plugin of a page. Radio buttons, so they work without a script. */
-const ways = ({ start }, name) => (name ? withNpm(start, name) : withoutNpm(start));
+const ways = ({ start }, name) => (start.downloads ? downloads(start) : name ? withNpm(start, name) : withoutNpm(start));
+/** Plugins that come only as downloads, one after the other. */
+const downloads = (start) => `<fieldset class="tabs"><legend>What to install</legend>
+${start.downloads.map(({ name }, i) => `<label><input type="radio" name="way"${i === 0 ? " checked" : ""}>${esc(name)}</label>`).join("\n")}
+${start.downloads
+	.map(({ url, folder, text }) => `<div class="panel"><p>Paste this into Terminal. It downloads the plugin into a folder.</p>
+${copyable(`curl -fL ${url} | tar xz -C ~`, "Copy the command for Terminal")}
+<p>Then in Pi, press Cmd+K, type “plugins”, choose Add plugin and paste the folder.</p>
+${copyable(folder, "Copy the folder")}
+<p>${esc(text)}</p></div>`)
+	.join("\n")}
+</fieldset>`;
 /** Without a package on npm: in Pi, or in a terminal. */
 const withoutNpm = (start) => `<fieldset class="tabs"><legend>Ways to install</legend>
 <label><input type="radio" name="way" checked>In Pi</label>
@@ -249,6 +262,7 @@ const INSIDE = {
 	apps: () => ["contacts", "offers", "time", "invoices", "projects", "tasks", "knowledge"].map((id) => icon(id, 40)).join(""),
 	connections: (page) =>
 		[GMAIL, DRIVE, ...["github", "slack", "notion", "figma"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
+	things: () => ["offers", "themes", "knowledge", "time", "tasks"].map((id) => icon(id, 40)).join(""),
 	directory: () => ["directory", "connections", "themes", "tasks", "knowledge", "time"].map((id) => icon(id, 40)).join(""),
 	themes: () => COLORS.map(([ground, accent]) => `<span class="logo" style="background: ${ground}"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="${accent}"/></svg></span>`).join(""),
 };

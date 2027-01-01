@@ -1046,3 +1046,9 @@ aside dd {
 		white-space: nowrap;
 	}
 }
+.body > .facts:first-child {
+	margin-top: 0;
+}
+.facts + .after {
+	margin-top: 24px;
+}

@@ -7,13 +7,13 @@ export const ROAM = "https://pi.dev/roam";
  * Which repositories the site shows. One that is off has no page, no entry in the menu and no card, and the others
  * don't mention it. Its page stays below, ready to be switched on.
  */
-export const ON = { apps: false, connections: true, themes: true, directory: true };
+export const ON = { apps: false, connections: true, themes: true, directory: true, things: true };
 
 /**
  * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: true, connections: true, themes: true, directory: true };
+export const RELEASED = { apps: true, connections: true, themes: true, directory: true, things: true };
 
 const picture = (name, width, height, phone, alt) => ({ name, width, height, phone, alt });
 const ORGANIZATION = picture("organization", 1960, 1328, [860, 1240], "Organization in Pi, for Larkfield Studio, with its info, its brand, its pricing and its own data.");
@@ -576,6 +576,151 @@ export const PAGES = [
 				name: "The plugin",
 				text: "Its page says what it sends and what it needs.",
 				plugins: [{ id: "directory", folder: "", readme: "README.md", name: "Plugin Directory", text: "Find, check and install Pi Roam plugins, by yourself or with an agent.", picture: DIRECTORY }],
+			},
+		],
+	},
+	{
+		id: "things",
+		name: "Open Things",
+		menu: "Things",
+		short: "Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.",
+		slug: "open-things",
+		owner: "matthias",
+		folder: "open-things",
+		headline: "Let agents do the office work",
+		preview: "The page Things in Pi Roam with previews of slides, an Excel file, a whiteboard, a Word file and more.",
+		lead: "Ask for a deck, a report, a spreadsheet or a dashboard, and an agent in Pi Roam makes it. You edit the same file by hand, comment on it and share it with your team. Pi runs on your own computer, with the AI model you choose.",
+		note: "This is an early version. Feedback is welcome.",
+		figures: [["sprout", 180], ["oval", 190]],
+		pi: "1.12",
+		start: {
+			name: "Install Open Things",
+			downloads: [
+				{ name: "Open Things", url: "https://github.com/matthias/open-things/releases/latest/download/open-things.tar.gz", folder: "~/open-things", text: "Keep the folder: Pi runs the plugin from there. It takes about 100 MB." },
+				{ name: "Office files", url: "https://github.com/matthias/open-things-office/releases/latest/download/open-things-office.tar.gz", folder: "~/open-things-office", text: "For Word, Excel and PowerPoint, after Open Things. On a Mac with Apple silicon or on Linux (x64). It takes about 200 MB." },
+			],
+			last: {
+				name: "Make something",
+				text: "Choose <strong>Things</strong> in the sidebar and press <strong>New thing</strong>. Or ask an agent in a chat, for example for a deck about your next offer.",
+			},
+			more: "To update, run the same command again and restart Pi. What you made stays.",
+		},
+		topics: [
+			{
+				id: "work",
+				name: "From request to file",
+				text: "You ask in a chat. What you get is a file you can go on with.",
+				slides: [
+					{ name: "Beside a chat", text: "Open a chat next to the file. You see what the agent changes while it works.", picture: picture("things-excel", 1960, 1165, undefined, "A chat beside an Excel file. The agent has raised the hours of the workshop from 16 to 24, and the cells that changed are marked.") },
+					{ name: "Things", text: "All your files on one page, each with a preview.", picture: picture("things-things", 1960, 1225, undefined, "The page Things in Pi with previews of slides, an Excel file, a whiteboard, a Word file, a doc, a sheet and a poster.") },
+					{ name: "Slides", text: "Edit a deck in Pi. Comment on a spot, and an agent can work on it.", picture: picture("things-slides", 1960, 1225, undefined, "A deck with three slides, opened in Pi, with the settings of the slide beside it.") },
+					{ name: "Whiteboard", text: "Notes, shapes, arrows and tables on one large sheet.", picture: picture("things-whiteboard", 1960, 1225, undefined, "A whiteboard with colored notes in two groups, three steps joined by arrows, and a small table.") },
+				],
+				facts: [
+					{
+						name: "How it works",
+						list: [
+							["You ask", "Say in a chat what you need. The agent makes it as a file you can open, not as text in the chat."],
+							["You both edit", "Change it by hand or let the agent do it. In Excel files the cells it changed are marked."],
+							["You comment", "Mark a spot and say what should be different. Agents can read the comments, answer them and make the change."],
+							["Your team joins", "Share a file, or the chat with the agent in it. You choose who may look, comment or edit, and that goes for agents too."],
+							["It starts from what you have", "Write @ and the name of a file. With <a href=\"../pi-roam-connections/\">Connections</a>, agents also look things up in your mail, files and apps."],
+							["You take it along", "Download it as PowerPoint, Word, Excel, PDF, picture or video, depending on the format."],
+							["Or save it to Google Drive", "The Download menu puts a new file into your Drive, also as Google Slides, Docs or Sheets, and links to it. This needs <a href=\"../pi-roam-connections/\">Connections</a>."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
+				id: "formats",
+				name: "Formats",
+				text: "Each one is a small plugin that you can switch on or off.",
+				facts: [
+					{
+						name: "Write and calculate",
+						list: [
+							["Slides", "Decks with your fonts and colors, speaker notes, transitions and a full screen view. Export as PowerPoint or PDF."],
+							["Doc", "Reports, plans and proposals with tables, charts and tabs. Agents can suggest changes that you accept or reject. Export as Word or PDF."],
+							["Sheet", "Budgets, trackers and lists with formulas, charts and dropdowns. Export as Excel or CSV."],
+							["Data", "Dashboards and reports with charts, numbers and filters, from files you add. Export as PDF."],
+						],
+					},
+					{
+						name: "Draw and design",
+						list: [
+							["Whiteboard", "Sticky notes, shapes, arrows and tables, for a workshop, a flow or a plan. Export as a picture."],
+							["Design", "Screens, landing pages, posters and prototypes side by side on one canvas. Export as PDF or pictures."],
+							["Design System", "The colors, fonts and parts of your brand. Slides and designs can use them."],
+							["Motion", "Short films with scenes and sound, such as an explainer or a launch clip. Export as MP4 or GIF."],
+						],
+					},
+					{
+						name: "And more",
+						list: [
+							["Page", "A small tool, a poll, a calculator or any other web page. The agent writes it, you comment."],
+							["Checklist", "Sections to fill in. It is also the example for a format of your own."],
+							["Office files", "Real Word, Excel and PowerPoint files. See <a href=\"#office\">below</a>."],
+							["Your own", "Whatever is missing can be added. See <a href=\"#extend\">Add your own</a>."],
+						],
+					},
+				],
+				after: "From another computer, Slides, Doc, Sheet and Whiteboard open. The others open on the computer Pi runs on.",
+				plugins: [],
+			},
+			{
+				id: "office",
+				name: "Office files",
+				text: "Real Word, Excel and PowerPoint files, with a plugin of their own.",
+				slides: [
+					{ name: "Word", text: "Use a .docx you have, or start a new one. You can download it at any time.", picture: picture("things-word", 1960, 1225, undefined, "A Word file with a heading, a table and text, opened in Pi.") },
+					{ name: "PowerPoint", text: "Slides with speaker notes, saved as .pptx.", picture: picture("things-powerpoint", 1960, 1225, undefined, "A PowerPoint file with five slides, opened in Pi.") },
+				],
+				after: "These files open on the computer Pi runs on.",
+				plugins: [],
+			},
+			{
+				id: "extend",
+				name: "Add your own",
+				text: "Open Things has no fixed list of formats.",
+				slides: [
+					{ name: "On one page", text: "A draw.io diagram from a chat, beside slides, an Excel file and a whiteboard.", picture: picture("things-others", 1960, 1225, undefined, "The page Things in Pi. The first card is a draw.io diagram named Cake order flow, followed by slides, an Excel file, a whiteboard and more.") },
+					{ name: "draw.io", text: "The diagram opens in Pi, with the plugin that made it.", picture: picture("things-drawio", 1960, 1225, undefined, "A draw.io diagram opened in Pi: a cake order from the website to the pickup in the shop.") },
+				],
+				facts: [
+					{
+						name: "A format is a plugin",
+						list: [
+							["Write one", "A contract, a page, and a guide that tells agents how to work with it. Checklist is the smallest example to copy."],
+							["Or install one", "A format can come from anyone’s repository. You add it like every other plugin."],
+							["It fits in by itself", "A new format shows under New thing and on the page Things, with a preview."],
+							["Agents know it", "They find it, make files with it and edit them, without a change to Open Things."],
+						],
+					},
+					{
+						name: "Other plugins",
+						list: [
+							["On the same page", "Things also lists what other plugins make in your projects and chats, such as diagrams, whiteboards and notebooks."],
+							["draw.io, for example", "With the <a href=\"https://github.com/rcarmo/pi-roam-plugins\">draw.io plugin by rcarmo</a>, your diagrams are next to your decks and open in Pi."],
+							["With their own picture", "A plugin can add a small preview of its things for this page. Without one, its icon is there."],
+						],
+					},
+					{
+						name: "The rest comes from Pi",
+						list: [
+							["Your services", "<a href=\"../pi-roam-connections/\">Connections</a> brings mail, files and other apps to your agents."],
+							["More plugins", "The <a href=\"../plugins-for-pi/\">Plugin Directory</a> has plugins for schedules, a shared browser, memory and using the apps on your computer."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
+				id: "editors",
+				name: "The editors",
+				text: "Both projects are open source.",
+				intro: `The editors for slides, docs, sheets, whiteboards and the other formats come from <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a>, those for Office files from <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>. Open Things brings them into Pi.`,
+				plugins: [],
 			},
 		],
 	},
