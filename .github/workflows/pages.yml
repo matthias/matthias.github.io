@@ -31,6 +31,16 @@ jobs:
         with:
           repository: matthias/pi-roam-connections
           path: sources/pi-roam-connections
+      - uses: actions/checkout@v7
+        with:
+          repository: matthias/pi-roam-wizards-themes
+          ref: main # people install from the branch plugin, which has no package.json
+          path: sources/pi-roam-wizards-themes
+      - uses: actions/checkout@v7
+        with:
+          repository: matthias/pi-roam-wizards-themes
+          ref: media # the pictures in its README
+          path: sources/themes-media
       - uses: actions/setup-node@v7
         with:
           node-version: 24

@@ -289,6 +289,42 @@ picture img {
 .slides + .rows {
 	margin-top: 24px;
 }
+.after {
+	color: var(--ink-2);
+}
+.slides + .after,
+.services + .after {
+	margin-top: 24px;
+}
+.services {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px 48px;
+}
+.services h3 {
+	font-size: 19px;
+}
+.services p {
+	margin-top: 3px;
+	color: var(--ink-2);
+}
+.services ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 18px;
+	margin-top: 14px;
+}
+.services ul li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 15px;
+}
+.services .logo {
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--line);
+}
 
 .more {
 	padding-bottom: 88px;
@@ -646,6 +682,15 @@ picture img {
 .table img {
 	min-width: 36px;
 }
+/* Pictures side by side in a README. */
+.table img[src$=".webp"] {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 6px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
 
 
 .plugin {
@@ -724,6 +769,7 @@ aside dd {
 		margin: 0 calc(var(--size) * -0.08) calc(var(--size) * -0.118);
 	}
 	.start ol,
+	.services,
 	.topic,
 	.more ul {
 		grid-template-columns: minmax(0, 1fr);

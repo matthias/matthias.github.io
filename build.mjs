@@ -53,6 +53,9 @@ function described(page) {
 const pages = PAGES.filter((page) => ON[page.id]).map(described);
 const pluginsOf = (page) => page.topics.flatMap((topic) => topic.plugins.map((plugin) => ({ ...plugin, topic })));
 
+/** The colors of Themes, as on its settings page: the ground and its accent. */
+const COLORS = [["#102f7f", "#fd6d3b"], ["#3d0e82", "#fcb52c"], ["#710045", "#38deda"], ["#014551", "#ff8162"], ["#781c00", "#a2cfff"], ["#edf2ea", "#2c5a48"]];
+
 const command = (name) => `pi-roam plugin install npm:${name}`;
 const copyable = (text, label, kind = "") =>
 	`<div class="command${kind}"><code tabindex="0">${esc(text)}</code><button type="button" data-copy="${esc(text)}" aria-label="${esc(label)}">Copy</button></div>`;
@@ -62,7 +65,7 @@ const SOON = `<p class="soon">${LATER}</p>`;
 /** Links to code and packages that aren't out lead nowhere: their text stays. */
 const reachable = (html) =>
 	PAGES.filter((page) => !RELEASED[page.id]).reduce((all, page) => {
-		const packages = page.topics.flatMap((topic) => topic.plugins.map((plugin) => plugin.package)).concat(page.start.package);
+		const packages = page.topics.flatMap((topic) => topic.plugins.map((plugin) => plugin.package)).concat(page.start.package).filter(Boolean);
 		const to = [`github\\.com/${page.owner}/${page.slug}`, ...packages.map((name) => `www\\.npmjs\\.com/package/${name}`)].join("|");
 		return all.replace(new RegExp(`<a [^>]*href="https://(?:${to})(?:[/#?][^"]*)?"[^>]*>([\\s\\S]*?)</a>`, "g"), "$1");
 	}, html);
@@ -78,7 +81,16 @@ const address = (git) => `${copyable(git, "Copy the address")}
 <p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
 <p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p>`;
 /** The ways to install a plugin of a page. Radio buttons, so they work without a script. */
-const ways = ({ start }, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
+const ways = ({ start }, name) => (name ? withNpm(start, name) : withoutNpm(start));
+/** Without a package on npm: in Pi, or in a terminal. */
+const withoutNpm = (start) => `<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>In Pi</label>
+<label><input type="radio" name="way">Terminal</label>
+<div class="panel">${address(start.git)}</div>
+<div class="panel">${copyable(`pi-roam plugin install ${start.git}`, "Copy the command")}
+<p>It needs git.</p></div>
+</fieldset>`;
+const withNpm = (start, name) => `<fieldset class="tabs"><legend>Ways to install</legend>
 <label><input type="radio" name="way" checked>Mac</label>
 <label><input type="radio" name="way">With npm</label>
 <div class="panel">${start.git ? address(start.git) : download(start.download)}</div>
@@ -106,6 +118,11 @@ const INSTEAD = [
 	[/^Whether Google lets private @gmail\.com accounts use its Chat server isn't tested yet\./gm, "Google may not let private @gmail.com accounts use its Chat server."],
 	[/^\*\*In the Mac app\*\*.*\n+/gm, ""],
 	[/^\*\*With npm\b.*\n+/gm, ""],
+	// How to work on it is for the repository.
+	[/^## Work on it\n[\s\S]*?(?=^MIT\b)/gm, "## License\n\n"],
+	// Themes: the ways to install stand above, and the other plugins have pages of their own.
+	[/^## Install\n+You need [\s\S]*?(?=^## Styles)/m, ""],
+	[/^It needs no other plugin and works beside .*\n+/gm, ""],
 	// The download brings all of them, and then Setup is where one starts.
 	[/^Then choose \*\*Start with/gm, "With all plugins, choose **Set up your organization** in the sidebar. With this one alone, choose **Start with"],
 	[/, agents and \w+$/gm, " and agents"],
@@ -118,7 +135,10 @@ const linked = (text) => text.replace(/\{(\w+)\}/g, (_, id) => `../${pages.find(
 
 /** Pictures a README shows, kept in its repository. They are copied beside the pages. */
 const PICTURES = ".github/readme/";
+/** Those of Themes are on a branch of their own, checked out as `sources/themes-media`. */
+const MEDIA = "https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/";
 function pictured(html, at) {
+	html = html.replaceAll(`<img src="${MEDIA}`, '<img loading="lazy" src="../readme/').replaceAll(/<img width="(\d+)" src="[^"]*\/media\/([^"]+)"/g, '<img loading="lazy" width="$1" src="../readme/$2"');
 	return html.replaceAll(/<img src="\.github\/readme\/([^"]+)"([^>]*)>/g, (_, file, rest) => {
 		if (!file.endsWith(".png")) return `<img src="../readme/${file}"${rest} loading="lazy">`;
 		const png = readFileSync(join(at, PICTURES, file));
@@ -184,7 +204,7 @@ ${shared(page, path)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="${to(pages[0])}" aria-label="wizards"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>wizards</span></a>
+<a class="brand" href="${to(pages[0])}" aria-label="Matthias"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
 <nav aria-label="Site">
 ${pages.map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.name)}</a>`).join("\n")}
 ${RELEASED[page.id] ? `<a class="github" href="${page.url}">GitHub</a>` : ""}
@@ -222,7 +242,8 @@ ${pictures.map((pic) => `<figure>${shot(pic, "./")}<figcaption>${esc(pic.says)}<
 const INSIDE = {
 	apps: () => ["contacts", "offers", "time", "invoices", "projects", "tasks", "knowledge"].map((id) => icon(id, 40)).join(""),
 	connections: (page) =>
-		[GMAIL, DRIVE, ...["notion", "linear", "canva", "monday-icon"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
+		[GMAIL, DRIVE, ...["github", "slack", "notion", "figma"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
+	themes: () => COLORS.map(([ground, accent]) => `<span class="logo" style="background: ${ground}"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="${accent}"/></svg></span>`).join(""),
 };
 /** As a picture of its own, so its ids and styles stay in it. */
 const logo = (page, name) =>
@@ -237,6 +258,13 @@ ${slides.map((slide, i) => `<li><a href="#${id}-${i + 1}"${i === 0 ? ' aria-curr
 ${slides.map((slide, i) => `<figure id="${id}-${i + 1}">${shot(slide.picture, "./")}<figcaption>${esc(slide.text)}</figcaption></figure>`).join("\n")}
 </div>
 </div>`;
+
+/** The services an agent can work with, in groups, with their logos. */
+const services = (groups) => `<ul class="services">
+${groups.map(({ name, text, logos }) => `<li><h3>${esc(name)}</h3>
+<p>${esc(text)}</p>
+<ul>${Object.entries(logos).map(([file, label]) => `<li><span class="logo"><img src="./readme/logos/${file}.svg" width="24" height="24" alt="" loading="lazy"></span>${esc(label)}</li>`).join("")}</ul></li>`).join("\n")}
+</ul>`;
 
 function start(page) {
 	const { package: id, name, more, last } = page.start;
@@ -288,7 +316,9 @@ ${page.topics
 <div class="title"><h2 id="${topic.id}-name">${esc(topic.name)}</h2>
 <p>${esc(topic.text)}</p></div>
 <div class="body">
+${topic.services ? services(topic.services) : ""}
 ${topic.slides ? slides(topic) : ""}
+${topic.after ? `<p class="after">${esc(topic.after)}</p>` : ""}
 ${topic.plugins.length ? `<ul class="rows">
 ${topic.plugins.map((plugin) => row(plugin)).join("\n")}
 </ul>` : ""}
@@ -331,7 +361,7 @@ ${needs ? `<p>It needs <a href="../${needs.id}/">${esc(needs.name)}</a>, so inst
 ${html(plugin, page, needs)}
 </article>
 <aside aria-label="Facts"><dl>
-${RELEASED[page.id] ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
+${RELEASED[page.id] && plugin.package ? `<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/${plugin.package}">${esc(plugin.package)}</a></dd></div>` : ""}
 <div><dt>Version</dt><dd>${esc(plugin.version)}</dd></div>
 <div><dt>Needs</dt><dd>Pi Roam ${esc(page.pi)} or newer${needs ? ` and <a href="../${needs.id}/">${esc(needs.name)}</a>` : ""}</dd></div>
 <div><dt>Licence</dt><dd>${esc(plugin.licence)}</dd></div>
@@ -362,7 +392,7 @@ for (const page of pages) {
 	// Only the pictures this repository's pages show.
 	const used = new Set([...files.values()].flatMap((text) => text.match(/(?:shots|figures)\/[\w-]+\.webp/g) ?? []));
 	for (const file of [...used, "favicon.svg"]) cpSync(join(ROOT, "assets", file), join(to, file));
-	for (const [, file] of [...files.values()].join("").matchAll(/"\.\.\/readme\/([^"]+)"/g)) cpSync(join(page.at, PICTURES, file), join(to, "readme", file));
+	for (const [, file] of [...files.values()].join("").matchAll(/"\.\.?\/readme\/([^"]+)"/g)) cpSync(page.id === "themes" ? join(ROOT, "sources/themes-media", file) : join(page.at, PICTURES, file), join(to, "readme", file));
 	cpSync(join(ROOT, `assets/previews/${page.id}.jpg`), join(to, "preview.jpg"));
 	for (const file of ["site.css", "copy.js", "slides.js"]) cpSync(join(ROOT, "src", file), join(to, file));
 	cpSync(join(ROOT, ".cache/figures.js"), join(to, "figures.js"));
@@ -376,7 +406,7 @@ for (const page of pages) {
 // The bare address leads to the first page.
 writeFileSync(
 	join(DIST, "index.html"),
-	`<!doctype html>\n<meta charset="utf-8">\n<title>wizards</title>\n<meta property="og:title" content="${esc(pages[0].headline)}">\n<meta property="og:description" content="${esc(pages[0].short)}">\n${shared(pages[0], "")}\n<meta http-equiv="refresh" content="0; url=./${pages[0].slug}/">\n<a href="./${pages[0].slug}/">${esc(pages[0].headline)}</a>\n`,
+	`<!doctype html>\n<meta charset="utf-8">\n<title>Matthias</title>\n<meta property="og:title" content="${esc(pages[0].headline)}">\n<meta property="og:description" content="${esc(pages[0].short)}">\n${shared(pages[0], "")}\n<meta http-equiv="refresh" content="0; url=./${pages[0].slug}/">\n<a href="./${pages[0].slug}/">${esc(pages[0].headline)}</a>\n`,
 );
 // GitHub Pages serves the files as they are.
 writeFileSync(join(DIST, ".nojekyll"), "");
