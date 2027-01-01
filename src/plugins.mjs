@@ -7,18 +7,19 @@ export const ROAM = "https://pi.dev/roam";
  * Which repositories the site shows. One that is off has no page, no entry in the menu and no card, and the others
  * don't mention it. Its page stays below, ready to be switched on.
  */
-export const ON = { apps: false, connections: true, themes: true };
+export const ON = { apps: false, connections: true, themes: true, directory: true };
 
 /**
  * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: true, connections: true, themes: true };
+export const RELEASED = { apps: true, connections: true, themes: true, directory: true };
 
 const picture = (name, width, height, phone, alt) => ({ name, width, height, phone, alt });
 const ORGANIZATION = picture("organization", 1960, 1328, [860, 1240], "Organization in Pi, for Larkfield Studio, with its info, its brand, its pricing and its own data.");
 const SOURCES = picture("sources", 1960, 1328, [860, 1240], "The website larkfield.example as a source in Knowledge: it is read every week, was last read just now, and its six pages are listed below.");
 
+const DIRECTORY = picture("directory-start", 1960, 1327, [860, 1240], "The Plugin Directory in Pi: a search field, buttons for thirteen categories, four trending plugins, and the topic A tidier sidebar with four more.");
 const THEMES = picture("theme-settings", 1960, 1328, [860, 1240], "The settings under Themes: Pi’s own colours and seven more, light or dark mode, and rounded or Pi’s own shapes. Pi is chosen.");
 
 /** From a real run in the apps with sample records: the request, the agent’s answer and the offer it wrote. */
@@ -318,12 +319,66 @@ export const PAGES = [
 						text: "When an agent needs a service that isn’t connected, it shows a card and waits. Once you have signed in, it goes on by itself.",
 						picture: picture("connections-chat", 1535, 410, undefined, "A card in the chat: Your agent would like to use Gmail, with the buttons Not now and Connect Gmail."),
 					},
+				],
+				plugins: [],
+			},
+			{
+				id: "executor",
+				name: "Executor",
+				text: "All your apps through one account.",
+				intro: `<a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. It is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.`,
+				slides: [
 					{
-						name: "Executor",
-						text: "The apps behind your Executor account, each with rules of its own.",
+						name: "Your apps",
+						text: "Every app behind your account, each with rules of its own: allow, ask first or never.",
 						picture: picture("connections-executor", 1960, 1309, [1000, 876], "An Executor account in Connections, with the apps GitHub, Gmail, Google Calendar, Linear and Notion. For Gmail, looking things up and everything else ask first."),
 					},
+					{
+						name: "Add app",
+						text: "Search Executor’s catalog and add an app without leaving Pi. Its sign-in opens in a tab, and Pi notices when you are done.",
+						picture: picture("executor-add", 1960, 1307, undefined, "The dialog Add an app from Executor, with linear typed: Linear and Linear Insights, each with a button to add it."),
+					},
+					{
+						name: "Your own inbox",
+						text: "In the next version: apps with a page of their own, opened inside Pi. This one reads Gmail and works with the keyboard.",
+						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An inbox as a page in Pi: six mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
+					},
+					{
+						name: "Workflows",
+						text: "In the next version: work that goes on at Executor without a chat, once or on a schedule. You see what each run brought.",
+						picture: picture("executor-workflows", 840, 560, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
+					},
 				],
+				facts: [
+					{
+						name: "What you can do today",
+						list: [
+							["Rules per app", "Let agents look things up in one app and ask first in another. What changes something always asks."],
+							["Apps in the chat", "Ask which apps you have, and your agent shows them on a card. When one is missing or signed out, a card waits for you, and the agent goes on by itself."],
+							["Apps in a project", "Put an app in a project and start chats about it there, or write @ and its name in a message. Others use accounts of their own or shared ones."],
+							["Sign in from Pi", "Connect an app’s account at Executor, or renew it, from its place in Pi."],
+						],
+					},
+					{
+						name: "Coming in the next version",
+						soon: true,
+						list: [
+							["Apps your agent builds", "With New app you say what you need, such as an inbox, a board or a dashboard over your accounts. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
+							["A ready inbox for Gmail", "Move with J and K, open, archive, search, write and keep notes. A mail you sent can be taken back for 10 seconds."],
+							["Workflows", "With New workflow your agent writes work in several steps. Start it yourself or on a schedule, read its results, and stop or delete it."],
+							["You see the code first", "Before an agent saves an app or a workflow, you see all of its files, in color and beside a tree of their folders."],
+							["Pages stay in their app", "A page reaches only the tools of its own app and nothing on the web. Pi asks once before it changes something."],
+						],
+					},
+				],
+				steps: {
+					name: "Connect Executor",
+					list: [
+						`Create your team at <a href="https://app.executor.sh">app.executor.sh</a> and add an app there.`,
+						"In Pi, open <strong>Connections</strong> and press <strong>Connect</strong> beside Executor.",
+						"On Executor’s page, set <strong>Tools</strong> to <strong>All tools</strong>, <strong>Access</strong> to <strong>All apps</strong>, and leave <strong>Approvals</strong> on <strong>In your client</strong>.",
+					],
+				},
 				plugins: [],
 			},
 			{
@@ -345,7 +400,7 @@ export const PAGES = [
 	{
 		id: "themes",
 		name: "Themes",
-		short: "Colors, styles, fonts and backgrounds for Pi, and order in the sidebar.",
+		short: "Colors, styles, fonts, backgrounds and an avatar for Pi, and order in the sidebar.",
 		slug: "pi-roam-wizards-themes",
 		owner: "matthias",
 		folder: "pi-roam-wizards-themes",
@@ -401,10 +456,94 @@ export const PAGES = [
 				plugins: [],
 			},
 			{
+				id: "avatar",
+				name: "Avatar",
+				text: "A small figure of your own in the sidebar.",
+				slides: [
+					{ name: "Figures", text: "Put it together from skin, hair, beard, glasses, clothes, shoes and hats.", picture: picture("themes-avatars", 1960, 1057, undefined, "Fourteen figures in two rows, each with different hair, clothes, shoes and extras such as a hat, glasses or headphones.") },
+					{ name: "Editor", text: "You make it on your profile page in the settings. Turn it to see it from all sides.", picture: picture("themes-avatar-editor", 1528, 824, undefined, "The avatar editor: the figure on the left, and the choices for its look on the right.") },
+				],
+				facts: [
+					{
+						name: "What it does",
+						list: [
+							["Stands beside your name", "You find it at the top of the sidebar. Its head follows your mouse."],
+							["Opens your menu", "Click it for colors, language and your settings."],
+							["Looks as you like", "There are 15 hairstyles, and extras such as a scarf, a tie, headphones, a backpack or earrings. With Surprise me you get one at random."],
+							["Can be turned off", "Then the sidebar looks as before."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
 				id: "themes",
 				name: "The plugin",
 				text: "Its page shows all the colors and more backgrounds.",
 				plugins: [{ id: "themes", folder: "plugins/themes", name: "Themes", text: "Colors, styles and fonts for all of Pi Roam, moving backgrounds, and order in the sidebar." }],
+			},
+		],
+	},
+	{
+		id: "directory",
+		name: "Plugin Directory",
+		menu: "Directory",
+		short: "Search, check and install plugins without leaving Pi.",
+		slug: "plugins-for-pi",
+		owner: "matthias",
+		folder: "plugins-for-pi",
+		headline: "Find plugins without leaving Pi",
+		preview: "The Plugin Directory in Pi Roam: a search field, categories, trending plugins and topics.",
+		lead: "The Plugin Directory brings plugins-for-pi.directory into Pi Roam. Search more than 2,000 plugins by what you want to do, see what each one can reach, and install it.",
+		note: "This is an early version. Feedback is welcome.",
+		figures: [["oval", 170], ["round", 220]],
+		start: {
+			git: "git:github.com/matthias/plugins-for-pi",
+			name: "Install the Plugin Directory",
+			last: {
+				name: "Find a plugin",
+				text: "Open <strong>Plugins</strong> in Pi and type into the search field at the top, or press Cmd+K and choose <strong>Open Plugin Directory</strong>. Only owners of a Pi see it.",
+			},
+		},
+		topics: [
+			{
+				id: "find",
+				name: "Find",
+				text: "Say what Pi should be able to do, or look around.",
+				slides: [
+					{ name: "Start", text: "Thirteen categories, what is trending on GitHub, and topics such as a tidier sidebar.", picture: DIRECTORY },
+					{ name: "Search", text: "Describe it in your own words. Sort by best match, new, updated or stars.", picture: picture("directory-search", 1960, 1327, [860, 1240], "The search for review pull requests with 53 plugins, each with its author, what it does, its stars and a button to install it.") },
+					{ name: "On Pi’s own page", text: "The search also stands on Pi’s page Plugins. Type @ to find authors.", picture: picture("directory-plugins", 1960, 1327, undefined, "Pi’s page Plugins with @matthias in the search field. Below it are the author and four of the plugins.") },
+					{ name: "Map", text: "Every plugin on one map, grouped by category. Turn it, go closer, or take the tour.", picture: picture("directory-map", 1960, 1327, [860, 1240], "The map: pictures of plugins in groups such as Safety and systems, AI models and Remote access, with lines between them.") },
+				],
+				plugins: [],
+			},
+			{
+				id: "install",
+				name: "Check and install",
+				text: "You see what a plugin is before it gets into your Pi.",
+				slides: [
+					{ name: "Details", text: "Pictures, a description, and what a program found in the code. It is no promise that a plugin is safe.", picture: picture("directory-check", 1960, 1327, [860, 1240], "The page of the plugin Connections with a picture, the button Install, a link to GitHub, its description and the basic checks.") },
+					{ name: "Install", text: "Pi looks the plugin up and shows what it found. Nothing is installed until you press Install.", picture: picture("directory-install", 1960, 1327, [860, 1240], "The dialog Install Connections: Pi found version 0.1.9, with what it does, the result of the basic checks, and the buttons Install and Cancel.") },
+				],
+				facts: [
+					{
+						name: "Good to know",
+						list: [
+							["Agents can search too", "Ask in a chat for a plugin that reviews pull requests. Agents only search and read, and you can switch that off."],
+							["Remove it there as well", "What you installed can be removed from the same page."],
+							["Counting is off", "The directory counts installs only if you say yes, as a daily total without a name."],
+							["The site", "The same plugins are on the web at <a href=\"https://plugins-for-pi.directory\">plugins-for-pi.directory</a>."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
+				id: "directory",
+				name: "The plugin",
+				text: "Its page says what it sends and what it needs.",
+				plugins: [{ id: "directory", folder: "", readme: "README.md", name: "Plugin Directory", text: "Find, check and install Pi Roam plugins, by yourself or with an agent.", picture: DIRECTORY }],
 			},
 		],
 	},

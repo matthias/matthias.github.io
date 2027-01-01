@@ -41,6 +41,10 @@ jobs:
           repository: matthias/pi-roam-wizards-themes
           ref: media # the pictures in its README
           path: sources/themes-media
+      - uses: actions/checkout@v7
+        with:
+          repository: matthias/plugins-for-pi
+          path: sources/plugins-for-pi
       - uses: actions/setup-node@v7
         with:
           node-version: 24

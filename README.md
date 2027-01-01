@@ -1,6 +1,6 @@
 # The list of our plugins
 
-A small site on GitHub Pages about our plugins for Pi Roam: a page for each repository (plugins for your business, connections, themes), and one for each plugin. The pages link to each other.
+A small site on GitHub Pages about our plugins for Pi Roam: a page for each repository (plugins for your business, connections, themes, the plugin directory), and one for each plugin. The pages link to each other.
 
 The texts about a plugin are its README. `src/plugins.mjs` has the words of the pages, and says which plugins are listed, in which topic, and with which picture. The figures in `figures` are drawn in the browser; `assets/figures` has still pictures of them for browsers that can't. `src/icons.mjs` has the icon each plugin has in Pi, in the colours of a wizards theme: a new plugin needs its icon there.
 

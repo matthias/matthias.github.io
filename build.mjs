@@ -20,12 +20,13 @@ const esc = (text) =>
 function described(page) {
 	const at = [join(ROOT, "sources", page.slug), join(ROOT, "..", page.folder)].find(existsSync);
 	if (at === undefined) throw new Error(`No checkout of ${page.slug}`);
-	const manifest = json(at, "package.json");
+	// A plugin that installs from GitHub without npm has no package.json.
+	const manifest = json(at, existsSync(join(at, "package.json")) ? "package.json" : "plugin.json");
 	const github = `${page.owner}/${page.slug}`;
 	const url = `https://github.com/${github}`;
 	// The README's word counts: it can ask for more than the package does.
 	const pi =
-		read(at, "README.md").match(/^It needs \[?Pi Roam\b\S* (\d+\.\d+) or newer/m)?.[1] ??
+		read(at, "README.md").match(/^(?:It needs )?\[?Pi Roam\b\S* (\d+\.\d+) or newer/m)?.[1] ??
 		manifest.peerDependencies["@earendil-works/pi-roam"].replace(/^\^(\d+\.\d+).*$/, "$1");
 	const plugin = (one) => {
 		const readme = one.readme ?? `${one.folder}/README.md`;
@@ -123,6 +124,9 @@ const INSTEAD = [
 	// Themes: the ways to install stand above, and the other plugins have pages of their own.
 	[/^## Install\n+You need [\s\S]*?(?=^## Styles)/m, ""],
 	[/^It needs no other plugin and works beside .*\n+/gm, ""],
+	// The Plugin Directory: the ways to install and the picture stand above.
+	[/^!\[The Plugin Directory in Pi:.*\n+/gm, ""],
+	[/^## Install\n+In Pi Roam, open [\s\S]*?(?=^## What it does)/m, ""],
 	// The download brings all of them, and then Setup is where one starts.
 	[/^Then choose \*\*Start with/gm, "With all plugins, choose **Set up your organization** in the sidebar. With this one alone, choose **Start with"],
 	[/, agents and \w+$/gm, " and agents"],
@@ -206,7 +210,7 @@ ${shared(page, path)}
 <header class="top"><div class="wrap">
 <a class="brand" href="${to(pages[0])}" aria-label="Matthias"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
 <nav aria-label="Site">
-${pages.map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.name)}</a>`).join("\n")}
+${pages.map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.menu ?? one.name)}</a>`).join("\n")}
 ${RELEASED[page.id] ? `<a class="github" href="${page.url}">GitHub</a>` : ""}
 </nav>
 </div></header>
@@ -243,6 +247,7 @@ const INSIDE = {
 	apps: () => ["contacts", "offers", "time", "invoices", "projects", "tasks", "knowledge"].map((id) => icon(id, 40)).join(""),
 	connections: (page) =>
 		[GMAIL, DRIVE, ...["github", "slack", "notion", "figma"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
+	directory: () => ["directory", "connections", "themes", "tasks", "knowledge", "time"].map((id) => icon(id, 40)).join(""),
 	themes: () => COLORS.map(([ground, accent]) => `<span class="logo" style="background: ${ground}"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="${accent}"/></svg></span>`).join(""),
 };
 /** As a picture of its own, so its ids and styles stay in it. */
@@ -265,6 +270,16 @@ ${groups.map(({ name, text, logos }) => `<li><h3>${esc(name)}</h3>
 <p>${esc(text)}</p>
 <ul>${Object.entries(logos).map(([file, label]) => `<li><span class="logo"><img src="./readme/logos/${file}.svg" width="24" height="24" alt="" loading="lazy"></span>${esc(label)}</li>`).join("")}</ul></li>`).join("\n")}
 </ul>`;
+
+/** What one can do, in short. `soon` marks what isn't released yet. */
+const facts = ({ name, soon, list }) => `<div class="facts${soon ? " next" : ""}">
+<h3>${esc(name)}</h3>
+<dl>${list.map(([what, text]) => `<div><dt>${esc(what)}</dt><dd>${text}</dd></div>`).join("\n")}</dl>
+</div>`;
+const steps = ({ name, list }) => `<div class="facts">
+<h3>${esc(name)}</h3>
+<ol>${list.map((text) => `<li>${text}</li>`).join("\n")}</ol>
+</div>`;
 
 function start(page) {
 	const { package: id, name, more, last } = page.start;
@@ -317,7 +332,10 @@ ${page.topics
 <p>${esc(topic.text)}</p></div>
 <div class="body">
 ${topic.services ? services(topic.services) : ""}
+${topic.intro ? `<p class="lead">${topic.intro}</p>` : ""}
 ${topic.slides ? slides(topic) : ""}
+${topic.facts ? topic.facts.map(facts).join("\n") : ""}
+${topic.steps ? steps(topic.steps) : ""}
 ${topic.after ? `<p class="after">${esc(topic.after)}</p>` : ""}
 ${topic.plugins.length ? `<ul class="rows">
 ${topic.plugins.map((plugin) => row(plugin)).join("\n")}

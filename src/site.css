@@ -296,6 +296,39 @@ picture img {
 .services + .after {
 	margin-top: 24px;
 }
+.lead + .slides {
+	margin-top: 24px;
+}
+.facts {
+	margin-top: 36px;
+}
+.facts.next {
+	padding-left: 18px;
+	border-left: 3px solid var(--sun);
+}
+.facts h3 {
+	font-size: 21px;
+}
+.facts dl {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 48px;
+	margin-top: 14px;
+}
+.facts dt {
+	font-weight: 600;
+}
+.facts dd {
+	color: var(--ink-2);
+}
+.facts ol {
+	max-width: 42em;
+	margin: 12px 0 0;
+	padding-left: 20px;
+}
+.facts li + li {
+	margin-top: 6px;
+}
 .services {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -770,6 +803,7 @@ aside dd {
 	}
 	.start ol,
 	.services,
+	.facts dl,
 	.topic,
 	.more ul {
 		grid-template-columns: minmax(0, 1fr);
