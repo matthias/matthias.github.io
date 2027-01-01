@@ -341,12 +341,12 @@ export const PAGES = [
 					{
 						name: "Your own inbox",
 						text: "In the next version: apps with a page of their own, opened inside Pi. This one reads Gmail and works with the keyboard.",
-						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An inbox as a page in Pi: six mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
+						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An inbox as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
 					},
 					{
 						name: "Workflows",
 						text: "In the next version: work that goes on at Executor without a chat, once or on a schedule. You see what each run brought.",
-						picture: picture("executor-workflows", 840, 560, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
+						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
 					},
 				],
 				facts: [
