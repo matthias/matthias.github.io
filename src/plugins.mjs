@@ -257,7 +257,7 @@ export const PAGES = [
 		slug: "pi-roam-connections",
 		owner: "matthias",
 		folder: "wizards-google",
-		headline: "Connect your mail, files and tools",
+		headline: "Connect anything",
 		preview: "Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.",
 		lead: "With Connections, Pi’s agents can work with Gmail, Outlook, Google Drive, GitHub, Slack, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
 		note: "This is an early version. Feedback is welcome.",
