@@ -259,7 +259,7 @@ export const PAGES = [
 		folder: "wizards-google",
 		headline: "Connect anything",
 		preview: "Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.",
-		lead: "With Connections, Pi’s agents can work with Gmail, Outlook, Google Drive, GitHub, Slack, Notion and many other services. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
+		lead: "With Connections, Pi’s agents can work with Gmail, Outlook, Google Drive, GitHub, Slack, Notion and many other services. Through Executor they also write workflows and build apps for you. Each account is yours alone until you share it with the team, and you decide what agents may do there.",
 		note: "This is an early version. Feedback is welcome.",
 		figures: [["round", 220], ["sprout", 180]],
 		start: {
@@ -287,6 +287,69 @@ export const PAGES = [
 					{ name: "Many apps at once", text: "Executor and Composio hold your apps and their accounts. Connect one of them, and agents can use those apps. At Executor they can also write workflows and build apps for you.", logos: { executor: "Executor", composio: "Composio" } },
 				],
 				after: "Eighteen more open their own page to sign in, among them Linear, Jira, Canva, Airtable, Trello and Stripe. Any other service with a public MCP server can be added by search or by its address.",
+				plugins: [],
+			},
+			{
+				id: "executor",
+				name: "Executor",
+				text: "All your apps through one account, and workflows and apps your agent makes there.",
+				intro: `<a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. Your agent can also write workflows there and build apps with a page of their own, and you use both inside Pi. Executor is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.`,
+				slides: [
+					{
+						name: "Workflows",
+						text: "Your agent writes the steps, and Executor runs them without a chat, once or on a schedule. You see what each run brought.",
+						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
+					},
+					{
+						name: "Your own apps",
+						text: "Say what you need, and your agent builds an app at Executor that opens inside Pi. This inbox is only an example, after the one on executor.sh.",
+						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An example app, an inbox, as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
+					},
+					{
+						name: "The code",
+						text: "Before an agent saves an app or a workflow, you see all of its files.",
+						picture: picture("executor-code", 1146, 764, undefined, "The file workflows/digest.ts in color, beside a tree with the other files of the workflow."),
+					},
+					{
+						name: "Your apps",
+						text: "Every app behind your account, each with rules of its own: allow, ask first or never.",
+						picture: picture("connections-executor", 1960, 1309, [1000, 876], "An Executor account in Connections, with the apps GitHub, Gmail, Google Calendar, Linear and Notion. For Gmail, looking things up and everything else ask first."),
+					},
+					{
+						name: "Add app",
+						text: "Search Executor’s catalog and add an app without leaving Pi. Its sign-in opens in a tab, and Pi notices when you are done.",
+						picture: picture("executor-add", 1960, 1307, undefined, "The dialog Add an app from Executor, with linear typed: Linear and Linear Insights, each with a button to add it."),
+					},
+				],
+				facts: [
+					{
+						name: "Apps and workflows of your own",
+						list: [
+							["Workflows", "With New workflow you say what should happen, and your agent writes the steps. Start it yourself or on a schedule, read its results, and stop or delete it."],
+							["Your own apps", "With New app you say what you need, such as a board or a dashboard over your accounts, and your agent builds it. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
+							["An example to start from", `Ask for an inbox with keyboard shortcuts, and your agent starts from a ready example for Gmail, after the one on <a href="https://executor.sh">executor.sh</a>. It becomes an app in your Executor, and you can have it changed.`],
+							["You see the code first", "Before an agent saves an app or a workflow, you see all of its files, in color and beside a tree of their folders."],
+							["Pages stay in their app", "A page reaches only the tools of its own app and nothing on the web. Pi asks once before it changes something."],
+						],
+					},
+					{
+						name: "Your apps in Pi",
+						list: [
+							["Rules per app", "Let agents look things up in one app and ask first in another. What changes something always asks."],
+							["Apps in the chat", "Ask which apps you have, and your agent shows them on a card. When one is missing or signed out, a card waits for you, and the agent goes on by itself."],
+							["Apps in a project", "Put an app in a project and start chats about it there, or write @ and its name in a message. Others use accounts of their own or shared ones."],
+							["Sign in from Pi", "Connect an app’s account at Executor, or renew it, from its place in Pi."],
+						],
+					},
+				],
+				steps: {
+					name: "Connect Executor",
+					list: [
+						`Create your team at <a href="https://app.executor.sh">app.executor.sh</a> and add an app there.`,
+						"In Pi, open <strong>Connections</strong> and press <strong>Connect</strong> beside Executor.",
+						"On Executor’s page, set <strong>Tools</strong> to <strong>All tools</strong>, <strong>Access</strong> to <strong>All apps</strong>, and leave <strong>Approvals</strong> on <strong>In your client</strong>.",
+					],
+				},
 				plugins: [],
 			},
 			{
@@ -350,69 +413,6 @@ export const PAGES = [
 				plugins: [],
 			},
 			{
-				id: "executor",
-				name: "Executor",
-				text: "All your apps through one account, and workflows and apps your agent makes there.",
-				intro: `<a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. Your agent can also write workflows there and build apps with a page of their own, and you use both inside Pi. Executor is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.`,
-				slides: [
-					{
-						name: "Your apps",
-						text: "Every app behind your account, each with rules of its own: allow, ask first or never.",
-						picture: picture("connections-executor", 1960, 1309, [1000, 876], "An Executor account in Connections, with the apps GitHub, Gmail, Google Calendar, Linear and Notion. For Gmail, looking things up and everything else ask first."),
-					},
-					{
-						name: "Add app",
-						text: "Search Executor’s catalog and add an app without leaving Pi. Its sign-in opens in a tab, and Pi notices when you are done.",
-						picture: picture("executor-add", 1960, 1307, undefined, "The dialog Add an app from Executor, with linear typed: Linear and Linear Insights, each with a button to add it."),
-					},
-					{
-						name: "Workflows",
-						text: "Your agent writes the steps, and Executor runs them without a chat, once or on a schedule. You see what each run brought.",
-						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
-					},
-					{
-						name: "Your own apps",
-						text: "Say what you need, and your agent builds an app at Executor that opens inside Pi. This inbox is only an example, after the one on executor.sh.",
-						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An example app, an inbox, as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
-					},
-					{
-						name: "The code",
-						text: "Before an agent saves an app or a workflow, you see all of its files.",
-						picture: picture("executor-code", 1146, 764, undefined, "The file workflows/digest.ts in color, beside a tree with the other files of the workflow."),
-					},
-				],
-				facts: [
-					{
-						name: "Your apps in Pi",
-						list: [
-							["Rules per app", "Let agents look things up in one app and ask first in another. What changes something always asks."],
-							["Apps in the chat", "Ask which apps you have, and your agent shows them on a card. When one is missing or signed out, a card waits for you, and the agent goes on by itself."],
-							["Apps in a project", "Put an app in a project and start chats about it there, or write @ and its name in a message. Others use accounts of their own or shared ones."],
-							["Sign in from Pi", "Connect an app’s account at Executor, or renew it, from its place in Pi."],
-						],
-					},
-					{
-						name: "Apps and workflows of your own",
-						list: [
-							["Workflows", "With New workflow you say what should happen, and your agent writes the steps. Start it yourself or on a schedule, read its results, and stop or delete it."],
-							["Your own apps", "With New app you say what you need, such as a board or a dashboard over your accounts, and your agent builds it. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
-							["An example to start from", "Ask for an inbox with keyboard shortcuts, and your agent starts from a ready example for Gmail, after the one on executor.sh. It becomes an app in your Executor, and you can have it changed."],
-							["You see the code first", "Before an agent saves an app or a workflow, you see all of its files, in color and beside a tree of their folders."],
-							["Pages stay in their app", "A page reaches only the tools of its own app and nothing on the web. Pi asks once before it changes something."],
-						],
-					},
-				],
-				steps: {
-					name: "Connect Executor",
-					list: [
-						`Create your team at <a href="https://app.executor.sh">app.executor.sh</a> and add an app there.`,
-						"In Pi, open <strong>Connections</strong> and press <strong>Connect</strong> beside Executor.",
-						"On Executor’s page, set <strong>Tools</strong> to <strong>All tools</strong>, <strong>Access</strong> to <strong>All apps</strong>, and leave <strong>Approvals</strong> on <strong>In your client</strong>.",
-					],
-				},
-				plugins: [],
-			},
-			{
 				id: "connections",
 				name: "The plugin",
 				text: "Its page has every step, the rules and how other plugins use it.",
@@ -455,25 +455,11 @@ export const PAGES = [
 				text: "Ten sets of colors, each light and dark, in three styles.",
 				slides: [
 					{ name: "Settings", text: "Style, colors, background and font are on one page. Your own colors are made from a single one you pick.", picture: picture("themes-settings", 1960, 1304, [1260, 1088], "The settings under Themes: the styles Pi, Rounded and Pixel, light or dark, ten sets of colors, background and font.") },
-					{ name: "Rounded", text: "The page is set into the frame, with round corners.", picture: picture("themes-rounded", 1400, 900, [621, 900], "A chat in the style Rounded and the light green colors Forest.") },
-					{ name: "Pixel", text: "Square corners and a fixed-width font.", picture: picture("themes-pixel", 1400, 900, [621, 900], "The same chat in the style Pixel.") },
-					{ name: "Petrol", text: "One of the darker sets. Cobalt, Violet, Berry and Brick are the others.", picture: picture("themes-petrol", 2000, 1422, [981, 1422], "A chat in the dark blue green colors Petrol, with a plan for an online shop as a table.") },
-					{ name: "High contrast", text: "Black on white with clear outlines, or white on black.", picture: picture("themes-contrast", 1600, 1000, [690, 1000], "A chat in High contrast, black on white with clear outlines.") },
+					{ name: "Rounded", text: "The page is set into the frame, with round corners. The colors here are Cobalt.", picture: picture("themes-rounded", 2000, 1250, [862, 1250], "A chat in the style Rounded and the dark blue colors Cobalt.") },
+					{ name: "Pixel", text: "Square corners and a fixed-width font.", picture: picture("themes-pixel", 2000, 1250, [1120, 1624], "The same chat in the style Pixel.") },
+					{ name: "Petrol", text: "One of the darker sets. Cobalt, Violet, Berry and Brick are the others.", picture: picture("themes-petrol", 2000, 1250, [1120, 1624], "The same chat in the dark blue green colors Petrol.") },
+					{ name: "High contrast", text: "Black on white with clear outlines, or white on black.", picture: picture("themes-contrast", 2000, 1250, [1120, 1624], "A chat in High contrast, black on white with clear outlines.") },
 				],
-				plugins: [],
-			},
-			{
-				id: "backgrounds",
-				name: "Backgrounds",
-				text: "Scenes that move behind your work. You choose how much shows through.",
-				slides: [
-					{ name: "Open sea", text: "A lighthouse and a sailing boat.", picture: picture("themes-open-sea", 2000, 1250, [862, 1250], "A chat in front of the open sea, with a lighthouse and a sailing boat.") },
-					{ name: "Sky", text: "Hills, clouds and soap bubbles. Flowers grow on the message field.", picture: picture("themes-sky", 1600, 1000, [690, 1000], "A chat in front of green hills, clouds and soap bubbles.") },
-					{ name: "Mountains", text: "Northern lights over the snow. Some of it lies on the message field.", picture: picture("themes-snowy-mountains", 1600, 1000, [690, 1000], "A chat in front of snowy mountains at night, with northern lights and a hut.") },
-					{ name: "Under water", text: "Plants, corals, fish and a jellyfish.", picture: picture("themes-under-water", 1600, 1000, [690, 1000], "A chat in front of an underwater scene with plants, corals and fish.") },
-					{ name: "City", text: "The light follows the time of day where you are.", picture: picture("themes-city", 1600, 1000, [690, 1000], "A chat in front of Vienna at dusk, with lit windows by the river.") },
-				],
-				after: "There are more, most of them quieter, and you can make your own. They stand still if your system asks for less motion.",
 				plugins: [],
 			},
 			{
@@ -508,6 +494,21 @@ export const PAGES = [
 				plugins: [],
 			},
 			{
+				id: "backgrounds",
+				name: "Backgrounds",
+				text: "Scenes that move behind your work. You choose how much shows through.",
+				slides: [
+					{ name: "Curvy road", text: "An old racing game at sunset. Leaves gather on the message field.", picture: picture("themes-curvy-road", 2000, 1250, [860, 1240], "A chat in front of a racing game in large pixels: a car drives into the sunset.") },
+					{ name: "Space arcade", text: "A fleet comes down, and a ship fires at it.", picture: picture("themes-space-arcade", 2000, 1250, [860, 1240], "A chat in front of an arcade game in large pixels, with a fleet of little monsters and a planet with a ring.") },
+					{ name: "Characters", text: "Letters and signs run down the screen. The green comes from Make your own.", picture: picture("themes-characters", 2000, 1250, [860, 1240], "A chat in front of columns of green letters and signs on black.") },
+					{ name: "Under water", text: "Plants, corals, fish and a jellyfish. Small fish swim in the message field.", picture: picture("themes-under-water", 2000, 1250, [860, 1240], "A chat in front of an underwater scene with plants, corals and a jellyfish.") },
+					{ name: "Mountains", text: "Northern lights over the snow. Some of it lies on the message field.", picture: picture("themes-snowy-mountains", 2000, 1250, [860, 1240], "A chat in front of snowy mountains at night, with northern lights.") },
+					{ name: "City", text: "The light follows the time of day where you are.", picture: picture("themes-city", 2000, 1250, [860, 1240], "A chat in front of Vienna at dusk, with lit windows by the river.") },
+				],
+				after: "There are more, such as Open sea, Sky and Stars, and you can make your own. They stand still if your system asks for less motion.",
+				plugins: [],
+			},
+			{
 				id: "themes",
 				name: "The plugin",
 				text: "Its page shows all the colors and more backgrounds.",
@@ -524,7 +525,7 @@ export const PAGES = [
 		owner: "matthias",
 		folder: "plugins-for-pi",
 		headline: "Find and install plugins within Pi Roam",
-		site: { url: "https://plugins-for-pi.directory", name: "Open the directory" },
+		site: { url: "https://plugins-for-pi.directory", name: "Open the directory", search: "Search plugins or @author" },
 		preview: "The Plugin Directory in Pi Roam: a search field, categories, trending plugins and topics.",
 		lead: "The Plugin Directory brings plugins-for-pi.directory into Pi Roam. Search more than 2,000 plugins by what you want to do, see what each one can reach, and install it.",
 		figures: [["oval", 170], ["round", 220]],

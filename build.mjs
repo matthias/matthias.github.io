@@ -129,6 +129,8 @@ const INSTEAD = [
 	[/^## Install\n+In Pi Roam, open [\s\S]*?(?=^## What it does)/m, ""],
 	// The download brings all of them, and then Setup is where one starts.
 	[/^Then choose \*\*Start with/gm, "With all plugins, choose **Set up your organization** in the sidebar. With this one alone, choose **Start with"],
+	// The inbox follows an example of Executor's.
+	[/An inbox for Gmail with keyboard shortcuts comes ready: ask your agent for one\./g, "To start from an example, ask your agent for the inbox with keyboard shortcuts, built after the one on [executor.sh](https://executor.sh)."],
 	[/, agents and \w+$/gm, " and agents"],
 	[/who: "\w+", id: \w+,/g, 'who: "server", id: "",'],
 ];
@@ -222,7 +224,7 @@ ${pages.map((one) => `<li><a href="${to(one)}">${esc(one.name)}</a></li>`).join(
 <p>Pi and Pi Roam are made by <a href="${ROAM}">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
 </div></footer>
 <script src="${up}copy.js" defer></script>
-${body.includes('class="slides"') ? `<script src="${up}slides.js" defer></script>\n` : ""}${current ? `<script src="${up}figures.js" defer></script>\n` : ""}</body>
+${body.includes('class="find"') ? `<script src="${up}search.js" defer></script>\n` : ""}${body.includes('class="slides"') ? `<script src="${up}slides.js" defer></script>\n` : ""}${current ? `<script src="${up}figures.js" defer></script>\n` : ""}</body>
 </html>
 `;
 }
@@ -319,7 +321,14 @@ function home(page) {
 <div class="words">
 <h1>${esc(page.headline)}</h1>
 <p>${esc(page.lead)}</p>
-${page.site ? `<a class="button" href="${page.site.url}">${esc(page.site.name)}</a>` : ""}
+${page.site ? `<div class="to">
+<form class="find" action="${page.site.url}/" role="search">
+<input type="search" name="q" aria-label="${esc(page.site.search)}" placeholder="${esc(page.site.search)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="200" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
+<button>Search</button>
+<div id="found" role="listbox" aria-label="Suggestions" hidden></div>
+</form>
+<a href="${page.site.url}">${esc(page.site.name)}</a>
+</div>` : ""}
 ${page.note || !RELEASED[page.id] ? `<p class="testing">${esc(RELEASED[page.id] ? page.note : LATER)}</p>` : ""}
 </div>
 <div class="figures">${page.figures.map(([kind, size]) => figure(kind, size)).join("")}</div>
@@ -413,7 +422,7 @@ for (const page of pages) {
 	for (const file of [...used, "favicon.svg"]) cpSync(join(ROOT, "assets", file), join(to, file));
 	for (const [, file] of [...files.values()].join("").matchAll(/"\.\.?\/readme\/([^"]+)"/g)) cpSync(page.id === "themes" ? join(ROOT, "sources/themes-media", file) : join(page.at, PICTURES, file), join(to, "readme", file));
 	cpSync(join(ROOT, `assets/previews/${page.id}.jpg`), join(to, "preview.jpg"));
-	for (const file of ["site.css", "copy.js", "slides.js"]) cpSync(join(ROOT, "src", file), join(to, file));
+	for (const file of ["site.css", "copy.js", "slides.js", "search.js"]) cpSync(join(ROOT, "src", file), join(to, file));
 	cpSync(join(ROOT, ".cache/figures.js"), join(to, "figures.js"));
 	for (const font of ["geist", "space-grotesk"])
 		cpSync(
