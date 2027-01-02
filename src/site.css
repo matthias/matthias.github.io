@@ -139,6 +139,29 @@ a:hover {
 .intro .testing {
 	font-size: 16px;
 }
+.intro .button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 52px;
+	margin-top: 24px;
+	padding: 0 26px;
+	border-radius: 26px;
+	background: var(--sun);
+	color: #2b1500;
+	font-size: 18px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.intro .button:hover {
+	background: oklch(from var(--sun) calc(l + 0.05) c h);
+}
+.intro .button:focus-visible {
+	outline-color: #fff;
+	border-radius: 26px;
+}
+.intro .button + .testing {
+	margin-top: 28px;
+}
 /* They stand on the picture below, over the edge between the two grounds. */
 .figures {
 	position: relative;

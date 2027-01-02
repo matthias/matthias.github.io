@@ -319,6 +319,7 @@ function home(page) {
 <div class="words">
 <h1>${esc(page.headline)}</h1>
 <p>${esc(page.lead)}</p>
+${page.site ? `<a class="button" href="${page.site.url}">${esc(page.site.name)}</a>` : ""}
 ${page.note || !RELEASED[page.id] ? `<p class="testing">${esc(RELEASED[page.id] ? page.note : LATER)}</p>` : ""}
 </div>
 <div class="figures">${page.figures.map(([kind, size]) => figure(kind, size)).join("")}</div>

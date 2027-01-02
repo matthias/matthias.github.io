@@ -523,10 +523,10 @@ export const PAGES = [
 		slug: "plugins-for-pi",
 		owner: "matthias",
 		folder: "plugins-for-pi",
-		headline: "Find plugins without leaving Pi",
+		headline: "Find and install plugins within Pi Roam",
+		site: { url: "https://plugins-for-pi.directory", name: "Open the directory" },
 		preview: "The Plugin Directory in Pi Roam: a search field, categories, trending plugins and topics.",
 		lead: "The Plugin Directory brings plugins-for-pi.directory into Pi Roam. Search more than 2,000 plugins by what you want to do, see what each one can reach, and install it.",
-		note: "This is an early version. Feedback is welcome.",
 		figures: [["oval", 170], ["round", 220]],
 		start: {
 			git: "git:github.com/matthias/plugins-for-pi",
