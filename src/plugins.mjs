@@ -284,7 +284,7 @@ export const PAGES = [
 					{ name: "Code and design", text: "Code, issues and pull requests, designs and comments, domains and DNS records.", logos: { github: "GitHub", gitlab: "GitLab", figma: "Figma", cloudflare: "Cloudflare" } },
 					{ name: "Team and customers", text: "Pages, messages, tasks, contacts and deals.", logos: { notion: "Notion", slack: "Slack", asana: "Asana", hubspot: "HubSpot", gsales: "gSales" } },
 					{ name: "Posting", text: "Agents publish a post after you have seen it and said yes. On X they can read, too.", logos: { x: "X", linkedin: "LinkedIn" } },
-					{ name: "Many apps at once", text: "Executor and Composio hold your apps and their accounts. Connect one of them, and agents can use those apps.", logos: { executor: "Executor", composio: "Composio" } },
+					{ name: "Many apps at once", text: "Executor and Composio hold your apps and their accounts. Connect one of them, and agents can use those apps. At Executor they can also write workflows and build apps for you.", logos: { executor: "Executor", composio: "Composio" } },
 				],
 				after: "Eighteen more open their own page to sign in, among them Linear, Jira, Canva, Airtable, Trello and Stripe. Any other service with a public MCP server can be added by search or by its address.",
 				plugins: [],
@@ -352,8 +352,8 @@ export const PAGES = [
 			{
 				id: "executor",
 				name: "Executor",
-				text: "All your apps through one account.",
-				intro: `<a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. It is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.`,
+				text: "All your apps through one account, and workflows and apps your agent makes there.",
+				intro: `<a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. Your agent can also write workflows there and build apps with a page of their own, and you use both inside Pi. Executor is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.`,
 				slides: [
 					{
 						name: "Your apps",
@@ -366,14 +366,14 @@ export const PAGES = [
 						picture: picture("executor-add", 1960, 1307, undefined, "The dialog Add an app from Executor, with linear typed: Linear and Linear Insights, each with a button to add it."),
 					},
 					{
-						name: "Your own inbox",
-						text: "Apps with a page of their own open inside Pi. This one reads Gmail and works with the keyboard.",
-						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An inbox as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
+						name: "Workflows",
+						text: "Your agent writes the steps, and Executor runs them without a chat, once or on a schedule. You see what each run brought.",
+						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
 					},
 					{
-						name: "Workflows",
-						text: "Work that goes on at Executor without a chat, once or on a schedule. You see what each run brought.",
-						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
+						name: "Your own apps",
+						text: "Say what you need, and your agent builds an app at Executor that opens inside Pi. This inbox is only an example, after the one on executor.sh.",
+						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An example app, an inbox, as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
 					},
 					{
 						name: "The code",
@@ -394,9 +394,9 @@ export const PAGES = [
 					{
 						name: "Apps and workflows of your own",
 						list: [
-							["Apps your agent builds", "With New app you say what you need, such as an inbox, a board or a dashboard over your accounts. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
-							["A ready inbox for Gmail", "Move with J and K, open, archive, search, write and keep notes. A mail you sent can be taken back for 10 seconds."],
-							["Workflows", "With New workflow your agent writes work in several steps. Start it yourself or on a schedule, read its results, and stop or delete it."],
+							["Workflows", "With New workflow you say what should happen, and your agent writes the steps. Start it yourself or on a schedule, read its results, and stop or delete it."],
+							["Your own apps", "With New app you say what you need, such as a board or a dashboard over your accounts, and your agent builds it. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
+							["An example to start from", "Ask for an inbox with keyboard shortcuts, and your agent starts from a ready example for Gmail, after the one on executor.sh. It becomes an app in your Executor, and you can have it changed."],
 							["You see the code first", "Before an agent saves an app or a workflow, you see all of its files, in color and beside a tree of their folders."],
 							["Pages stay in their app", "A page reaches only the tools of its own app and nothing on the web. Pi asks once before it changes something."],
 						],
