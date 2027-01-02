@@ -817,6 +817,7 @@ function PollCard({ workspace, thing, Drawn, icon }: CardProps) {
 				id: "how",
 				name: "How it works",
 				text: "You see what was found, choose, and bring it over.",
+				video: { name: "move-in", width: 1920, height: 1080, says: "404 chats from 24 sample projects, from the first look to an open chat. The copying is shown 32 times faster.", alt: "Move in looks for work on this computer and lists the projects it found. All chats and skills are chosen and brought over, the projects fill the sidebar, and a chat opens." },
 				slides: [
 					{ name: "Choose", text: "All projects or only some, from the last 30 days, the last 90 days or everything.", picture: picture("move-choice", 1960, 1225, [1200, 1131], "The page Bring over your work in Pi, with a list of projects, the app each comes from and its number of chats. All are ticked, and below is the button Bring over.") },
 					{ name: "MCP servers", text: "Skills and MCP servers come only if you tick them. Keys stay behind.", picture: picture("move-choice-servers", 1960, 1225, [1200, 788], "The list of MCP servers to bring over: two are ticked, one is not, and one can’t come along because it needs a key or a variable.") },

@@ -285,6 +285,10 @@ ${slides.map((slide, i) => `<figure id="${id}-${i + 1}">${shot(slide.picture, ".
 </div>
 </div>`;
 
+/** A short film without sound. `src/slides.js` starts it once it is in view. */
+const video = ({ name, width, height, says, alt }) => `<figure class="video"><video src="./videos/${name}.mp4" poster="./shots/${name}-video.webp" width="${width}" height="${height}" controls muted playsinline preload="none" aria-label="${esc(alt)}"></video>
+<figcaption>${esc(says)}</figcaption></figure>`;
+
 /** The services an agent can work with, in groups, with their logos. */
 const services = (groups) => `<ul class="services">
 ${groups.map(({ name, text, logos }) => `<li><h3>${esc(name)}</h3>
@@ -404,6 +408,7 @@ ${page.topics
 <div class="body">
 ${topic.services ? services(topic.services) : ""}
 ${topic.intro ? `<p class="lead">${topic.intro}</p>` : ""}
+${topic.video ? video(topic.video) : ""}
 ${topic.slides ? slides(topic) : ""}
 ${topic.list ? thingsList() : ""}
 ${topic.facts ? topic.facts.map((one) => (one.cards ? cards(one) : facts(one))).join("\n") : ""}
@@ -483,7 +488,7 @@ for (const page of [OVERVIEW, ...pages]) {
 		writeFileSync(join(to, name), reachable(text));
 	}
 	// Only the pictures this repository's pages show.
-	const used = new Set([...files.values()].flatMap((text) => text.match(/(?:shots|figures)\/[\w-]+\.webp/g) ?? []));
+	const used = new Set([...files.values()].flatMap((text) => text.match(/(?:shots|figures|videos)\/[\w-]+\.(?:webp|mp4)/g) ?? []));
 	for (const file of [...used, "favicon.svg"]) cpSync(join(ROOT, "assets", file), join(to, file));
 	for (const [, file] of [...files.values()].join("").matchAll(/"\.\.?\/readme\/([^"]+)"/g)) cpSync(page.id === "themes" ? join(ROOT, "sources/themes-media", file) : join(page.at, PICTURES, file), join(to, "readme", file));
 	cpSync(join(ROOT, `assets/previews/${page.id}.jpg`), join(to, "preview.jpg"));
