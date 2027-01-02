@@ -323,6 +323,29 @@ export const PAGES = [
 				plugins: [],
 			},
 			{
+				id: "care",
+				name: "Shared accounts",
+				text: "In the next version: you see whose sign-in an account uses, and what needs you.",
+				slides: [
+					{ name: "Needs you", text: "Expired sign-ins and shared accounts that wait for someone are at the top, with the button that helps. The others show when agents last used them.", picture: picture("connections-needs-you", 1960, 1307, [1200, 1027], "Connections in Pi. At the top, under Needs you: Google Calendar with an expired sign-in, and two shared accounts to take over. Below are the accounts only for Mia and those shared with the team.") },
+					{ name: "Take over", text: "When the person who signed in is removed from your Pi, the account pauses. Someone else takes it over, and its rules stay.", picture: picture("connections-paused", 1434, 956, undefined, "A shared Google Drive account, paused because the person who signed in left this Pi, with the buttons Take over and Disconnect and its rules below.") },
+					{ name: "Disconnect", text: "Before you disconnect a shared account, you see which chats used it in the last 7 days.", picture: picture("connections-disconnect", 1500, 1000, undefined, "The question whether to disconnect office@northlight.example, with two chats that used it and two more that Mia can’t open.") },
+				],
+				facts: [
+					{
+						name: "Coming in the next version",
+						soon: true,
+						list: [
+							["Who signed in", "Every shared account says whose sign-in agents work with."],
+							["A pause when someone leaves", "The sign-in of a person you remove is deleted. Agents can’t use the account until an Editor or Admin takes it over, with the same account or another one."],
+							["A hint when access ends", "If someone only loses access to the place, the account goes on, and Editors are told."],
+							["Clear from the start", "Before you sign in, the page says what agents may do with the new account at first."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
 				id: "executor",
 				name: "Executor",
 				text: "All your apps through one account.",
