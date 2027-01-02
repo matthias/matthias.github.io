@@ -25,7 +25,7 @@ function described(page) {
 	if (at === undefined) throw new Error(`No checkout of ${page.slug}`);
 	// A plugin that installs from GitHub without npm has no package.json.
 	const manifest = json(at, existsSync(join(at, "package.json")) ? "package.json" : "plugin.json");
-	const github = `${page.owner}/${page.slug}`;
+	const github = `${page.owner}/${page.repo ?? page.slug}`;
 	const url = `https://github.com/${github}`;
 	// The README's word counts: it can ask for more than the package does.
 	const pi =

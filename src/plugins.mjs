@@ -598,6 +598,8 @@ export const PAGES = [
 		menu: "Things",
 		short: "Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.",
 		slug: "open-things",
+		// The repository was renamed; the page keeps its address. GitHub forwards the old name as long as nobody takes it.
+		repo: "pi-roam-open-things",
 		owner: "matthias",
 		folder: "open-things",
 		headline: "Pi Roam for your office documents",
@@ -610,7 +612,7 @@ export const PAGES = [
 		start: {
 			name: "Install Open Things",
 			downloads: [
-				{ name: "Open Things", url: "https://github.com/matthias/open-things/releases/latest/download/open-things.tar.gz", folder: "~/open-things", text: "Keep the folder: Pi runs the plugin from there. It takes about 100 MB." },
+				{ name: "Open Things", url: "https://github.com/matthias/pi-roam-open-things/releases/latest/download/open-things.tar.gz", folder: "~/open-things", text: "Keep the folder: Pi runs the plugin from there. It takes about 100 MB." },
 				{ name: "Office files", url: "https://github.com/matthias/open-things-office/releases/latest/download/open-things-office.tar.gz", folder: "~/open-things-office", text: "For Word, Excel and PowerPoint, after Open Things. On a Mac with Apple silicon or on Linux (x64). It takes about 200 MB." },
 			],
 			last: {
@@ -776,8 +778,8 @@ function PollCard({ workspace, thing, Drawn, icon }: CardProps) {
 				more: {
 					name: "A format of your own",
 					list: [
-						["Start from an example", "Copy <a href=\"https://github.com/matthias/open-things/tree/main/editors/checklist\">Checklist</a>, the smallest format. In a repository of your own, start from <a href=\"https://github.com/matthias/open-things/tree/main/test/acme-boards\">acme-boards</a>."],
-						["Read how it works", "The <a href=\"https://github.com/matthias/open-things/blob/main/artifacts/README.md\">guide for plugin authors</a> describes the files of a format, the preview and its types."],
+						["Start from an example", "Copy <a href=\"https://github.com/matthias/pi-roam-open-things/tree/main/editors/checklist\">Checklist</a>, the smallest format. In a repository of your own, start from <a href=\"https://github.com/matthias/pi-roam-open-things/tree/main/test/acme-boards\">acme-boards</a>."],
+						["Read how it works", "The <a href=\"https://github.com/matthias/pi-roam-open-things/blob/main/artifacts/README.md\">guide for plugin authors</a> describes the files of a format, the preview and its types."],
 					],
 				},
 				plugins: [],
