@@ -501,5 +501,18 @@ for (const page of [OVERVIEW, ...pages]) {
 		);
 	console.log(`${page.slug || "overview"}: ${files.size - 1} plugins`);
 }
+// What has to lie at the bare address as it is, such as the file Google Search Console knows the site by. Never remove that one.
+cpSync(join(ROOT, "assets/root"), DIST, { recursive: true });
+const addresses = [SITE, ...pages.flatMap((page) => [placeOf(page), ...pluginsOf(page).map((plugin) => `${placeOf(page)}${plugin.id}/`)])];
+writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${addresses.map((address) => `<url><loc>${address}</loc></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}sitemap.xml
+`);
 // GitHub Pages serves the files as they are.
 writeFileSync(join(DIST, ".nojekyll"), "");

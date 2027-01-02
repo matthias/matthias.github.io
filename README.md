@@ -27,3 +27,5 @@ GitHub can only build the site when every repository on it is public. Until then
 ## License
 
 The figures are under [CC BY 4.0](figures/LICENSE).
+
+`assets/root` lies at the bare address as it is. The file `google….html` in it proves to Google Search Console whose site this is: it has to stay. The build also writes `sitemap.xml` and `robots.txt`.
