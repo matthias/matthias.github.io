@@ -600,9 +600,10 @@ export const PAGES = [
 		slug: "open-things",
 		owner: "matthias",
 		folder: "open-things",
-		headline: "Let agents do the office work",
+		headline: "Pi Roam for your office documents",
 		preview: "The page Things in Pi Roam with previews of slides, an Excel file, a whiteboard, a Word file and more.",
-		lead: "Ask for a deck, a report, a spreadsheet or a dashboard, and an agent in Pi Roam makes it. You edit the same file by hand, comment on it and share it with your team. Pi runs on your own computer, with the AI model you choose.",
+		lead: "Open Things lets you and your agents work on popular document formats such as Excel, Word and PowerPoint. We support 13 formats. Each file is a thing in Pi Roam. Documents, spreadsheets and decks can also go to Google Drive, as Google Docs, Sheets and Slides.",
+		leadHtml: `Open Things lets you and your agents work on popular document formats such as Excel, Word and PowerPoint. <a href="#formats">We support 13 formats</a>. Each file is a <a href="https://docs.earendil.com/pi/latest/roam#places-and-things">thing in Pi Roam</a>. Documents, spreadsheets and decks can also go to Google Drive, as Google Docs, Sheets and Slides. Based on <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a> and <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>.`,
 		note: "This is an early version. Feedback is welcome.",
 		figures: [["sprout", 180], ["oval", 190]],
 		pi: "1.12",
@@ -648,33 +649,41 @@ export const PAGES = [
 			{
 				id: "formats",
 				name: "Formats",
-				text: "Each one is a small plugin that you can switch on or off.",
+				text: "13 of them. Each one is a small plugin that you can switch on or off.",
 				facts: [
+					{
+						name: "Office files",
+						list: [
+							["Excel", "Open an .xlsx or start a new one. The cells an agent changed are marked.", "excel"],
+							["Word", "Open a .docx or start a new one. You can download it at any time.", "word"],
+							["PowerPoint", "Open a .pptx or start a new one, with speaker notes.", "powerpoint"],
+							["Google Docs, Sheets and Slides", "The Download menu saves a new copy to your Google Drive. This needs <a href=\"../pi-roam-connections/\">Connections</a>.", "drive"],
+						],
+					},
 					{
 						name: "Write and calculate",
 						list: [
-							["Slides", "Decks with your fonts and colors, speaker notes, transitions and a full screen view. Export as PowerPoint or PDF."],
-							["Doc", "Reports, plans and proposals with tables, charts and tabs. Agents can suggest changes that you accept or reject. Export as Word or PDF."],
-							["Sheet", "Budgets, trackers and lists with formulas, charts and dropdowns. Export as Excel or CSV."],
-							["Data", "Dashboards and reports with charts, numbers and filters, from files you add. Export as PDF."],
+							["Slides", "Decks with your fonts and colors, speaker notes, transitions and a full screen view. Export as PowerPoint or PDF.", "slides"],
+							["Doc", "Reports, plans and proposals with tables, charts and tabs. Agents can suggest changes that you accept or reject. Export as Word or PDF.", "doc"],
+							["Sheet", "Budgets, trackers and lists with formulas, charts and dropdowns. Export as Excel or CSV.", "sheet"],
+							["Data", "Dashboards and reports with charts, numbers and filters, from files you add. Export as PDF.", "data"],
 						],
 					},
 					{
 						name: "Draw and design",
 						list: [
-							["Whiteboard", "Sticky notes, shapes, arrows and tables, for a workshop, a flow or a plan. Export as a picture."],
-							["Design", "Screens, landing pages, posters and prototypes side by side on one canvas. Export as PDF or pictures."],
-							["Design System", "The colors, fonts and parts of your brand. Slides and designs can use them."],
-							["Motion", "Short films with scenes and sound, such as an explainer or a launch clip. Export as MP4 or GIF."],
+							["Whiteboard", "Sticky notes, shapes, arrows and tables, for a workshop, a flow or a plan. Export as a picture.", "whiteboard"],
+							["Design", "Screens, landing pages, posters and prototypes side by side on one canvas. Export as PDF or pictures.", "design"],
+							["Design System", "The colors, fonts and parts of your brand. Slides and designs can use them.", "system"],
+							["Motion", "Short films with scenes and sound, such as an explainer or a launch clip. Export as MP4 or GIF.", "motion"],
 						],
 					},
 					{
 						name: "And more",
 						list: [
-							["Page", "A small tool, a poll, a calculator or any other web page. The agent writes it, you comment."],
-							["Checklist", "Sections to fill in. It is also the example for a format of your own."],
-							["Office files", "Real Word, Excel and PowerPoint files. See <a href=\"#office\">below</a>."],
-							["Your own", "Whatever is missing can be added. See <a href=\"#extend\">Add your own</a>."],
+							["Page", "A small tool, a poll, a calculator or any other web page. The agent writes it, you comment.", "page"],
+							["Checklist", "Sections to fill in. It is also the example for a format of your own.", "checklist"],
+							["Your own", "Whatever is missing can be added. See <a href=\"#extend\">Add your own</a>.", "own"],
 						],
 					},
 				],
@@ -704,7 +713,7 @@ export const PAGES = [
 					{
 						name: "A format is a plugin",
 						list: [
-							["Write one", "A contract, a page, and a guide that tells agents how to work with it. Checklist is the smallest example to copy."],
+							["Write one", "A contract, a page, and a guide that tells agents how to work with it. See <a href=\"#developers\">For developers</a>."],
 							["Or install one", "A format can come from anyone’s repository. You add it like every other plugin."],
 							["It fits in by itself", "A new format shows under New thing and on the page Things, with a preview."],
 							["Agents know it", "They find it, make files with it and edit them, without a change to Open Things."],
@@ -715,7 +724,7 @@ export const PAGES = [
 						list: [
 							["On the same page", "Things also lists what other plugins make in your projects and chats, such as diagrams, whiteboards and notebooks."],
 							["draw.io, for example", "With the <a href=\"https://github.com/rcarmo/pi-roam-plugins\">draw.io plugin by rcarmo</a>, your diagrams are next to your decks and open in Pi."],
-							["With their own picture", "A plugin can add a small preview of its things for this page. Without one, its icon is there."],
+							["With their own picture", "A plugin can add a <a href=\"#developers\">small preview</a> of its things for this page. Without one, its icon is there."],
 						],
 					},
 					{
@@ -726,6 +735,45 @@ export const PAGES = [
 						],
 					},
 				],
+				plugins: [],
+			},
+			{
+				id: "developers",
+				name: "For developers",
+				text: "Show your plugin’s things on the page Things, or add a format.",
+				facts: [
+					{
+						name: "A preview of your things",
+						list: [
+							["Listed without any work", "Things shows every kind that has a page and that agents may make. Its card has the kind’s icon."],
+							["A picture from your plugin", "Contribute a component named after your kind, with <code>-card</code> at the end, to Pi’s own <code>Components</code>."],
+							["No dependency", "You import nothing from Open Things. Your plugin works the same without it."],
+							["Draw it or let us", "Give <code>Drawn</code> a table, text, colors, a drawing or a page, or return an element of your own."],
+						],
+					},
+				],
+				code: {
+					name: "web.tsx, for the kind acme.polls.poll",
+					text: `import { Components, componentOf, plugin, useHeld } from "@earendil-works/pi-roam/v1/web";
+
+const Card = plugin("acme.polls").component<CardProps>("poll-card");
+
+self.contribute(Components, [componentOf(Card, PollCard)]);
+
+function PollCard({ workspace, thing, Drawn, icon }: CardProps) {
+  const held = useHeld(PollKind.contract, { workspace, thing }, READ);
+  if (held.kind !== "ready") return icon;
+  const { question } = held.held.data;
+  return <Drawn preview={{ show: "text", lines: [{ text: question, as: "title" }] }} />;
+}`,
+				},
+				more: {
+					name: "A format of your own",
+					list: [
+						["Start from an example", "Copy <a href=\"https://github.com/matthias/open-things/tree/main/editors/checklist\">Checklist</a>, the smallest format. In a repository of your own, start from <a href=\"https://github.com/matthias/open-things/tree/main/test/acme-boards\">acme-boards</a>."],
+						["Read how it works", "The <a href=\"https://github.com/matthias/open-things/blob/main/artifacts/README.md\">guide for plugin authors</a> describes the files of a format, the preview and its types."],
+					],
+				},
 				plugins: [],
 			},
 			{

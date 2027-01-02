@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
+import { format } from "./src/formats.mjs";
 import { icon } from "./src/icons.mjs";
 import { DRIVE, GMAIL } from "./src/logos.mjs";
 import { ON, OVERVIEW, PAGES, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
@@ -294,7 +295,7 @@ ${groups.map(({ name, text, logos }) => `<li><h3>${esc(name)}</h3>
 /** What one can do, in short. `soon` marks what isn't released yet. */
 const facts = ({ name, soon, list }) => `<div class="facts${soon ? " next" : ""}">
 <h3>${esc(name)}</h3>
-<dl>${list.map(([what, text]) => `<div><dt>${esc(what)}</dt><dd>${text}</dd></div>`).join("\n")}</dl>
+<dl>${list.map(([what, text, sign]) => `<div${sign ? ' class="sign"' : ""}><dt>${sign ? format(sign) : ""}${esc(what)}</dt><dd>${text}</dd></div>`).join("\n")}</dl>
 </div>`;
 const steps = ({ name, list }) => `<div class="facts">
 <h3>${esc(name)}</h3>
@@ -361,7 +362,7 @@ function home(page) {
 <section class="intro"><div class="wrap">
 <div class="words">
 <h1>${esc(page.headline)}</h1>
-<p>${esc(page.lead)}</p>
+<p>${page.leadHtml ?? esc(page.lead)}</p>
 ${page.site ? `<div class="to">
 <form class="find" action="${page.site.url}/" role="search">
 <input type="search" name="q" aria-label="${esc(page.site.search)}" placeholder="${esc(page.site.search)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="200" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
@@ -386,6 +387,8 @@ ${topic.services ? services(topic.services) : ""}
 ${topic.intro ? `<p class="lead">${topic.intro}</p>` : ""}
 ${topic.slides ? slides(topic) : ""}
 ${topic.facts ? topic.facts.map(facts).join("\n") : ""}
+${topic.code ? `<figure class="code-block"><figcaption>${esc(topic.code.name)}</figcaption><pre tabindex="0"><code>${esc(topic.code.text)}</code></pre></figure>` : ""}
+${topic.more ? facts(topic.more) : ""}
 ${topic.steps ? steps(topic.steps) : ""}
 ${topic.after ? `<p class="after">${esc(topic.after)}</p>` : ""}
 ${topic.plugins.length ? `<ul class="rows">
