@@ -315,6 +315,11 @@ export const PAGES = [
 						picture: picture("connections-mail", 1960, 1328, [860, 1240], "A chat in which an agent wants to send a mail to a client. The mail is shown in full, with the buttons Don’t send and Send."),
 					},
 					{
+						name: "New files",
+						text: "Agents can create Google Docs, Sheets and presentations once you allow it. You see each file before it is made.",
+						picture: picture("connections-new-file", 816, 391, undefined, "A card in the chat: an agent wants to create the Google Sheet Budget 2027. Its rows are shown, with the buttons Don’t allow and Allow once."),
+					},
+					{
 						name: "In the chat",
 						text: "When an agent needs a service that isn’t connected, it shows a card and waits. Once you have signed in, it goes on by itself.",
 						picture: picture("connections-chat", 1535, 410, undefined, "A card in the chat: Your agent would like to use Gmail, with the buttons Not now and Connect Gmail."),
@@ -325,7 +330,7 @@ export const PAGES = [
 			{
 				id: "care",
 				name: "Shared accounts",
-				text: "In the next version: you see whose sign-in an account uses, and what needs you.",
+				text: "You see whose sign-in an account uses, and what needs you.",
 				slides: [
 					{ name: "Needs you", text: "Expired sign-ins and shared accounts that wait for someone are at the top, with the button that helps. The others show when agents last used them.", picture: picture("connections-needs-you", 1960, 1307, [1200, 1027], "Connections in Pi. At the top, under Needs you: Google Calendar with an expired sign-in, and two shared accounts to take over. Below are the accounts only for Mia and those shared with the team.") },
 					{ name: "Take over", text: "When the person who signed in is removed from your Pi, the account pauses. Someone else takes it over, and its rules stay.", picture: picture("connections-paused", 1434, 956, undefined, "A shared Google Drive account, paused because the person who signed in left this Pi, with the buttons Take over and Disconnect and its rules below.") },
@@ -333,8 +338,7 @@ export const PAGES = [
 				],
 				facts: [
 					{
-						name: "Coming in the next version",
-						soon: true,
+						name: "Good to know",
 						list: [
 							["Who signed in", "Every shared account says whose sign-in agents work with."],
 							["A pause when someone leaves", "The sign-in of a person you remove is deleted. Agents can’t use the account until an Editor or Admin takes it over, with the same account or another one."],
@@ -363,18 +367,23 @@ export const PAGES = [
 					},
 					{
 						name: "Your own inbox",
-						text: "In the next version: apps with a page of their own, opened inside Pi. This one reads Gmail and works with the keyboard.",
+						text: "Apps with a page of their own open inside Pi. This one reads Gmail and works with the keyboard.",
 						picture: picture("executor-inbox", 1960, 1307, [1200, 1067], "An inbox as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back."),
 					},
 					{
 						name: "Workflows",
-						text: "In the next version: work that goes on at Executor without a chat, once or on a schedule. You see what each run brought.",
+						text: "Work that goes on at Executor without a chat, once or on a schedule. You see what each run brought.",
 						picture: picture("executor-workflows", 1462, 975, undefined, "The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed."),
+					},
+					{
+						name: "The code",
+						text: "Before an agent saves an app or a workflow, you see all of its files.",
+						picture: picture("executor-code", 1146, 764, undefined, "The file workflows/digest.ts in color, beside a tree with the other files of the workflow."),
 					},
 				],
 				facts: [
 					{
-						name: "What you can do today",
+						name: "Your apps in Pi",
 						list: [
 							["Rules per app", "Let agents look things up in one app and ask first in another. What changes something always asks."],
 							["Apps in the chat", "Ask which apps you have, and your agent shows them on a card. When one is missing or signed out, a card waits for you, and the agent goes on by itself."],
@@ -383,8 +392,7 @@ export const PAGES = [
 						],
 					},
 					{
-						name: "Coming in the next version",
-						soon: true,
+						name: "Apps and workflows of your own",
 						list: [
 							["Apps your agent builds", "With New app you say what you need, such as an inbox, a board or a dashboard over your accounts. It opens on a card in the chat, and large in a project, in the colors of your Pi."],
 							["A ready inbox for Gmail", "Move with J and K, open, archive, search, write and keep notes. A mail you sent can be taken back for 10 seconds."],
