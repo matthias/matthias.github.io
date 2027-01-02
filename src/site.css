@@ -1076,10 +1076,6 @@ aside dd {
 	.github {
 		display: none !important;
 	}
-	/* However many there are: all of them are one tap away, and the one that is open. */
-	.top nav a:not(:first-child, [aria-current]) {
-		display: none;
-	}
 }
 
 @media (max-width: 370px) {
@@ -1094,4 +1090,11 @@ aside dd {
 }
 .facts + .after {
 	margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+	/* However many there are: all of them are one tap away, and the one that is open. */
+	.top nav a:not(:first-child, [aria-current]) {
+		display: none;
+	}
 }

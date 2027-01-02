@@ -266,6 +266,7 @@ const INSIDE = {
 	connections: (page) =>
 		[GMAIL, DRIVE, ...["github", "slack", "notion", "figma"].map((name) => logo(page, name))].map((svg) => `<span class="logo">${svg}</span>`).join(""),
 	things: () => ["offers", "themes", "knowledge", "time", "tasks"].map((id) => icon(id, 40)).join(""),
+	move: () => ["projects", "tasks", "knowledge", "directory"].map((id) => icon(id, 40)).join(""),
 	directory: () => ["directory", "connections", "themes", "tasks", "knowledge", "time"].map((id) => icon(id, 40)).join(""),
 	themes: () => COLORS.map(([ground, accent]) => `<span class="logo" style="background: ${ground}"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="${accent}"/></svg></span>`).join(""),
 };

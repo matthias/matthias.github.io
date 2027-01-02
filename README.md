@@ -4,7 +4,7 @@ A small site on GitHub Pages about our plugins for Pi Roam: a page for each repo
 
 The texts about a plugin are its README. `src/plugins.mjs` has the words of the pages, and says which plugins are listed, in which topic, and with which picture. The figures in `figures` are drawn in the browser; `assets/figures` has still pictures of them for browsers that can't. `src/icons.mjs` has the icon each plugin has in Pi, in the colours of a wizards theme: a new plugin needs its icon there.
 
-The start of the site lists all of them, with the pictures from `assets/previews`. On a phone the menu has only the start and the open page.
+The start of the site lists all of them, with the pictures from `assets/previews`. On small screens the menu has only the start and the open page.
 
 `ON` in `src/plugins.mjs` switches each repository on or off. What is off has no page and isn't mentioned on the others; the build stops when it still is.
 

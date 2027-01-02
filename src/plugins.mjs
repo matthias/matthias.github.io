@@ -7,13 +7,13 @@ export const ROAM = "https://pi.dev/roam";
  * Which repositories the site shows. One that is off has no page, no entry in the menu and no card, and the others
  * don't mention it. Its page stays below, ready to be switched on.
  */
-export const ON = { apps: false, connections: true, themes: true, directory: true, things: true };
+export const ON = { apps: false, connections: true, themes: true, directory: true, things: true, move: true };
 
 /**
  * Which repositories people can get: public, and with a way to install that was tried. The page of one that isn't out says so, and has
  * no ways to install and no links to its code or packages; neither have the other pages.
  */
-export const RELEASED = { apps: true, connections: true, themes: true, directory: true, things: true };
+export const RELEASED = { apps: true, connections: true, themes: true, directory: true, things: true, move: true };
 
 const picture = (name, width, height, phone, alt) => ({ name, width, height, phone, alt });
 const ORGANIZATION = picture("organization", 1960, 1328, [860, 1240], "Organization in Pi, for Larkfield Studio, with its info, its brand, its pricing and its own data.");
@@ -39,9 +39,9 @@ export const OVERVIEW = {
 	name: "All plugins",
 	slug: "",
 	headline: "Plugins for Pi Roam",
-	short: "Connect your services, make files with agents, change how Pi looks and find more plugins.",
+	short: "Connect your services, make files with agents, bring over your work from Claude or Codex, change how Pi looks and find more plugins.",
 	preview: "The plugins for Pi Roam on this site, each with a picture.",
-	lead: "Connect your services, make files with agents, change how Pi looks and find more plugins. Each one installs on its own and is open source.",
+	lead: "Connect your services, make files with agents, bring over your work from Claude or Codex, change how Pi looks and find more plugins. Each one installs on its own and is open source.",
 	figures: [["round", 200], ["bean", 170]],
 	topics: [],
 };
@@ -733,6 +733,81 @@ export const PAGES = [
 				name: "The editors",
 				text: "Both projects are open source.",
 				intro: `The editors for slides, docs, sheets, whiteboards and the other formats come from <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a>, those for Office files from <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>. Open Things brings them into Pi.`,
+				plugins: [],
+			},
+		],
+	},
+	{
+		id: "move",
+		name: "Move in",
+		short: "Brings your projects and chats from Claude Code, Cowork and Codex into Pi.",
+		slug: "pi-roam-move-in",
+		owner: "matthias",
+		folder: "wizards-move-in",
+		headline: "Move in with your work from Claude or Codex",
+		preview: "The page Bring over your work in Pi Roam, with a list of projects and their chats to choose from.",
+		lead: "You have worked with Claude Code, Cowork or Codex, and your projects and chats are on your computer. Move in finds them and brings them into Pi Roam, so that you can look things up and go on there.",
+		note: "This is an early version. Feedback is welcome.",
+		figures: [["drop", 230], ["sprout", 180]],
+		pi: "1.12",
+		start: {
+			git: "git:github.com/matthias/pi-roam-move-in@plugin",
+			name: "Install Move in",
+			last: {
+				name: "Look for your work",
+				text: "Open <strong>Move in</strong> in the sidebar and press <strong>Look for my work</strong>. In a new Pi, choose a model provider first; the sidebar comes after that. Only an owner of the Pi can use it, because the chats are in their home folder.",
+			},
+		},
+		topics: [
+			{
+				id: "how",
+				name: "How it works",
+				text: "You see what was found, choose, and bring it over.",
+				slides: [
+					{ name: "Choose", text: "All projects or only some, from the last 30 days, the last 90 days or everything.", picture: picture("move-choice", 1960, 1225, [1200, 1131], "The page Bring over your work in Pi, with a list of projects, the app each comes from and its number of chats. All are ticked, and below is the button Bring over.") },
+					{ name: "MCP servers", text: "Skills and MCP servers come only if you tick them. Keys stay behind.", picture: picture("move-choice-servers", 1960, 1225, [1200, 788], "The list of MCP servers to bring over: two are ticked, one is not, and one can’t come along because it needs a key or a variable.") },
+					{ name: "Go on", text: "A chat you began in the other app, in its project in Pi.", picture: picture("move-chat", 1960, 1225, [1200, 1013], "A chat in Pi that was brought over, with its messages, its steps and the files it changed.") },
+					{ name: "Artifacts", text: "Each project lists the artifacts its chats published. They open on claude.ai.", picture: picture("move-artifacts", 1960, 1225, [1200, 523], "The page Artifacts of a project in Pi, with four titles and their dates.") },
+				],
+				facts: [
+					{
+						name: "Good to know",
+						list: [
+							["Nothing is lost", "Your work is copied. The old apps and their files stay as they are."],
+							["Again any time", "Nothing comes twice. A chat you went on with in the old app gets its newer messages."],
+							["And back", "You can remove what was brought over. Chats you went on with in Pi stay."],
+							["Private", "Everything is read on the computer Pi runs on, and only you see the chats. If you go on with one, its history goes to the model you choose."],
+						],
+					},
+				],
+				plugins: [],
+			},
+			{
+				id: "what",
+				name: "What comes along",
+				text: "And what stays behind.",
+				facts: [
+					{
+						name: "Comes along",
+						list: [
+							["Chats", "With their titles, dates, steps and results, and Pi’s search finds them. Chats you had archived come archived."],
+							["Projects", "Each repository becomes one project, with its worktrees. Projects from Cowork come with their folder, instructions and links."],
+							["Artifacts", "As links, listed in their project."],
+							["Skills", "Linked, so that there is one version of each. Every Pi on the computer can then use them."],
+							["Instructions", "Your own CLAUDE.md and AGENTS.md count for all chats in this Pi."],
+							["MCP servers", "With their name and their address or command. Where a server offers it, you sign in again in Pi."],
+						],
+					},
+					{
+						name: "Stays behind",
+						list: [
+							["What is only on the web", "Chats, projects and connectors on claude.ai or chatgpt.com."],
+							["Keys and sign-ins", "A server that only works with a key can’t come. The page lists it, so you know."],
+							["Settings and automation", "Commands, subagents, hooks and schedules."],
+							["Pictures from tools", "Such as screenshots an agent took."],
+						],
+					},
+				],
 				plugins: [],
 			},
 		],
