@@ -1,6 +1,7 @@
 // The icon each format of Open Things has in Pi, from its `shared/icons.tsx`: Google's Material Symbols (Apache-2.0), and a sheet
 // with a letter for Office files.
-import { DRIVE } from "./logos.mjs";
+import { readFileSync } from "node:fs";
+import { icon } from "./icons.mjs";
 
 const FILE = "M263.72-96Q234-96 213-117.15T192-168v-624q0-29.7 21.15-50.85Q234.3-864 264-864h312l192 192v504q0 29.7-21.16 50.85Q725.68-96 695.96-96H263.72ZM528-624v-168H264v624h432v-456H528ZM264-792v189-189 624-624Z";
 
@@ -19,10 +20,21 @@ const FORMATS = {
 	word: [FILE, "M316-476 394-216 480-440 566-216 644-476"],
 	powerpoint: [FILE, "M400-190V-464H500A78 78 0 0 1 500-308H400"],
 	own: ["M444-444H240v-72h204v-204h72v204h204v72H516v204h-72v-204Z"],
+	grid: ["M216-528q-29.7 0-50.85-21.15Q144-570.3 144-600v-144q0-29.7 21.15-50.85Q186.3-816 216-816h144q29.7 0 50.85 21.15Q432-773.7 432-744v144q0 29.7-21.15 50.85Q389.7-528 360-528H216Zm0 384q-29.7 0-50.85-21.15Q144-186.3 144-216v-144q0-29.7 21.15-50.85Q186.3-432 216-432h144q29.7 0 50.85 21.15Q432-389.7 432-360v144q0 29.7-21.15 50.85Q389.7-144 360-144H216Zm384-384q-29.7 0-50.85-21.15Q528-570.3 528-600v-144q0-29.7 21.15-50.85Q570.3-816 600-816h144q29.7 0 50.85 21.15Q816-773.7 816-744v144q0 29.7-21.15 50.85Q773.7-528 744-528H600Zm0 384q-29.7 0-50.85-21.15Q528-186.3 528-216v-144q0-29.7 21.15-50.85Q570.3-432 600-432h144q29.7 0 50.85 21.15Q816-389.7 816-360v144q0 29.7-21.15 50.85Q773.7-144 744-144H600ZM216-600h144v-144H216v144Zm384 0h144v-144H600v144Zm0 384h144v-144H600v144Zm-384 0h144v-144H216v144Z"],
+	picture: ["M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm48-72h432L552-480 444-336l-72-96-108 144Z"],
+	poll: ["M288-288h72v-240h-72v240Zm156 0h72v-384h-72v384Zm156 0h72v-144h-72v144ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Z"],
 };
 
-export function format(id) {
-	if (id === "drive") return DRIVE;
+/** What has a logo of its own shows that, in color. */
+const LOGOS = ["excel", "word", "powerpoint", "google-docs", "google-sheets", "google-slides", "drawio"];
+
+export function line(id) {
 	const [path, letter] = FORMATS[id];
 	return `<svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${path}"/>${letter ? `<path d="${letter}" fill="none" stroke="currentColor" stroke-width="68"/>` : ""}</svg>`;
+}
+
+export function format(id) {
+	if (id.startsWith("plugin:")) return icon(id.slice(7), 36);
+	if (!LOGOS.includes(id)) return line(id);
+	return `<img src="data:image/svg+xml;base64,${readFileSync(new URL(`logos/${id}.svg`, import.meta.url)).toString("base64")}" width="24" height="24" alt="">`;
 }

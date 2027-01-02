@@ -652,12 +652,14 @@ export const PAGES = [
 				text: "13 of them. Each one is a small plugin that you can switch on or off.",
 				facts: [
 					{
-						name: "Office files",
+						name: "Office and Google files",
 						list: [
 							["Excel", "Open an .xlsx or start a new one. The cells an agent changed are marked.", "excel"],
+							["Google Sheets", "Save a sheet or an Excel file to your Drive as a Google Sheet.", "google-sheets"],
 							["Word", "Open a .docx or start a new one. You can download it at any time.", "word"],
+							["Google Docs", "Save a doc or a Word file to your Drive as a Google Doc.", "google-docs"],
 							["PowerPoint", "Open a .pptx or start a new one, with speaker notes.", "powerpoint"],
-							["Google Docs, Sheets and Slides", "The Download menu saves a new copy to your Google Drive. This needs <a href=\"../pi-roam-connections/\">Connections</a>.", "drive"],
+							["Google Slides", "Save a deck or a PowerPoint file to your Drive as Google Slides. Saving to Google needs <a href=\"../pi-roam-connections/\">Connections</a>.", "google-slides"],
 						],
 					},
 					{
@@ -693,8 +695,9 @@ export const PAGES = [
 			{
 				id: "office",
 				name: "Office files",
-				text: "Real Word, Excel and PowerPoint files, with a plugin of their own.",
+				text: "Real Excel, Word and PowerPoint files, with a plugin of their own.",
 				slides: [
+					{ name: "Excel", text: "An estimate with formulas and formatting, in a real .xlsx.", picture: picture("things-excel-file", 1960, 1225, undefined, "An Excel file opened in Pi: an estimate with services, hours, rates and totals.") },
 					{ name: "Word", text: "Use a .docx you have, or start a new one. You can download it at any time.", picture: picture("things-word", 1960, 1225, undefined, "A Word file with a heading, a table and text, opened in Pi.") },
 					{ name: "PowerPoint", text: "Slides with speaker notes, saved as .pptx.", picture: picture("things-powerpoint", 1960, 1225, undefined, "A PowerPoint file with five slides, opened in Pi.") },
 				],
@@ -712,26 +715,28 @@ export const PAGES = [
 				facts: [
 					{
 						name: "A format is a plugin",
+						cards: "steps",
 						list: [
-							["Write one", "A contract, a page, and a guide that tells agents how to work with it. See <a href=\"#developers\">For developers</a>."],
-							["Or install one", "A format can come from anyone’s repository. You add it like every other plugin."],
-							["It fits in by itself", "A new format shows under New thing and on the page Things, with a preview."],
-							["Agents know it", "They find it, make files with it and edit them, without a change to Open Things."],
+							["Write or install one", "A format comes as a plugin, from anyone’s repository or <a href=\"#developers\">written by you</a>."],
+							["It shows up", "You find it under New thing, and its files on the page Things, with a preview."],
+							["Agents use it", "They find it, make files with it and edit them, without a change to Open Things."],
 						],
 					},
 					{
 						name: "Other plugins",
+						cards: "signs",
 						list: [
-							["On the same page", "Things also lists what other plugins make in your projects and chats, such as diagrams, whiteboards and notebooks."],
-							["draw.io, for example", "With the <a href=\"https://github.com/rcarmo/pi-roam-plugins\">draw.io plugin by rcarmo</a>, your diagrams are next to your decks and open in Pi."],
-							["With their own picture", "A plugin can add a <a href=\"#developers\">small preview</a> of its things for this page. Without one, its icon is there."],
+							["On the same page", "Things also lists what other plugins make, such as diagrams, whiteboards and notebooks.", "grid"],
+							["draw.io, for example", "With the <a href=\"https://github.com/rcarmo/pi-roam-plugins\">plugin by rcarmo</a>, your diagrams are next to your decks and open in Pi.", "drawio"],
+							["With their own picture", "A plugin can add a <a href=\"#developers\">small preview</a> of its things. Without one, its icon is there.", "picture"],
 						],
 					},
 					{
 						name: "The rest comes from Pi",
+						cards: "signs",
 						list: [
-							["Your services", "<a href=\"../pi-roam-connections/\">Connections</a> brings mail, files and other apps to your agents."],
-							["More plugins", "The <a href=\"../plugins-for-pi/\">Plugin Directory</a> has plugins for schedules, a shared browser, memory and using the apps on your computer."],
+							["Your services", "<a href=\"../pi-roam-connections/\">Connections</a> brings mail, files and other apps to your agents.", "plugin:connections"],
+							["More plugins", "The <a href=\"../plugins-for-pi/\">Plugin Directory</a> has plugins for schedules, a shared browser, memory and using the apps on your computer.", "plugin:directory"],
 						],
 					},
 				],
@@ -741,6 +746,7 @@ export const PAGES = [
 				id: "developers",
 				name: "For developers",
 				text: "Show your plugin’s things on the page Things, or add a format.",
+				list: true,
 				facts: [
 					{
 						name: "A preview of your things",
@@ -780,7 +786,7 @@ function PollCard({ workspace, thing, Drawn, icon }: CardProps) {
 				id: "editors",
 				name: "The editors",
 				text: "Both projects are open source.",
-				intro: `The editors for slides, docs, sheets, whiteboards and the other formats come from <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a>, those for Office files from <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>. Open Things brings them into Pi.`,
+				intro: `The editors for slides, docs, sheets, whiteboards and the other formats come from <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a>, those for Office files from <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>. Open Things brings them into Pi. The names and logos of Microsoft, Google and draw.io belong to their owners, who have nothing to do with Open Things.`,
 				plugins: [],
 			},
 		],

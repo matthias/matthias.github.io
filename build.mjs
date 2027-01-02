@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
-import { format } from "./src/formats.mjs";
+import { format, line } from "./src/formats.mjs";
 import { icon } from "./src/icons.mjs";
 import { DRIVE, GMAIL } from "./src/logos.mjs";
 import { ON, OVERVIEW, PAGES, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
@@ -292,6 +292,25 @@ ${groups.map(({ name, text, logos }) => `<li><h3>${esc(name)}</h3>
 <ul>${Object.entries(logos).map(([file, label]) => `<li><span class="logo"><img src="./readme/logos/${file}.svg" width="24" height="24" alt="" loading="lazy"></span>${esc(label)}</li>`).join("")}</ul></li>`).join("\n")}
 </ul>`;
 
+/** The same in cards: numbered, as what follows one another, or each with its sign. */
+const cards = ({ name, cards, list }) => `<div class="facts">
+<h3>${esc(name)}</h3>
+<${cards === "steps" ? "ol" : "ul"} class="cards ${cards}" style="--in-a-row: ${list.length}">${list.map(([what, text, sign]) => `<li>${sign ? format(sign) : ""}<h4>${esc(what)}</h4><p>${text}</p></li>`).join("\n")}</${cards === "steps" ? "ol" : "ul"}>
+</div>`;
+
+/** The page Things, drawn: two files of Open Things, and a poll of another plugin without and with a preview. */
+const LIST = [
+	{ name: "Bakery website", kind: "Slides", sign: "slides", shows: '<img src="./shots/list-deck.webp" width="322" height="213" alt="" loading="lazy">' },
+	{ name: "Relaunch estimate", kind: "Excel file", sign: "excel", shows: '<img src="./shots/list-excel.webp" width="322" height="213" alt="" loading="lazy">' },
+	{ name: "Friday lunch", kind: "Poll", sign: "poll", shows: line("poll"), says: "<strong>Without a preview</strong> Your kind’s icon" },
+	{ name: "Friday lunch", kind: "Poll", sign: "poll", shows: "<b>Where do we eat on Friday?</b>", says: "<strong>With a preview</strong> What <code>PollCard</code> returns" },
+];
+const thingsList = () => `<figure class="things-list">
+<p class="head-line">Things</p>
+<ul>${LIST.map(({ name, kind, sign, shows, says }) => `<li${says ? ' class="yours"' : ""}><div class="card"><div class="shows">${shows}</div><p>${line(sign)}<span>${esc(name)}</span></p><small>${esc(kind)}</small></div>${says ? `<p class="says">${says}</p>` : ""}</li>`).join("\n")}</ul>
+<figcaption>The page Things with files of Open Things and a poll from your plugin.</figcaption>
+</figure>`;
+
 /** What one can do, in short. `soon` marks what isn't released yet. */
 const facts = ({ name, soon, list }) => `<div class="facts${soon ? " next" : ""}">
 <h3>${esc(name)}</h3>
@@ -386,7 +405,8 @@ ${page.topics
 ${topic.services ? services(topic.services) : ""}
 ${topic.intro ? `<p class="lead">${topic.intro}</p>` : ""}
 ${topic.slides ? slides(topic) : ""}
-${topic.facts ? topic.facts.map(facts).join("\n") : ""}
+${topic.list ? thingsList() : ""}
+${topic.facts ? topic.facts.map((one) => (one.cards ? cards(one) : facts(one))).join("\n") : ""}
 ${topic.code ? `<figure class="code-block"><figcaption>${esc(topic.code.name)}</figcaption><pre tabindex="0"><code>${esc(topic.code.text)}</code></pre></figure>` : ""}
 ${topic.more ? facts(topic.more) : ""}
 ${topic.steps ? steps(topic.steps) : ""}
