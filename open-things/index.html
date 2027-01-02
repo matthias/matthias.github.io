@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Things: Pi Roam for your office documents</title>
+<meta name="description" content="Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.">
+<link rel="canonical" href="https://matthias.github.io/open-things/">
+<meta property="og:title" content="Open Things: Pi Roam for your office documents">
+<meta property="og:description" content="Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthias.github.io/open-things/">
+<meta property="og:image" content="https://matthias.github.io/open-things/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page Things in Pi Roam with previews of slides, an Excel file, a whiteboard, a Word file and more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./../" aria-label="Matthias, all plugins"><img src="./favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<nav aria-label="Site">
+<a href="./../">All plugins</a>
+<a href="./../pi-roam-connections/">Connections</a>
+<a href="./../pi-roam-wizards-themes/">Themes</a>
+<a href="./../plugins-for-pi/">Directory</a>
+<a href="./" aria-current="page">Things</a>
+<a href="./../pi-roam-move-in/">Move in</a>
+<a class="github" href="https://github.com/matthias/pi-roam-open-things">GitHub</a>
+</nav>
+</div></header>
+<main>
+<section class="intro"><div class="wrap">
+<div class="words">
+<h1>Pi Roam for your office documents</h1>
+<p>Open Things lets you and your agents work on popular document formats such as Excel, Word and PowerPoint. <a href="#formats">We support 13 formats</a>. Each file is a <a href="https://docs.earendil.com/pi/latest/roam#places-and-things">thing in Pi Roam</a>. Documents, spreadsheets and decks can also go to Google Drive, as Google Docs, Sheets and Slides. Based on <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a> and <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>.</p>
+
+<p class="testing">This is an early version. Feedback is welcome.</p>
+</div>
+<div class="figures"><span class="figure" data-figure="sprout" style="--size: 180px" aria-hidden="true"><img src="./figures/sprout.webp" width="180" height="180" alt=""></span><span class="figure" data-figure="oval" style="--size: 190px" aria-hidden="true"><img src="./figures/oval.webp" width="190" height="190" alt=""></span></div>
+</div></section>
+<section class="start" id="start" aria-labelledby="start-name"><div class="wrap">
+<h2 id="start-name">Get started</h2>
+<ol>
+<li><h3><a href="https://pi.dev/roam">Get Pi Roam</a></h3>
+<p>You need version 1.12 or newer. If you have it, go on with step 2.</p></li>
+<li><h3>Install Open Things</h3>
+<fieldset class="tabs"><legend>What to install</legend>
+<label><input type="radio" name="way" checked>Open Things</label>
+<label><input type="radio" name="way">Office files</label>
+<div class="panel"><p>Paste this into Terminal. It downloads the plugin into a folder.</p>
+<div class="command"><code tabindex="0">curl -fL https://github.com/matthias/pi-roam-open-things/releases/latest/download/open-things.tar.gz | tar xz -C ~</code><button type="button" data-copy="curl -fL https://github.com/matthias/pi-roam-open-things/releases/latest/download/open-things.tar.gz | tar xz -C ~" aria-label="Copy the command for Terminal">Copy</button></div>
+<p>Then in Pi, press Cmd+K, type “plugins”, choose Add plugin and paste the folder.</p>
+<div class="command"><code tabindex="0">~/open-things</code><button type="button" data-copy="~/open-things" aria-label="Copy the folder">Copy</button></div>
+<p>Keep the folder: Pi runs the plugin from there. It takes about 100 MB.</p></div>
+<div class="panel"><p>Paste this into Terminal. It downloads the plugin into a folder.</p>
+<div class="command"><code tabindex="0">curl -fL https://github.com/matthias/open-things-office/releases/latest/download/open-things-office.tar.gz | tar xz -C ~</code><button type="button" data-copy="curl -fL https://github.com/matthias/open-things-office/releases/latest/download/open-things-office.tar.gz | tar xz -C ~" aria-label="Copy the command for Terminal">Copy</button></div>
+<p>Then in Pi, press Cmd+K, type “plugins”, choose Add plugin and paste the folder.</p>
+<div class="command"><code tabindex="0">~/open-things-office</code><button type="button" data-copy="~/open-things-office" aria-label="Copy the folder">Copy</button></div>
+<p>For Word, Excel and PowerPoint, after Open Things. On a Mac with Apple silicon or on Linux (x64). It takes about 200 MB.</p></div>
+</fieldset></li>
+<li><h3>Make something</h3>
+<p>Choose <strong>Things</strong> in the sidebar and press <strong>New thing</strong>. Or ask an agent in a chat, for example for a deck about your next offer.</p></li>
+</ol>
+<p class="note">To update, run the same command again and restart Pi. What you made stays.</p>
+</div></section>
+<div class="wrap list" id="plugins">
+<section class="topic" id="work" aria-labelledby="work-name">
+<div class="title"><h2 id="work-name">From request to file</h2>
+<p>You ask in a chat. What you get is a file you can go on with.</p></div>
+<div class="body">
+
+
+<figure class="video"><video src="./videos/open-things.mp4" poster="./shots/open-things-video.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="An agent looks up a mail and makes a deck beside the chat. It changes the hours in an Excel file, and the changed cells are marked. The page Things opens with files in several formats, and a spreadsheet is saved to Google Drive."></video>
+<figcaption>A deck from a mail, a change in Excel, a copy in Google Drive. With sound.</figcaption></figure>
+<div class="slides" role="group" aria-label="From request to file in pictures">
+<ul class="names">
+<li><a href="#work-1" aria-current="true">Beside a chat</a></li>
+<li><a href="#work-2">Things</a></li>
+<li><a href="#work-3">Slides</a></li>
+<li><a href="#work-4">Whiteboard</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="work-1"><picture><img src="./shots/things-excel.webp" width="1960" height="1165" alt="A chat beside an Excel file. The agent has raised the hours of the workshop from 16 to 24, and the cells that changed are marked." loading="lazy"></picture><figcaption>Open a chat next to the file. You see what the agent changes while it works.</figcaption></figure>
+<figure id="work-2"><picture><img src="./shots/things-things.webp" width="1960" height="1225" alt="The page Things in Pi with previews of slides, an Excel file, a whiteboard, a Word file, a doc, a sheet and a poster." loading="lazy"></picture><figcaption>All your files on one page, each with a preview.</figcaption></figure>
+<figure id="work-3"><picture><img src="./shots/things-slides.webp" width="1960" height="1225" alt="A deck with three slides, opened in Pi, with the settings of the slide beside it." loading="lazy"></picture><figcaption>Edit a deck in Pi. Comment on a spot, and an agent can work on it.</figcaption></figure>
+<figure id="work-4"><picture><img src="./shots/things-whiteboard.webp" width="1960" height="1225" alt="A whiteboard with colored notes in two groups, three steps joined by arrows, and a small table." loading="lazy"></picture><figcaption>Notes, shapes, arrows and tables on one large sheet.</figcaption></figure>
+</div>
+</div>
+
+<div class="facts">
+<h3>How it works</h3>
+<dl><div><dt>You ask</dt><dd>Say in a chat what you need. The agent makes it as a file you can open, not as text in the chat.</dd></div>
+<div><dt>You both edit</dt><dd>Change it by hand or let the agent do it. In Excel files the cells it changed are marked.</dd></div>
+<div><dt>You comment</dt><dd>Mark a spot and say what should be different. Agents can read the comments, answer them and make the change.</dd></div>
+<div><dt>Your team joins</dt><dd>Share a file, or the chat with the agent in it. You choose who may look, comment or edit, and that goes for agents too.</dd></div>
+<div><dt>It starts from what you have</dt><dd>Write @ and the name of a file. With <a href="../pi-roam-connections/">Connections</a>, agents also look things up in your mail, files and apps.</dd></div>
+<div><dt>You take it along</dt><dd>Download it as PowerPoint, Word, Excel, PDF, picture or video, depending on the format.</dd></div>
+<div><dt>Or save it to Google Drive</dt><dd>The Download menu puts a new file into your Drive, also as Google Slides, Docs or Sheets, and links to it. This needs <a href="../pi-roam-connections/">Connections</a>.</dd></div></dl>
+</div>
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="formats" aria-labelledby="formats-name">
+<div class="title"><h2 id="formats-name">Formats</h2>
+<p>13 of them. Each one is a small plugin that you can switch on or off.</p></div>
+<div class="body">
+
+
+
+
+
+<div class="facts">
+<h3>Office and Google files</h3>
+<dl><div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTM4IDhIMTkuMzM0QTIuMzM0IDIuMzM0IDAgMDAxNyAxMC4zMzRWMjBoMjF6IiBmaWxsPSIjMjFhMzY2Ii8+PHBhdGggZD0iTTU2LjY2NiA4SDM4djEyaDIxdi05LjY2NkEyLjMzNCAyLjMzNCAwIDAwNTYuNjY2IDh6IiBmaWxsPSIjMzNjNDgxIi8+PHBhdGggZmlsbD0iIzEwN2M0MSIgZD0iTTM4IDMyaDIxdjEySDM4eiIvPjxwYXRoIGQ9Ik0zOCA0NFYzMkgxN3YyMS42NjZBMi4zMzQgMi4zMzQgMCAwMDE5LjMzNCA1NmgzNy4zMzJBMi4zMzQgMi4zMzQgMCAwMDU5IDUzLjY2NlY0NHoiIGZpbGw9IiMxODVjMzciLz48cGF0aCBmaWxsPSIjMTA3YzQxIiBkPSJNMTcgMjBoMjF2MTJIMTd6Ii8+PHBhdGggZmlsbD0iIzIxYTM2NiIgZD0iTTM4IDIwaDIxdjEySDM4eiIvPjxwYXRoIGQ9Ik0zMyAyMC4zM3YyNi4zNGExLjczNCAxLjczNCAwIDAxLS4wNC40QTIuMzE0IDIuMzE0IDAgMDEzMC42NyA0OUgxN1YxOGgxMy42N0EyLjMyNiAyLjMyNiAwIDAxMzMgMjAuMzN6IiBvcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zNCAyMC4zM3YyNC4zNEEzLjM2MiAzLjM2MiAwIDAxMzAuNjcgNDhIMTdWMTdoMTMuNjdBMy4zNDIgMy4zNDIgMCAwMTM0IDIwLjMzeiIgb3BhY2l0eT0iLjEiLz48cGF0aCBkPSJNMzMgMjAuMzN2MjQuMzRBMi4zMjYgMi4zMjYgMCAwMTMwLjY3IDQ3SDE3VjE4aDEzLjY3QTIuMzI2IDIuMzI2IDAgMDEzMyAyMC4zM3oiIG9wYWNpdHk9Ii4yIi8+PHBhdGggZD0iTTMyIDIwLjMzdjI0LjM0QTIuMzI2IDIuMzI2IDAgMDEyOS42NyA0N0gxN1YxOGgxMi42N0EyLjMyNiAyLjMyNiAwIDAxMzIgMjAuMzN6IiBvcGFjaXR5PSIuMSIvPjxyZWN0IHg9IjQiIHk9IjE4IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHJ4PSIyLjMzMyIgZmlsbD0iIzEwN2M0MSIvPjxwYXRoIGQ9Ik0xMS4yMjYgMzkuNTg0bDQuOTA3LTcuNjA1LTQuNDk1LTcuNTYyaDMuNjE3bDIuNDU0IDQuODMzcS4zMzkuNjg4LjQ2NSAxLjAyNmguMDMycS4yNDMtLjU1LjUwOC0xLjA2OGwyLjYyMy00Ljc5MmgzLjMyMWwtNC42MTEgNy41MiA0LjcyNyA3LjY0N2gtMy41MzJsLTIuODM1LTUuMzA5YTQuNDMzIDQuNDMzIDAgMDEtLjMzOC0uNzA5aC0uMDQzYTMuMzQ1IDMuMzQ1IDAgMDEtLjMyNy42ODhsLTIuOTIgNS4zM3oiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" width="24" height="24" alt="">Excel</dt><dd>Open an .xlsx or start a new one. The cells an agent changed are marked.</dd></div>
+<div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE5MiAxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgd2lkdGg9IjE5MiI+PHJlY3QgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxOTIiIHdpZHRoPSIxOTIiLz48Zz48cG9seWdvbiBmaWxsPSIjMTg4MDM4IiBwb2ludHM9IjExNiw4IDE2MCw1MiAxMzgsNTYgMTE2LDUyIDExMiwzMCIvPjxwYXRoIGQ9Ik0xMTYsNTJWOEg0NGMtNi42MywwLTEyLDUuMzctMTIsMTJ2MTUyYzAsNi42Myw1LjM3LDEyLDEyLDEyaDEwNGM2LjYzLDAsMTItNS4zNywxMi0xMlY1MkgxMTZ6IiBmaWxsPSIjMzRBODUzIi8+PHBhdGggZD0iTTU2LDc2djU4aDgwVjc2SDU2eiBNOTEsMTI0SDY2di0xNGgyNVYxMjR6IE05MSwxMDBINjZWODZoMjVWMTAweiBNMTI2LDEyNGgtMjV2LTE0aDI1VjEyNHogTTEyNiwxMDBoLTI1IFY4NmgyNVYxMDB6IiBmaWxsPSIjRkZGRkZGIi8+PC9nPjwvc3ZnPg==" width="24" height="24" alt="">Google Sheets</dt><dd>Save a sheet or an Excel file to your Drive as a Google Sheet.</dd></div>
+<div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE5LjMzMyA1NmgzNy4zMzRBMi4zMzMgMi4zMzMgMCAwMDU5IDUzLjY2N1Y0NEgxN3Y5LjY2N0EyLjMzMyAyLjMzMyAwIDAwMTkuMzMzIDU2eiIgZmlsbD0iIzEwM2Y5MSIvPjxwYXRoIGQ9Ik01Ni42NjcgOEgxOS4zMzNBMi4zMzMgMi4zMzMgMCAwMDE3IDEwLjMzM1YyMGg0MnYtOS42NjdBMi4zMzMgMi4zMzMgMCAwMDU2LjY2NyA4eiIgZmlsbD0iIzQxYTVlZSIvPjxwYXRoIGZpbGw9IiMxODVhYmQiIGQ9Ik0xNyAzMmg0MnYxMkgxN3oiLz48cGF0aCBmaWxsPSIjMmI3Y2QzIiBkPSJNMTcgMjBoNDJ2MTJIMTd6Ii8+PHBhdGggZD0iTTMzIDIwLjMzdjI2LjM0YTEuNzM0IDEuNzM0IDAgMDEtLjA0LjRBMi4zMTQgMi4zMTQgMCAwMTMwLjY3IDQ5SDE3VjE4aDEzLjY3QTIuMzI2IDIuMzI2IDAgMDEzMyAyMC4zM3oiIG9wYWNpdHk9Ii4yIi8+PHBhdGggZD0iTTM0IDIwLjMzdjI0LjM0QTMuMzYyIDMuMzYyIDAgMDEzMC42NyA0OEgxN1YxN2gxMy42N0EzLjM0MiAzLjM0MiAwIDAxMzQgMjAuMzN6IiBvcGFjaXR5PSIuMSIvPjxwYXRoIGQ9Ik0zMyAyMC4zM3YyNC4zNEEyLjMyNiAyLjMyNiAwIDAxMzAuNjcgNDdIMTdWMThoMTMuNjdBMi4zMjYgMi4zMjYgMCAwMTMzIDIwLjMzeiIgb3BhY2l0eT0iLjIiLz48cGF0aCBkPSJNMzIgMjAuMzN2MjQuMzRBMi4zMjYgMi4zMjYgMCAwMTI5LjY3IDQ3SDE3VjE4aDEyLjY3QTIuMzI2IDIuMzI2IDAgMDEzMiAyMC4zM3oiIG9wYWNpdHk9Ii4xIi8+PHJlY3QgeD0iNCIgeT0iMTgiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgcng9IjIuMzMzIiBmaWxsPSIjMTg1YWJkIi8+PHBhdGggZD0iTTEzLjU3NCAzNS44OTJxLjA2OS41NC4wOS45NDFoLjA1M3EuMDMxLS4zOC4xMjEtLjkydC4xNzUtLjkxbDIuNDU0LTEwLjU4NmgzLjE3M2wyLjUzOCAxMC40MjhhMTUuMTMgMTUuMTMgMCAwMS4zMTcgMS45NjdoLjA0M2ExNS4wMTggMTUuMDE4IDAgMDEuMjY0LTEuOTAzbDIuMDMtMTAuNDkyaDIuODg4bC0zLjU1NCAxNS4xNjZoLTMuMzc0TDE4LjM3IDI5LjUzNnEtLjEwNS0uNDM0LS4yMzgtMS4xMzItLjEzMi0uNjk4LS4xNjQtMS4wMTVoLS4wNDJxLS4wNDIuMzctLjE2NCAxLjF0LS4xOTUgMS4wNzhsLTIuMjc0IDEwLjAxNmgtMy40MjdMOC4yOCAyNC40MTdoMi45NGwyLjIxMSAxMC42MDhxLjA3NC4zMjguMTQzLjg2N3oiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" width="24" height="24" alt="">Word</dt><dd>Open a .docx or start a new one. You can download it at any time.</dd></div>
+<div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE5MiAxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgd2lkdGg9IjE5MiI+PHJlY3QgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxOTIiIHdpZHRoPSIxOTIiLz48Zz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE0IiB3aWR0aD0iNzYiIHg9IjU4IiB5PSI5OCIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMTQiIHdpZHRoPSI1NiIgeD0iNTgiIHk9IjEyMiIvPjxwb2x5Z29uIGZpbGw9IiMxOTY3RDIiIHBvaW50cz0iMTE2LDUyIDE0MC4xMyw1Ni41NiAxNjAsNTIgMTE2LDggMTA5LjkzLDI4Ljg2Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNCIgd2lkdGg9Ijc2IiB4PSI1OCIgeT0iNzQiLz48cGF0aCBkPSJNMTE2LDUyVjhINDRjLTYuNjMsMC0xMiw1LjM3LTEyLDEydjE1MmMwLDYuNjMsNS4zNywxMiwxMiwxMmgxMDRjNi42MywwLDEyLTUuMzcsMTItMTJWNTJIMTE2eiBNMTEyLDEzNCBINjB2LTEwaDUyVjEzNHogTTEzMiwxMTBINjB2LTEwaDcyVjExMHogTTEzMiw4Nkg2MFY3Nmg3MlY4NnoiIGZpbGw9IiM0Mjg1RjQiLz48L2c+PC9zdmc+" width="24" height="24" alt="">Google Docs</dt><dd>Save a doc or a Word file to your Drive as a Google Doc.</dd></div>
+<div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTU5IDMxLjc1di41QTIzLjgyMyAyMy44MjMgMCAwMTM1LjI1IDU2aC0uNWEyMy42NSAyMy42NSAwIDAxLTE2Ljc5LTdjLS4zMi0uMzItLjY0LS42Ni0uOTQtMS0uMjktLjMyLS41Ny0uNjYtLjg0LTFBMjMuNTYgMjMuNTYgMCAwMTExIDMyLjI1di0uNUEyMy41IDIzLjUgMCAwMTE1LjQzIDE4YTExLjgzMyAxMS44MzMgMCAwMS43NS0xIDIzLjcwNCAyMy43MDQgMCAwMTE4LjU3LTloLjVBMjMuODIzIDIzLjgyMyAwIDAxNTkgMzEuNzV6IiBmaWxsPSIjZDM1MjMwIi8+PHBhdGggZD0iTTU5IDMydi0uMjI4QTIzLjg0MiAyMy44NDIgMCAwMDM1LjIyOCA4SDM1djI0eiIgZmlsbD0iI2ZmOGY2YiIvPjxwYXRoIGQ9Ik0xMSAzMS43NzJWMzJoMjRWOGgtLjIyN0EyMy44NDIgMjMuODQyIDAgMDAxMSAzMS43NzJ6IiBmaWxsPSIjZWQ2YzQ3Ii8+PHBhdGggZD0iTTMzIDIwLjMzdjI2LjM0YTEuNzM0IDEuNzM0IDAgMDEtLjA0LjRBMi4zMTQgMi4zMTQgMCAwMTMwLjY3IDQ5SDE3Ljk2Yy0uMzItLjMyLS42NC0uNjYtLjk0LTEtLjI5LS4zMi0uNTctLjY2LS44NC0xQTIzLjU2IDIzLjU2IDAgMDExMSAzMi4yNXYtLjVBMjMuNSAyMy41IDAgMDExNS40MyAxOGgxNS4yNEEyLjMyNiAyLjMyNiAwIDAxMzMgMjAuMzN6IiBvcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zNCAyMC4zM3YyNC4zNEEzLjM2MiAzLjM2MiAwIDAxMzAuNjcgNDhIMTcuMDJjLS4yOS0uMzItLjU3LS42Ni0uODQtMUEyMy41NiAyMy41NiAwIDAxMTEgMzIuMjV2LS41QTIzLjUgMjMuNSAwIDAxMTUuNDMgMThhMTEuODMzIDExLjgzMyAwIDAxLjc1LTFoMTQuNDlBMy4zNDIgMy4zNDIgMCAwMTM0IDIwLjMzeiIgb3BhY2l0eT0iLjEiLz48cGF0aCBkPSJNMzMgMjAuMzN2MjQuMzRBMi4zMjYgMi4zMjYgMCAwMTMwLjY3IDQ3SDE2LjE4QTIzLjU2IDIzLjU2IDAgMDExMSAzMi4yNXYtLjVBMjMuNSAyMy41IDAgMDExNS40MyAxOGgxNS4yNEEyLjMyNiAyLjMyNiAwIDAxMzMgMjAuMzN6IiBvcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zMiAyMC4zM3YyNC4zNEEyLjMyNiAyLjMyNiAwIDAxMjkuNjcgNDdIMTYuMThBMjMuNTYgMjMuNTYgMCAwMTExIDMyLjI1di0uNUEyMy41IDIzLjUgMCAwMTE1LjQzIDE4aDE0LjI0QTIuMzI2IDIuMzI2IDAgMDEzMiAyMC4zM3oiIG9wYWNpdHk9Ii4xIi8+PHJlY3QgeD0iNCIgeT0iMTgiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgcng9IjIuMzM0IiBmaWxsPSIjYzQzZTFjIi8+PHBhdGggZD0iTTE4LjQ2MyAyNC4xNTdhNi4xNjQgNi4xNjQgMCAwMTQuMTUyIDEuMjQ4IDQuNTE5IDQuNTE5IDAgMDExLjQ0MSAzLjYxMiA1LjEzIDUuMTMgMCAwMS0uNzEyIDIuNzAxIDQuODEzIDQuODEzIDAgMDEtMi4wMjcgMS44MzkgNi43MjggNi43MjggMCAwMS0zLjA0NC42NTZoLTIuODgxdjUuNWgtMi45NTVWMjQuMTU3em0tMy4wNzEgNy42OGgyLjU0M2EzLjI0NSAzLjI0NSAwIDAwMi4yNDgtLjY4OCAyLjU3OCAyLjU3OCAwIDAwLjc2LTIuMDEzcTAtMi41Ny0yLjkxMy0yLjU3aC0yLjYzOHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" width="24" height="24" alt="">PowerPoint</dt><dd>Open a .pptx or start a new one, with speaker notes.</dd></div>
+<div class="sign"><dt><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE5MiAxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgd2lkdGg9IjE5MiI+PHJlY3QgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxOTIiIHdpZHRoPSIxOTIiLz48Zz48cG9seWdvbiBmaWxsPSIjRjI5OTAwIiBwb2ludHM9IjExNiw4IDE2MCw1MiAxMzgsNTYgMTE2LDUyIDExMiwzMiIvPjxwYXRoIGQ9Ik0xMTYsNTJWOEg0NGMtNi42MywwLTEyLDUuMzctMTIsMTJ2MTUyYzAsNi42Myw1LjM3LDEyLDEyLDEyaDEwNGM2LjYzLDAsMTItNS4zNywxMi0xMlY1MkgxMTZ6IiBmaWxsPSIjRkJCQzA0Ii8+PHBhdGggZD0iTTU2LDc2djU0aDgwVjc2SDU2eiBNMTI2LDEyMEg2NlY4Nmg2MFYxMjB6IiBmaWxsPSIjRkZGRkZGIi8+PC9nPjwvc3ZnPg==" width="24" height="24" alt="">Google Slides</dt><dd>Save a deck or a PowerPoint file to your Drive as Google Slides. Saving to Google needs <a href="../pi-roam-connections/">Connections</a>.</dd></div></dl>
+</div>
+<div class="facts">
+<h3>Write and calculate</h3>
+<dl><div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m384-312 264-168-264-168v336ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm0-528v528-528Z"/></svg>Slides</dt><dd>Decks with your fonts and colors, speaker notes, transitions and a full screen view. Export as PowerPoint or PDF.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M288-288h288v-72H288v72Zm0-156h384v-72H288v72Zm0-156h384v-72H288v72Zm-72 456q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm0-528v528-528Z"/></svg>Doc</dt><dd>Reports, plans and proposals with tables, charts and tabs. Agents can suggest changes that you accept or reject. Export as Word or PDF.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216q-29.7 0-50.85-21.15Q144-186.3 144-216Zm72-387h528v-141H216v141Zm200 194h128v-122H416v122Zm0 193h128v-121H416v121ZM216-409h128v-122H216v122Zm400 0h128v-122H616v122ZM216-216h128v-121H216v121Zm400 0h128v-121H616v121Z"/></svg>Sheet</dt><dd>Budgets, trackers and lists with formulas, charts and dropdowns. Export as Excel or CSV.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M624-192v-288h144v288H624Zm-216 0v-576h144v576H408Zm-216 0v-384h144v384H192Z"/></svg>Data</dt><dd>Dashboards and reports with charts, numbers and filters, from files you add. Export as PDF.</dd></div></dl>
+</div>
+<div class="facts">
+<h3>Draw and design</h3>
+<dl><div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg>Whiteboard</dt><dd>Sticky notes, shapes, arrows and tables, for a workshop, a flow or a plan. Export as a picture.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m359-511 90-90-54-55-46 45-50-50 45-46-56-55-90 90 161 161Zm313 313 90-90-54-55-46 45-50-50 45-46-56-55-90 90 161 161Zm21-546 51 51-51-51ZM297-144H144v-153l164-163L96-672l192-192 212 212 142-143q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L652-500l212 212L672-96 460-308 297-144Zm-81-72h51l375-375-51-51-375 375v51Zm401-401-26-25 51 51-25-26Z"/></svg>Design</dt><dd>Screens, landing pages, posters and prototypes side by side on one canvas. Export as PDF or pictures.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30.5-149.5t84-122Q264-804 335.5-834T488-864q78 0 146.5 27T754-763q51 47 80.5 110T864-518q0 96-67 163t-163 67h-68q-8 0-14 5t-6 13q0 15 15 25t15 53q0 37-27 66.5T480-96Zm0-384Zm-216 36q25 0 42.5-17.5T324-504q0-25-17.5-42.5T264-564q-25 0-42.5 17.5T204-504q0 25 17.5 42.5T264-444Zm120-144q25 0 42.5-17.5T444-648q0-25-17.5-42.5T384-708q-25 0-42.5 17.5T324-648q0 25 17.5 42.5T384-588Zm192 0q25 0 42.5-17.5T636-648q0-25-17.5-42.5T576-708q-25 0-42.5 17.5T516-648q0 25 17.5 42.5T576-588Zm120 144q25 0 42.5-17.5T756-504q0-25-17.5-42.5T696-564q-25 0-42.5 17.5T636-504q0 25 17.5 42.5T696-444ZM480-168q11 0 17.5-8.5T504-192q0-16-15-28t-15-50q0-38 26.5-64t64.5-26h69q66 0 112-46t46-112q0-115-88.5-194.5T488-792q-134 0-227 91t-93 221q0 130 91 221t221 91Z"/></svg>Design System</dt><dd>The colors, fonts and parts of your brand. Slides and designs can use them.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m216-768 72 144h96l-72-144h72l72 144h96l-72-144h72l72 144h96l-72-144h144q29.7 0 50.85 21.5Q864-725 864-696v432q0 29-21.15 50.5T792-192H168q-29 0-50.5-21.5T96-264v-432q0-29 20.5-50.5T168-768h48Zm-48 216v288h624v-288H168Zm0 0v288-288Z"/></svg>Motion</dt><dd>Short films with scenes and sound, such as an explainer or a launch clip. Export as MP4 or GIF.</dd></div></dl>
+</div>
+<div class="facts">
+<h3>And more</h3>
+<dl><div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M168-192q-29.7 0-50.85-21.16Q96-234.32 96-264.04v-432.24Q96-726 117.15-747T168-768h624q29.7 0 50.85 21.16Q864-725.68 864-695.96v432.24Q864-234 842.85-213T792-192H168Zm0-72h408v-120H168v120Zm480 0h144v-312H648v312ZM168-456h408v-120H168v120Z"/></svg>Page</dt><dd>A small tool, a poll, a calculator or any other web page. The agent writes it, you comment.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M232-216 96-352l51-51 84 85 170-170 52 51-221 221Zm0-312L96-664l51-51 85 85 169-170 52 51-221 221Zm296 240v-72h336v72H528Zm0-312v-72h336v72H528Z"/></svg>Checklist</dt><dd>Sections to fill in. It is also the example for a format of your own.</dd></div>
+<div class="sign"><dt><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M444-444H240v-72h204v-204h72v204h204v72H516v204h-72v-204Z"/></svg>Your own</dt><dd>Whatever is missing can be added. See <a href="#extend">Add your own</a>.</dd></div></dl>
+</div>
+
+
+
+<p class="after">From another computer, Slides, Doc, Sheet and Whiteboard open. The others open on the computer Pi runs on.</p>
+
+</div>
+</section>
+<section class="topic" id="office" aria-labelledby="office-name">
+<div class="title"><h2 id="office-name">Office files</h2>
+<p>Real Excel, Word and PowerPoint files, with a plugin of their own.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Office files in pictures">
+<ul class="names">
+<li><a href="#office-1" aria-current="true">Excel</a></li>
+<li><a href="#office-2">Word</a></li>
+<li><a href="#office-3">PowerPoint</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="office-1"><picture><img src="./shots/things-excel-file.webp" width="1960" height="1225" alt="An Excel file opened in Pi: an estimate with services, hours, rates and totals." loading="lazy"></picture><figcaption>An estimate with formulas and formatting, in a real .xlsx.</figcaption></figure>
+<figure id="office-2"><picture><img src="./shots/things-word.webp" width="1960" height="1225" alt="A Word file with a heading, a table and text, opened in Pi." loading="lazy"></picture><figcaption>Use a .docx you have, or start a new one. You can download it at any time.</figcaption></figure>
+<figure id="office-3"><picture><img src="./shots/things-powerpoint.webp" width="1960" height="1225" alt="A PowerPoint file with five slides, opened in Pi." loading="lazy"></picture><figcaption>Slides with speaker notes, saved as .pptx.</figcaption></figure>
+</div>
+</div>
+
+
+
+
+
+<p class="after">These files open on the computer Pi runs on.</p>
+
+</div>
+</section>
+<section class="topic" id="extend" aria-labelledby="extend-name">
+<div class="title"><h2 id="extend-name">Add your own</h2>
+<p>Open Things has no fixed list of formats.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Add your own in pictures">
+<ul class="names">
+<li><a href="#extend-1" aria-current="true">On one page</a></li>
+<li><a href="#extend-2">draw.io</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="extend-1"><picture><img src="./shots/things-others.webp" width="1960" height="1225" alt="The page Things in Pi. The first card is a draw.io diagram named Cake order flow, followed by slides, an Excel file, a whiteboard and more." loading="lazy"></picture><figcaption>A draw.io diagram from a chat, beside slides, an Excel file and a whiteboard.</figcaption></figure>
+<figure id="extend-2"><picture><img src="./shots/things-drawio.webp" width="1960" height="1225" alt="A draw.io diagram opened in Pi: a cake order from the website to the pickup in the shop." loading="lazy"></picture><figcaption>The diagram opens in Pi, with the plugin that made it.</figcaption></figure>
+</div>
+</div>
+
+<div class="facts">
+<h3>A format is a plugin</h3>
+<ol class="cards steps" style="--in-a-row: 3"><li><h4>Write or install one</h4><p>A format comes as a plugin, from anyone’s repository or <a href="#developers">written by you</a>.</p></li>
+<li><h4>It shows up</h4><p>You find it under New thing, and its files on the page Things, with a preview.</p></li>
+<li><h4>Agents use it</h4><p>They find it, make files with it and edit them, without a change to Open Things.</p></li></ol>
+</div>
+<div class="facts">
+<h3>Other plugins</h3>
+<ul class="cards signs" style="--in-a-row: 3"><li><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M216-528q-29.7 0-50.85-21.15Q144-570.3 144-600v-144q0-29.7 21.15-50.85Q186.3-816 216-816h144q29.7 0 50.85 21.15Q432-773.7 432-744v144q0 29.7-21.15 50.85Q389.7-528 360-528H216Zm0 384q-29.7 0-50.85-21.15Q144-186.3 144-216v-144q0-29.7 21.15-50.85Q186.3-432 216-432h144q29.7 0 50.85 21.15Q432-389.7 432-360v144q0 29.7-21.15 50.85Q389.7-144 360-144H216Zm384-384q-29.7 0-50.85-21.15Q528-570.3 528-600v-144q0-29.7 21.15-50.85Q570.3-816 600-816h144q29.7 0 50.85 21.15Q816-773.7 816-744v144q0 29.7-21.15 50.85Q773.7-528 744-528H600Zm0 384q-29.7 0-50.85-21.15Q528-186.3 528-216v-144q0-29.7 21.15-50.85Q570.3-432 600-432h144q29.7 0 50.85 21.15Q816-389.7 816-360v144q0 29.7-21.15 50.85Q773.7-144 744-144H600ZM216-600h144v-144H216v144Zm384 0h144v-144H600v144Zm0 384h144v-144H600v144Zm-384 0h144v-144H216v144Z"/></svg><h4>On the same page</h4><p>Things also lists what other plugins make, such as diagrams, whiteboards and notebooks.</p></li>
+<li><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiB4PSIyIiB5PSIyIiBmaWxsPSIjZjA4NzA1IiByeD0iMS4xMiIvPjxwYXRoIGZpbGw9IiNkZjZjMGMiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTE2Ljg2MSA5LjE2OGwzLjAyLTMuMTg3TDMwIDE2LjA5NFYyOC44OEExLjEyIDEuMTIgMCAwIDEgMjguODggMzBIMTEuMzE2bC01LjM4NS01LjQwN1oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjUuMjQgMTcuOTZoLTMuMjk0bC0zLjA3MS01LjMyaC4yYTEuMTIgMS4xMiAwIDAgMCAxLjEyLTEuMTJWNi43NmExLjEyIDEuMTIgMCAwIDAtMS4xMi0xLjEySDEyLjkyYTEuMTIgMS4xMiAwIDAgMC0xLjEyIDEuMTJ2NC43NmExLjEyIDEuMTIgMCAwIDAgMS4xMiAxLjEyaC4yMDVsLTMuMDcxIDUuMzJINi43NmExLjEyIDEuMTIgMCAwIDAtMS4xMiAxLjEydjQuNzZhMS4xMiAxLjEyIDAgMCAwIDEuMTIgMS4xMmg2LjE2YTEuMTIgMS4xMiAwIDAgMCAxLjEyLTEuMTJ2LTQuNzZhMS4xMiAxLjEyIDAgMCAwLTEuMTItMS4xMmgtLjkyN2wzLjA3Mi01LjMyaDEuODdsMy4wNzEgNS4zMmgtLjkyNmExLjEyIDEuMTIgMCAwIDAtMS4xMiAxLjEydjQuNzZhMS4xMiAxLjEyIDAgMCAwIDEuMTIgMS4xMmg2LjE2YTEuMTIgMS4xMiAwIDAgMCAxLjEyLTEuMTJ2LTQuNzZhMS4xMiAxLjEyIDAgMCAwLTEuMTItMS4xMiIvPjwvc3ZnPgo=" width="24" height="24" alt=""><h4>draw.io, for example</h4><p>With the <a href="https://github.com/rcarmo/pi-roam-plugins">plugin by rcarmo</a>, your diagrams are next to your decks and open in Pi.</p></li>
+<li><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm48-72h432L552-480 444-336l-72-96-108 144Z"/></svg><h4>With their own picture</h4><p>A plugin can add a <a href="#developers">small preview</a> of its things. Without one, its icon is there.</p></li></ul>
+</div>
+<div class="facts">
+<h3>The rest comes from Pi</h3>
+<ul class="cards signs" style="--in-a-row: 2"><li><svg class="icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg><h4>Your services</h4><p><a href="../pi-roam-connections/">Connections</a> brings mail, files and other apps to your agents.</p></li>
+<li><svg class="icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg><h4>More plugins</h4><p>The <a href="../plugins-for-pi/">Plugin Directory</a> has plugins for schedules, a shared browser, memory and using the apps on your computer.</p></li></ul>
+</div>
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="developers" aria-labelledby="developers-name">
+<div class="title"><h2 id="developers-name">For developers</h2>
+<p>Show your plugin’s things on the page Things, or add a format.</p></div>
+<div class="body">
+
+
+
+
+<figure class="things-list">
+<p class="head-line">Things</p>
+<ul><li><div class="card"><div class="shows"><img src="./shots/list-deck.webp" width="322" height="213" alt="" loading="lazy"></div><p><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m384-312 264-168-264-168v336ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm0-528v528-528Z"/></svg><span>Bakery website</span></p><small>Slides</small></div></li>
+<li><div class="card"><div class="shows"><img src="./shots/list-excel.webp" width="322" height="213" alt="" loading="lazy"></div><p><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M263.72-96Q234-96 213-117.15T192-168v-624q0-29.7 21.15-50.85Q234.3-864 264-864h312l192 192v504q0 29.7-21.16 50.85Q725.68-96 695.96-96H263.72ZM528-624v-168H264v624h432v-456H528ZM264-792v189-189 624-624Z"/><path d="M376-476 584-204M584-476 376-204" fill="none" stroke="currentColor" stroke-width="68"/></svg><span>Relaunch estimate</span></p><small>Excel file</small></div></li>
+<li class="yours"><div class="card"><div class="shows"><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M288-288h72v-240h-72v240Zm156 0h72v-384h-72v384Zm156 0h72v-144h-72v144ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Z"/></svg></div><p><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M288-288h72v-240h-72v240Zm156 0h72v-384h-72v384Zm156 0h72v-144h-72v144ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Z"/></svg><span>Friday lunch</span></p><small>Poll</small></div><p class="says"><strong>Without a preview</strong> Your kind’s icon</p></li>
+<li class="yours"><div class="card"><div class="shows"><b>Where do we eat on Friday?</b></div><p><svg viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M288-288h72v-240h-72v240Zm156 0h72v-384h-72v384Zm156 0h72v-144h-72v144ZM216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h528q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Z"/></svg><span>Friday lunch</span></p><small>Poll</small></div><p class="says"><strong>With a preview</strong> What <code>PollCard</code> returns</p></li></ul>
+<figcaption>The page Things with files of Open Things and a poll from your plugin.</figcaption>
+</figure>
+<div class="facts">
+<h3>A preview of your things</h3>
+<dl><div><dt>Listed without any work</dt><dd>Things shows every kind that has a page and that agents may make. Its card has the kind’s icon.</dd></div>
+<div><dt>A picture from your plugin</dt><dd>Contribute a component named after your kind, with <code>-card</code> at the end, to Pi’s own <code>Components</code>.</dd></div>
+<div><dt>No dependency</dt><dd>You import nothing from Open Things. Your plugin works the same without it.</dd></div>
+<div><dt>Draw it or let us</dt><dd>Give <code>Drawn</code> a table, text, colors, a drawing or a page, or return an element of your own.</dd></div></dl>
+</div>
+<figure class="code-block"><figcaption>web.tsx, for the kind acme.polls.poll</figcaption><pre tabindex="0"><code>import { Components, componentOf, plugin, useHeld } from &quot;@earendil-works/pi-roam/v1/web&quot;;
+
+const Card = plugin(&quot;acme.polls&quot;).component&lt;CardProps&gt;(&quot;poll-card&quot;);
+
+self.contribute(Components, [componentOf(Card, PollCard)]);
+
+function PollCard({ workspace, thing, Drawn, icon }: CardProps) {
+  const held = useHeld(PollKind.contract, { workspace, thing }, READ);
+  if (held.kind !== &quot;ready&quot;) return icon;
+  const { question } = held.held.data;
+  return &lt;Drawn preview={{ show: &quot;text&quot;, lines: [{ text: question, as: &quot;title&quot; }] }} /&gt;;
+}</code></pre></figure>
+<div class="facts">
+<h3>A format of your own</h3>
+<dl><div><dt>Start from an example</dt><dd>Copy <a href="https://github.com/matthias/pi-roam-open-things/tree/main/editors/checklist">Checklist</a>, the smallest format. In a repository of your own, start from <a href="https://github.com/matthias/pi-roam-open-things/tree/main/test/acme-boards">acme-boards</a>.</dd></div>
+<div><dt>Read how it works</dt><dd>The <a href="https://github.com/matthias/pi-roam-open-things/blob/main/artifacts/README.md">guide for plugin authors</a> describes the files of a format, the preview and its types.</dd></div></dl>
+</div>
+
+
+
+</div>
+</section>
+<section class="topic" id="editors" aria-labelledby="editors-name">
+<div class="title"><h2 id="editors-name">The editors</h2>
+<p>Both projects are open source.</p></div>
+<div class="body">
+
+<p class="lead">The editors for slides, docs, sheets, whiteboards and the other formats come from <a href="https://github.com/openartifactsai/open-artifacts">Open Artifacts</a>, those for Office files from <a href="https://github.com/genspark-ai/genoffice">GenOffice</a>. Open Things brings them into Pi. The names and logos of Microsoft, Google and draw.io belong to their owners, who have nothing to do with Open Things.</p>
+
+
+
+
+
+
+
+
+
+</div>
+</section>
+
+<p class="about code">The code is on GitHub in <a href="https://github.com/matthias/pi-roam-open-things">matthias/pi-roam-open-things</a>. Questions and bugs go to the <a href="https://github.com/matthias/pi-roam-open-things/issues">issues</a> there.</p>
+</div>
+<section class="wrap more" aria-labelledby="more-name">
+<h2 id="more-name">More for your Pi</h2>
+<ul>
+<li><a href="../pi-roam-connections/"><span class="figure" data-figure="sprout" style="--size: 130px" aria-hidden="true"><img src="./figures/sprout.webp" width="130" height="130" alt=""></span><h3>Connections</h3><p>Gmail, Outlook, GitHub, Slack and other services for your agents.</p><span class="inside" aria-hidden="true"><span class="logo"><svg aria-hidden="true" width="24" height="24" viewBox="52 42 88 66"><path d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6" fill="#4285f4"/><path d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15" fill="#34a853"/><path d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2" fill="#fbbc04"/><path d="M72 74V48l24 18 24-18v26L96 92" fill="#ea4335"/><path d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2" fill="#c5221f"/></svg></span><span class="logo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTggMEMzLjU4IDAgMCAzLjU4IDAgOEMwIDExLjU0IDIuMjkgMTQuNTMgNS40NyAxNS41OUM1Ljg3IDE1LjY2IDYuMDIgMTUuNDIgNi4wMiAxNS4yMUM2LjAyIDE1LjAyIDYuMDEgMTQuMzkgNi4wMSAxMy43MkM0IDE0LjA5IDMuNDggMTMuMjMgMy4zMiAxMi43OEMzLjIzIDEyLjU1IDIuODQgMTEuODQgMi41IDExLjY1QzIuMjIgMTEuNSAxLjgyIDExLjEzIDIuNDkgMTEuMTJDMy4xMiAxMS4xMSAzLjU3IDExLjcgMy43MiAxMS45NEM0LjQ0IDEzLjE1IDUuNTkgMTIuODEgNi4wNSAxMi42QzYuMTIgMTIuMDggNi4zMyAxMS43MyA2LjU2IDExLjUzQzQuNzggMTEuMzMgMi45MiAxMC42NCAyLjkyIDcuNThDMi45MiA2LjcxIDMuMjMgNS45OSAzLjc0IDUuNDNDMy42NiA1LjIzIDMuMzggNC40MSAzLjgyIDMuMzFDMy44MiAzLjMxIDQuNDkgMy4xIDYuMDIgNC4xM0M2LjY2IDMuOTUgNy4zNCAzLjg2IDguMDIgMy44NkM4LjcgMy44NiA5LjM4IDMuOTUgMTAuMDIgNC4xM0MxMS41NSAzLjA5IDEyLjIyIDMuMzEgMTIuMjIgMy4zMUMxMi42NiA0LjQxIDEyLjM4IDUuMjMgMTIuMyA1LjQzQzEyLjgxIDUuOTkgMTMuMTIgNi43IDEzLjEyIDcuNThDMTMuMTIgMTAuNjUgMTEuMjUgMTEuMzMgOS40NyAxMS41M0M5Ljc2IDExLjc4IDEwLjAxIDEyLjI2IDEwLjAxIDEzLjAxQzEwLjAxIDE0LjA4IDEwIDE0Ljk0IDEwIDE1LjIxQzEwIDE1LjQyIDEwLjE1IDE1LjY3IDEwLjU1IDE1LjU5QzEzLjcxIDE0LjUzIDE2IDExLjUzIDE2IDhDMTYgMy41OCAxMi40MiAwIDggMFoiIHRyYW5zZm9ybT0ic2NhbGUoNjQpIiBmaWxsPSIjMTgxNzE3Ii8+Cjwvc3ZnPgo=" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZwogIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0NDcuNiAyNDUyLjUiCiAgdmlld0JveD0iMCAwIDI0NDcuNiAyNDUyLjUiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgo+CiAgPGcgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgPHBhdGgKICAgICAgZD0ibTg5Ny40IDBjLTEzNS4zLjEtMjQ0LjggMTA5LjktMjQ0LjcgMjQ1LjItLjEgMTM1LjMgMTA5LjUgMjQ1LjEgMjQ0LjggMjQ1LjJoMjQ0Ljh2LTI0NS4xYy4xLTEzNS4zLTEwOS41LTI0NS4xLTI0NC45LTI0NS4zLjEgMCAuMSAwIDAgMG0wIDY1NGgtNjUyLjZjLTEzNS4zLjEtMjQ0LjkgMTA5LjktMjQ0LjggMjQ1LjItLjIgMTM1LjMgMTA5LjQgMjQ1LjEgMjQ0LjcgMjQ1LjNoNjUyLjdjMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjIuMS0xMzUuNC0xMDkuNS0yNDUuMi0yNDQuOC0yNDUuM3oiCiAgICAgIGZpbGw9IiMzNmM1ZjAiCiAgICAvPgogICAgPHBhdGgKICAgICAgZD0ibTI0NDcuNiA4OTkuMmMuMS0xMzUuMy0xMDkuNS0yNDUuMS0yNDQuOC0yNDUuMi0xMzUuMy4xLTI0NC45IDEwOS45LTI0NC44IDI0NS4ydjI0NS4zaDI0NC44YzEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4zem0tNjUyLjcgMHYtNjU0Yy4xLTEzNS4yLTEwOS40LTI0NS0yNDQuNy0yNDUuMi0xMzUuMy4xLTI0NC45IDEwOS45LTI0NC44IDI0NS4ydjY1NGMtLjIgMTM1LjMgMTA5LjQgMjQ1LjEgMjQ0LjcgMjQ1LjMgMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjN6IgogICAgICBmaWxsPSIjMmViNjdkIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Im0xNTUwLjEgMjQ1Mi41YzEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4yLjEtMTM1LjMtMTA5LjUtMjQ1LjEtMjQ0LjgtMjQ1LjJoLTI0NC44djI0NS4yYy0uMSAxMzUuMiAxMDkuNSAyNDUgMjQ0LjggMjQ1LjJ6bTAtNjU0LjFoNjUyLjdjMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjIuMi0xMzUuMy0xMDkuNC0yNDUuMS0yNDQuNy0yNDUuM2gtNjUyLjdjLTEzNS4zLjEtMjQ0LjkgMTA5LjktMjQ0LjggMjQ1LjItLjEgMTM1LjQgMTA5LjQgMjQ1LjIgMjQ0LjcgMjQ1LjN6IgogICAgICBmaWxsPSIjZWNiMjJlIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Im0wIDE1NTMuMmMtLjEgMTM1LjMgMTA5LjUgMjQ1LjEgMjQ0LjggMjQ1LjIgMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjJ2LTI0NS4yaC0yNDQuOGMtMTM1LjMuMS0yNDQuOSAxMDkuOS0yNDQuOCAyNDUuMnptNjUyLjcgMHY2NTRjLS4yIDEzNS4zIDEwOS40IDI0NS4xIDI0NC43IDI0NS4zIDEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4ydi02NTMuOWMuMi0xMzUuMy0xMDkuNC0yNDUuMS0yNDQuNy0yNDUuMy0xMzUuNCAwLTI0NC45IDEwOS44LTI0NC44IDI0NS4xIDAgMCAwIC4xIDAgMCIKICAgICAgZmlsbD0iI2UwMWU1YSIKICAgIC8+CiAgPC9nPgo8L3N2Zz4K" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI2OCI+PHBhdGggZmlsbD0iI0ZGRiIgZD0iTTE2LjA5MiAxMS41MzggMTY0LjA5LjYwOGMxOC4xNzktMS41NiAyMi44NS0uNTA4IDM0LjI4IDcuODAxbDQ3LjI0MyAzMy4yODJDMjUzLjQwNiA0Ny40MTQgMjU2IDQ4Ljk3NSAyNTYgNTUuMjA3djE4Mi41MjdjMCAxMS40MzktNC4xNTUgMTguMjA1LTE4LjY5NiAxOS4yNEw2NS40NCAyNjcuMzc4Yy0xMC45MTMuNTE3LTE2LjExLTEuMDQzLTIxLjgyNS04LjMyN0w4LjgyNiAyMTMuODE0QzIuNTg2IDIwNS40ODcgMCAxOTkuMjU0IDAgMTkxLjk3VjI5LjcyNmMwLTkuMzUyIDQuMTU1LTE3LjE1MyAxNi4wOTItMTguMTg4WiIvPjxwYXRoIGQ9Ik0xNjQuMDkuNjA4IDE2LjA5MiAxMS41MzhDNC4xNTUgMTIuNTczIDAgMjAuMzc0IDAgMjkuNzI2djE2Mi4yNDVjMCA3LjI4NCAyLjU4NSAxMy41MTYgOC44MjYgMjEuODQzbDM0Ljc4OSA0NS4yMzdjNS43MTUgNy4yODQgMTAuOTEyIDguODQ0IDIxLjgyNSA4LjMyN2wxNzEuODY0LTEwLjQwNGMxNC41MzItMS4wMzUgMTguNjk2LTcuODAxIDE4LjY5Ni0xOS4yNFY1NS4yMDdjMC01LjkxMS0yLjMzNi03LjYxNC05LjIxLTEyLjY2bC0xLjE4NS0uODU2TDE5OC4zNyA4LjQwOUMxODYuOTQuMSAxODIuMjctLjk1MiAxNjQuMDkuNjA4Wk02OS4zMjcgNTIuMjJjLTE0LjAzMy45NDUtMTcuMjE2IDEuMTU5LTI1LjE4Ni01LjMyM0wyMy44NzYgMzAuNzc4Yy0yLjA2LTIuMDg2LTEuMDI2LTQuNjkgNC4xNjMtNS4yMDdsMTQyLjI3NC0xMC4zOTVjMTEuOTQ3LTEuMDQzIDE4LjE3IDMuMTIgMjIuODQyIDYuNzU4bDI0LjQwMSAxNy42OGMxLjA0My41MjUgMy42MzggMy42MzcuNTE3IDMuNjM3TDcxLjE0NiA1Mi4wOTVsLTEuODE5LjEyNVptLTE2LjM2IDE4My45NTRWODEuMjIyYzAtNi43NjcgMi4wNzctOS44ODcgOC4zLTEwLjQxM0wyMzAuMDIgNjAuOTNjNS43MjQtLjUxNyA4LjMxIDMuMTIgOC4zMSA5Ljg3OXYxNTMuOTE3YzAgNi43NjctMS4wNDQgMTIuNDktMTAuMzg3IDEzLjAwOGwtMTYxLjQ4NyA5LjM2MWMtOS4zNDMuNTE3LTEzLjQ4OS0yLjU5NC0xMy40ODktMTAuOTIxWk0yMTIuMzc3IDg5LjUzYzEuMDM0IDQuNjgxIDAgOS4zNjItNC42ODEgOS44OTdsLTcuNzgzIDEuNTQydjExNC40MDRjLTYuNzU4IDMuNjM3LTEyLjk4MSA1LjcxNS0xOC4xOCA1LjcxNS04LjMwOCAwLTEwLjM4Ni0yLjYwNC0xNi42MDktMTAuMzk2bC01MC44OTgtODAuMDc5djc3LjQ3NmwxNi4xIDMuNjQ2czAgOS4zNjItMTIuOTg5IDkuMzYybC0zNS44MTQgMi4wNzdjLTEuMDQzLTIuMDg2IDAtNy4yODQgMy42My04LjMxOGw5LjM1MS0yLjU5NVYxMDkuODIzbC0xMi45OC0xLjA1MmMtMS4wNDQtNC42OCAxLjU1LTExLjQzOSA4LjgyNi0xMS45NjVsMzguNDI2LTIuNTg1IDUyLjk1OCA4MS4xMTN2LTcxLjc2bC0xMy40OTgtMS41NTJjLTEuMDQzLTUuNzMzIDMuMTExLTkuODk2IDguMy0xMC40MDRsMzUuODQtMi4wODdaIi8+PC9zdmc+Cg==" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTQgODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85MTJfMykiPgo8cGF0aCBkPSJNMTMuMzMzMyA4MC4wMDAyQzIwLjY5MzMgODAuMDAwMiAyNi42NjY3IDc0LjAyNjggMjYuNjY2NyA2Ni42NjY4VjUzLjMzMzVIMTMuMzMzM0M1Ljk3MzMzIDUzLjMzMzUgMCA1OS4zMDY4IDAgNjYuNjY2OEMwIDc0LjAyNjggNS45NzMzMyA4MC4wMDAyIDEzLjMzMzMgODAuMDAwMloiIGZpbGw9IiMwQUNGODMiLz4KPHBhdGggZD0iTTAgMzkuOTk5OEMwIDMyLjYzOTggNS45NzMzMyAyNi42NjY1IDEzLjMzMzMgMjYuNjY2NUgyNi42NjY3VjUzLjMzMzJIMTMuMzMzM0M1Ljk3MzMzIDUzLjMzMzIgMCA0Ny4zNTk4IDAgMzkuOTk5OFoiIGZpbGw9IiNBMjU5RkYiLz4KPHBhdGggZD0iTTAgMTMuMzMzM0MwIDUuOTczMzMgNS45NzMzMyAwIDEzLjMzMzMgMEgyNi42NjY3VjI2LjY2NjdIMTMuMzMzM0M1Ljk3MzMzIDI2LjY2NjcgMCAyMC42OTMzIDAgMTMuMzMzM1oiIGZpbGw9IiNGMjRFMUUiLz4KPHBhdGggZD0iTTI2LjY2NjcgMEg0MC4wMDAxQzQ3LjM2MDEgMCA1My4zMzM0IDUuOTczMzMgNTMuMzMzNCAxMy4zMzMzQzUzLjMzMzQgMjAuNjkzMyA0Ny4zNjAxIDI2LjY2NjcgNDAuMDAwMSAyNi42NjY3SDI2LjY2NjdWMFoiIGZpbGw9IiNGRjcyNjIiLz4KPHBhdGggZD0iTTUzLjMzMzQgMzkuOTk5OEM1My4zMzM0IDQ3LjM1OTggNDcuMzYwMSA1My4zMzMyIDQwLjAwMDEgNTMuMzMzMkMzMi42NDAxIDUzLjMzMzIgMjYuNjY2NyA0Ny4zNTk4IDI2LjY2NjcgMzkuOTk5OEMyNi42NjY3IDMyLjYzOTggMzIuNjQwMSAyNi42NjY1IDQwLjAwMDEgMjYuNjY2NUM0Ny4zNjAxIDI2LjY2NjUgNTMuMzMzNCAzMi42Mzk4IDUzLjMzMzQgMzkuOTk5OFoiIGZpbGw9IiMxQUJDRkUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF85MTJfMyI+CjxyZWN0IHdpZHRoPSI1My4zMzMzIiBoZWlnaHQ9IjgwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" width="24" height="24" alt=""></span></span></a></li>
+<li><a href="../pi-roam-wizards-themes/"><span class="figure" data-figure="drop" style="--size: 130px" aria-hidden="true"><img src="./figures/drop.webp" width="130" height="130" alt=""></span><h3>Themes</h3><p>Colors, styles, fonts, backgrounds and an avatar for Pi, and order in the sidebar.</p><span class="inside" aria-hidden="true"><span class="logo" style="background: #102f7f"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#fd6d3b"/></svg></span><span class="logo" style="background: #3d0e82"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#fcb52c"/></svg></span><span class="logo" style="background: #710045"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#38deda"/></svg></span><span class="logo" style="background: #014551"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#ff8162"/></svg></span><span class="logo" style="background: #781c00"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#a2cfff"/></svg></span><span class="logo" style="background: #edf2ea"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#2c5a48"/></svg></span></span></a></li>
+<li><a href="../plugins-for-pi/"><span class="figure" data-figure="round" style="--size: 130px" aria-hidden="true"><img src="./figures/round.webp" width="130" height="130" alt=""></span><h3>Plugin Directory</h3><p>Search, check and install plugins without leaving Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M216-96q-29.7 0-50.85-21.5Q144-139 144-168v-528q0-29 21.15-50.5T216-768h72v-96h72v96h240v-96h72v96h72q29.7 0 50.85 21.5Q816-725 816-696v528q0 29-21.15 50.5T744-96H216Zm0-72h528v-360H216v360Zm0-432h528v-96H216v96Zm0 0v-96 96Zm264.21 216q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 144q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Z"/></svg></svg></span></a></li>
+<li><a href="../pi-roam-move-in/"><span class="figure" data-figure="sprout" style="--size: 130px" aria-hidden="true"><img src="./figures/sprout.webp" width="130" height="130" alt=""></span><h3>Move in</h3><p>Brings your projects and chats from Claude Code, Cowork and Codex into Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#781c00"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#a2cfff" d="M168-192q-29 0-50.5-21.5T96-264v-432q0-29.7 21.5-50.85Q139-768 168-768h216l96 96h312q29.7 0 50.85 21.15Q864-629.7 864-600v336q0 29-21.15 50.5T792-192H168Zm0-72h624v-336H450l-96-96H168v432Zm0 0v-432 432Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg></span></a></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<ul>
+<li><a href="./../pi-roam-connections/">Connections</a></li>
+<li><a href="./../pi-roam-wizards-themes/">Themes</a></li>
+<li><a href="./../plugins-for-pi/">Plugin Directory</a></li>
+<li><a href="./">Open Things</a></li>
+<li><a href="./../pi-roam-move-in/">Move in</a></li>
+</ul>
+<p>Pi and Pi Roam are made by <a href="https://pi.dev/roam">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="./copy.js" defer></script>
+<script src="./slides.js" defer></script>
+<script src="./figures.js" defer></script>
+</body>
+</html>

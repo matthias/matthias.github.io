@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections for Pi Roam</title>
+<meta name="description" content="Gmail, Google Drive, Outlook, OneDrive, Notion, Slack, Executor, Composio and other services for Pi's agents. Each account belongs to you alone unless you share it, and you decide what agents may do with it.">
+<link rel="canonical" href="https://matthias.github.io/pi-roam-connections/connections/">
+<meta property="og:title" content="Connections for Pi Roam">
+<meta property="og:description" content="Gmail, Google Drive, Outlook, OneDrive, Notion, Slack, Executor, Composio and other services for Pi's agents. Each account belongs to you alone unless you share it, and you decide what agents may do with it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthias.github.io/pi-roam-connections/connections/">
+<meta property="og:image" content="https://matthias.github.io/pi-roam-connections/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../" aria-label="Matthias, all plugins"><img src="../favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<nav aria-label="Site">
+<a href="../../">All plugins</a>
+<a href="../" aria-current="true">Connections</a>
+<a href="../../pi-roam-wizards-themes/">Themes</a>
+<a href="../../plugins-for-pi/">Directory</a>
+<a href="../../open-things/">Things</a>
+<a href="../../pi-roam-move-in/">Move in</a>
+<a class="github" href="https://github.com/matthias/pi-roam-connections">GitHub</a>
+</nav>
+</div></header>
+<main class="wrap plugin">
+<p class="back"><a href="../#connections">Connections: The plugin</a></p>
+<div class="head"><svg class="icon" width="104" height="104" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg><div><h1>Connections</h1>
+<p class="says">Gmail, Google Drive, Outlook, OneDrive, Notion, Slack, Executor, Composio and other services for Pi's agents. Each account belongs to you alone unless you share it, and you decide what agents may do with it.</p></div></div>
+<div class="sides">
+<article class="prose">
+
+
+
+<h2 id="install">Install</h2>
+<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>Mac</label>
+<label><input type="radio" name="way">With npm</label>
+<div class="panel"><div class="command"><code tabindex="0">git:github.com/matthias/pi-roam-connections@plugin</code><button type="button" data-copy="git:github.com/matthias/pi-roam-connections@plugin" aria-label="Copy the address">Copy</button></div>
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div>
+<div class="panel"><div class="command"><code tabindex="0">pi-roam plugin install npm:@getwizards/pi-roam-connections</code><button type="button" data-copy="pi-roam plugin install npm:@getwizards/pi-roam-connections" aria-label="Copy the command">Copy</button></div>
+<p>Only where your Pi Roam has npm. The Mac app doesn’t.</p>
+<p>On npm, a new version can come later than here.</p></div>
+</fieldset>
+
+<img src="../readme/connections.png" width="2108" height="1408" alt="The Connections page in Pi, with accounts only for you, accounts shared with the team, and services to add" loading="lazy"><p>This is an early version. Tell us what works and what doesn&#39;t: <a href="https://github.com/matthias/pi-roam-connections/issues">open an issue</a>.</p>
+<h2>Services</h2>
+<div class="table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"></th>
+<th>Service</th>
+<th>What agents can do</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><img src="../readme/logos/gmail.svg" width="36" height="36" alt="Gmail logo" loading="lazy"></td>
+<td><strong>Gmail</strong></td>
+<td>Search and read mail, write drafts, send</td>
+<td>Reading and drafts allowed, sending off</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-drive.svg" width="36" height="36" alt="Google Drive logo" loading="lazy"></td>
+<td><strong>Google Drive</strong></td>
+<td>Search and read files, create new Google Docs, Sheets and Slides</td>
+<td>Reading allowed, creating off</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-calendar.svg" width="36" height="36" alt="Google Calendar logo" loading="lazy"></td>
+<td><strong>Google Calendar</strong></td>
+<td>Find events and free times, create and change events, answer invitations</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-docs.svg" width="36" height="36" alt="Google Docs logo" loading="lazy"></td>
+<td><strong>Google Docs</strong></td>
+<td>Read and edit documents</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-sheets.svg" width="36" height="36" alt="Google Sheets logo" loading="lazy"></td>
+<td><strong>Google Sheets</strong></td>
+<td>Read and edit spreadsheets</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-slides.svg" width="36" height="36" alt="Google Slides logo" loading="lazy"></td>
+<td><strong>Google Slides</strong></td>
+<td>Read and edit presentations</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-tasks.svg" width="36" height="36" alt="Google Tasks logo" loading="lazy"></td>
+<td><strong>Google Tasks</strong></td>
+<td>Read, create, change and complete tasks</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-contacts.svg" width="36" height="36" alt="Google Contacts logo" loading="lazy"></td>
+<td><strong>Google Contacts</strong></td>
+<td>Look people up</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/google-chat.svg" width="36" height="36" alt="Google Chat logo" loading="lazy"></td>
+<td><strong>Google Chat</strong></td>
+<td>Search and read messages, write messages</td>
+<td>Reading allowed, writing off</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/microsoft-outlook.svg" width="36" height="36" alt="Outlook logo" loading="lazy"></td>
+<td><strong>Outlook</strong></td>
+<td>Search and read mail and attachments, write drafts, send</td>
+<td>Reading and drafts allowed, sending off</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/microsoft-outlook.svg" width="36" height="36" alt="Outlook Calendar logo" loading="lazy"></td>
+<td><strong>Outlook Calendar</strong></td>
+<td>Find events and free times, create and change events, answer invitations</td>
+<td>Reading allowed, changes ask first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/microsoft-onedrive.svg" width="36" height="36" alt="OneDrive logo" loading="lazy"></td>
+<td><strong>OneDrive</strong></td>
+<td>Search and read files</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/microsoft.svg" width="36" height="36" alt="Microsoft logo" loading="lazy"></td>
+<td><strong>Microsoft Entra ID</strong></td>
+<td>Look up people, teams and groups of your company, in what used to be called Active Directory</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/notion.svg" width="36" height="36" alt="Notion logo" loading="lazy"></td>
+<td><strong>Notion</strong></td>
+<td>Search, read, write and change pages</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/github.svg" width="36" height="36" alt="GitHub logo" loading="lazy"></td>
+<td><strong>GitHub</strong></td>
+<td>Read code, issues and pull requests, write issues, comments, files and pull requests, merge</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/gitlab.svg" width="36" height="36" alt="GitLab logo" loading="lazy"></td>
+<td><strong>GitLab</strong></td>
+<td>Read projects, issues, merge requests and pipelines, write and change them</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/cloudflare.svg" width="36" height="36" alt="Cloudflare logo" loading="lazy"></td>
+<td><strong>Cloudflare</strong></td>
+<td>Look at domains, DNS, Workers, Pages and storage, and change them if you allow that at Cloudflare</td>
+<td>Asks first, each time for code</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/composio.svg" width="36" height="36" alt="Composio logo" loading="lazy"></td>
+<td><strong>Composio</strong></td>
+<td>Use the apps you connected at Composio</td>
+<td>Asks first, each time an app is used</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/executor.svg" width="36" height="36" alt="Executor logo" loading="lazy"></td>
+<td><strong>Executor</strong></td>
+<td>Use the apps you connected at Executor, such as an issue tracker or a database</td>
+<td>Asks first, each time for code and general tools</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/figma.svg" width="36" height="36" alt="Figma logo" loading="lazy"></td>
+<td><strong>Figma</strong></td>
+<td>Read files, comments and versions, make pictures of frames, write comments</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/gsales.svg" width="36" height="36" alt="" loading="lazy"></td>
+<td><strong>gSales</strong></td>
+<td>Read customers, offers, invoices, contracts and articles</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/slack.svg" width="36" height="36" alt="Slack logo" loading="lazy"></td>
+<td><strong>Slack</strong></td>
+<td>Search and read messages, files and canvases, write messages and canvases</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/hubspot.svg" width="36" height="36" alt="HubSpot logo" loading="lazy"></td>
+<td><strong>HubSpot</strong></td>
+<td>Search and read contacts, companies, deals and campaigns, change them</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/asana.svg" width="36" height="36" alt="Asana logo" loading="lazy"></td>
+<td><strong>Asana</strong></td>
+<td>Search and read tasks, projects and goals, create and change them</td>
+<td>Asks first</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/x.svg" width="36" height="36" alt="X logo" loading="lazy"></td>
+<td><strong>X</strong></td>
+<td>Search and read posts, publish a post</td>
+<td>Reading asks first, posting off</td>
+</tr>
+<tr>
+<td align="center"><img src="../readme/logos/linkedin.svg" width="36" height="36" alt="LinkedIn logo" loading="lazy"></td>
+<td><strong>LinkedIn</strong></td>
+<td>Publish a post on your own profile</td>
+<td>Posting off</td>
+</tr>
+</tbody></table></div>
+<p>All of Google&#39;s services go through its own MCP servers. Agents can&#39;t delete, share or label files, mails, events or tasks there. They can create new documents, spreadsheets and presentations once you switch it on for Google Drive: you see each one before it is created. An edit can take text, rows or slides out of a file; you see it before you allow it, and the file&#39;s version history keeps the old state.</p>
+<p>Microsoft&#39;s services go through Microsoft Graph. Agents can&#39;t delete anything there, and they only read in OneDrive and in Entra ID. They read Word, Excel, PowerPoint and text files and look at pictures, but not yet at PDF files, and they don&#39;t search SharePoint or Teams. When an event has guests, Outlook writes to them at once; the dialog says so. Free times of others and Entra ID need a company account.</p>
+<p><strong>Ready to connect with a sign-in on their own page</strong>, every action asks first: Linear, Canva, monday.com, Atlassian (Jira and Confluence), ClickUp, Todoist, Airtable, Calendly, Fireflies, Stripe, Mollie, Webflow, Brevo, Trello, Typeform, Miro, Attio and Granola.</p>
+<p><strong>Any other service with a public MCP server</strong> can be added by search or by its address. For example, these run one:</p>
+<div class="table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><img src="../readme/logos/airtable.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/intercom.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/linear.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/miro.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/monday.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/sentry.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/stripe.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/todoist.svg" width="36" height="36" alt="" loading="lazy"></th>
+<th align="center"><img src="../readme/logos/webflow.svg" width="36" height="36" alt="" loading="lazy"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">Airtable</td>
+<td align="center">Intercom</td>
+<td align="center">Linear</td>
+<td align="center">Miro</td>
+<td align="center">monday.com</td>
+<td align="center">Sentry</td>
+<td align="center">Stripe</td>
+<td align="center">Todoist</td>
+<td align="center">Webflow</td>
+</tr>
+</tbody></table></div>
+<p>Some services only let in apps they know or that you register there. More: <a href="#add-a-service">Add a service</a>.</p>
+<h2>Personal and shared</h2>
+<p>When you connect an account, Pi asks who may use it. It is <strong>personal</strong> unless you choose otherwise.</p>
+<img src="../readme/connect.png" width="2108" height="1408" alt="Connecting a Gmail account: its address, then Only me or Share with the team" loading="lazy"><div class="table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Personal: <strong>Only me</strong></th>
+<th>Shared: <strong>Share with the team</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Meant for</td>
+<td>Your own mailbox, files and notes</td>
+<td>Accounts of the team, such as office@</td>
+</tr>
+<tr>
+<td>Where agents use it</td>
+<td>Only in chats that are yours alone</td>
+<td>In every chat of the place you share it with</td>
+</tr>
+<tr>
+<td>Who can have agents use it</td>
+<td>You</td>
+<td>Everyone with access to that place</td>
+</tr>
+<tr>
+<td>Who answers the confirm dialog</td>
+<td>Only you</td>
+<td>Editors and Admins of the place</td>
+</tr>
+<tr>
+<td>Who sees its rules and activity</td>
+<td>Only you</td>
+<td>Editors and Admins of the place</td>
+</tr>
+<tr>
+<td>Sending mail</td>
+<td>Off until you switch it on</td>
+<td>Off until an Editor or Admin switches it on</td>
+</tr>
+<tr>
+<td>Posting on X and LinkedIn</td>
+<td>Off until you switch it on</td>
+<td>Not possible</td>
+</tr>
+</tbody></table></div>
+<p><strong>When someone joins your chat</strong>, your personal accounts stop working there. The same goes for a chat someone else wrote in. Admins of the whole Pi can open every chat, so their access alone doesn&#39;t count, but a message by them does. Pi checks this on the server before every call and again after an approval, and refuses when it can&#39;t tell.</p>
+<p>You can share a personal account later, with a confirmation of its own, and take it back. Taking it back ends the others&#39; use at once. When a person is removed from Pi, their personal sign-ins are deleted.</p>
+<p>A shared account says who signed in to it. When that person is removed from Pi, their sign-in is deleted and the account <strong>pauses</strong>: agents can&#39;t use it until an Editor or Admin presses <strong>Take over</strong> and signs in, with the same account or another one. Its rules stay as they are. Somebody else can also take it over before. When the person only loses access to the place, the account goes on, and Editors and Admins are told.</p>
+<p>Pi finishes a sign-in by itself, also when the page it was started on is closed or reloaded meanwhile. Then you are on the page the account belongs to: your own connections, or those of the place you share it with.</p>
+<p>A service can have several accounts, each with its own sign-in, rules and activity. One is the default. Agents see the accounts they may use by address. Without a name they read from the default; for drafts and sending they must name the account, and the question to you shows it.</p>
+<p>A chat in a shared place is open to the people there. For personal accounts it has to be private: when you ask for one there, the chat shows a button that opens <strong>Share</strong>, where <strong>Private</strong> is. In a Pi with only one person nothing has to be turned on.</p>
+<h2 id="the-confirm-dialog">The confirm dialog</h2>
+<p>Where a rule says <strong>Ask first</strong>, the agent stops and Pi shows what it is about to do. The dialog appears in the conversation and in the Inbox. Nothing goes out until somebody answers.</p>
+<img src="../readme/confirm.png" width="1600" height="1176" alt="The confirm dialog for pages an agent wants to create in Notion, with one page opened" loading="lazy"><ul>
+<li><strong>What will happen</strong> is the heading, in plain words.</li>
+<li><strong>Which service and account</strong> stands below it, with the address of the server for services other than Google&#39;s.</li>
+<li><strong>What it is about</strong>: in a Google service, Pi looks up what the event, file or task is called, or who is in the conversation, and shows it above the change.</li>
+<li><strong>Everything that goes out</strong> is listed field by field. Several things, such as five pages, are a list to open one by one, and a long text opens in place.</li>
+<li><strong>Show details</strong> has the exact call.</li>
+<li><strong>Allow once</strong> lets this one call through. The next one asks again.</li>
+<li>For what just reads, the menu beside it has <strong>Allow in this chat</strong> and <strong>Always allow</strong>, for that app or service.</li>
+<li><strong>Don&#39;t allow</strong> stops it, and the agent is told.</li>
+</ul>
+<p>For a personal account only you can answer, for a shared one the Editors and Admins of the place. Afterwards the dialog shrinks to one line with the answer, which you can open again. What the agent did there follows in the chat, with links:</p>
+<img src="../readme/result.png" width="1600" height="436" alt="Four pages created in Notion, each with a link" loading="lazy"><p>A mail has a dialog of its own. It shows the account it goes out from, the recipients, the subject, the attachments&#39; names and the whole text, never shortened, with <strong>Send</strong> and <strong>Don&#39;t send</strong>:</p>
+<img src="../readme/send-mail.png" width="1600" height="1020" alt="The confirm dialog for a mail, with recipients, subject and the whole text" loading="lazy"><p><strong>Google may ask a question too</strong>, for example before an agent reads mail from outside your organization. It appears in the same places, says that it comes from Google and has every answer Google offers. It waits for your answer, also over a restart of Pi. When Google holds results back, you and the agent are told.</p>
+<h2>Connect</h2>
+<ol>
+<li>While nothing is connected, press <strong>Connect Accounts &amp; Services</strong> under a new chat. Later, press Cmd+K and choose <strong>Connections</strong>. It is also in your own settings, and in a place&#39;s settings. It is the same page: there it also shows what is shared with the place. Your private accounts are seen only by you.</li>
+<li>Press <strong>Connect</strong> beside a service, give your address if it is a Google or Microsoft service, and choose <strong>Only me</strong> or <strong>Share with the team</strong>. The first time with a Google account, Pi asks for a <a href="#the-key-from-google">key from Google</a>, the first time with Microsoft for the <a href="#the-app-at-microsoft">ID of an app</a>.</li>
+<li>The service&#39;s page opens. Allow the access there.</li>
+</ol>
+<h3 id="the-key-from-google">The key from Google</h3>
+<p>Google lets Pi in only with a key you make yourself, in a file. You need one per Google account, for all its services together; each service then has a sign-in of its own, so Pi gets only the access you want. Private @gmail.com addresses work too.</p>
+<ol>
+<li>Press <strong>Open Google</strong>. Check that Google shows the right account, create a new project, agree to Google&#39;s policy and press <strong>Continue</strong>. This is Google&#39;s Personal mode: the key works for this account alone, needs no review by Google, and the sign-in doesn&#39;t end after a week.</li>
+<li>Press <strong>Download JSON</strong> before you close Google&#39;s window. The file&#39;s name starts with <code>client_secret</code>.</li>
+<li>Drop the file into Pi and go on to Google&#39;s sign-in.</li>
+</ol>
+<p>Pi keeps the key with the account, in its Vault. When you disconnect the last service of that Google account, the key goes too.</p>
+<p>A company with a Google Cloud project of its own can use <strong>one key for all accounts</strong> instead: turn on the services there, create a client of the type <strong>Desktop app</strong>, and give Pi its file. Such a project can admit your company&#39;s addresses only, so Pi still asks a @gmail.com address for its own key, unless you choose otherwise there. In a company&#39;s Google Workspace, an admin may have to allow a personal key.</p>
+<h3 id="the-app-at-microsoft">The app at Microsoft</h3>
+<p>Microsoft lets Pi in as an app you register once, for all your Microsoft accounts and services. It has an ID and no secret. Pi shows these steps too:</p>
+<ol>
+<li>Open <a href="https://entra.microsoft.com">Microsoft Entra</a>, choose <strong>App registrations</strong>, then <strong>New registration</strong>, and enter a name such as <code>Pi</code>.</li>
+<li>Under <strong>Supported account types</strong> choose <strong>Any Entra ID Tenant + Personal Microsoft accounts</strong>, then press <strong>Register</strong>.</li>
+<li>Under <strong>Authentication</strong> choose <strong>Add Redirect URI</strong>, then <strong>Mobile and desktop applications</strong>, and enter <code>http://localhost</code> as a custom one.</li>
+<li>Copy the <strong>Application (client) ID</strong> from the app&#39;s <strong>Overview</strong> page into Pi.</li>
+</ol>
+<p>With a private account alone, Microsoft wants you to have a directory of your own first, which comes with an Azure account. In a company, an administrator may have to allow the app. For Entra ID one always has to, once.</p>
+<h3>Writing in Google Chat</h3>
+<p>Reading in Chat works like the other services. For writing, Google also wants a Chat app in the project your key belongs to:</p>
+<ol>
+<li>In the <a href="https://console.cloud.google.com/apis/api/chat.googleapis.com/hangouts-chat">Google Cloud console</a>, choose that project and open <strong>Google Chat API</strong>, <strong>Manage</strong>, <strong>Configuration</strong>.</li>
+<li>Enter a name such as <code>Chat MCP</code>, the address of any picture and a description, turn <strong>interactive features</strong> off, and save.</li>
+<li>In Pi, open Google Chat in <strong>Connections</strong> and set writing to <strong>Ask first</strong>.</li>
+</ol>
+<p>Google may not let private @gmail.com accounts use its Chat server.</p>
+<h3>Find it with Cmd+K</h3>
+<p>Press Cmd+K (Ctrl+K on Windows and Linux) and type a service or an address to see where it is connected.</p>
+<img src="../readme/cmd-k.png" width="1584" height="614" alt="Cmd+K in Pi with gmail typed: your own two Gmail accounts, marked Only for you, and one shared in Studio" loading="lazy"><p>Your own accounts show only for you. Cmd+K also has <strong>Shared connections…</strong>, <strong>Open a connection…</strong> with everything connected in one list, and <strong>Add a connection</strong>.</p>
+<p><strong>From a chat</strong> it works too. Ask your agent to connect a service, such as &quot;Connect GitHub&quot; or &quot;Connect another Gmail account&quot;, or what is connected. It shows a card with a button for each service, and the sign-in opens over the chat. Keys and passwords never go into the chat. What you connected there is ready from the agent&#39;s next answer on.</p>
+<p><strong>When your agent needs a service</strong> for what you asked and it isn&#39;t connected, or its sign-in ended, it shows you a card and waits. Press <strong>Connect</strong>, and the agent goes on by itself once the account is there. It can only name a service from a fixed list, never an address, and sees nothing of the sign-in. The account starts with the usual rules. Only whoever wrote the last message gets the card, one at a time, and after <strong>Not now</strong> there is no other until you write again.</p>
+<p><strong>To say which account you mean,</strong> type <code>@</code> in the message box and pick it, for example one of two Gmail accounts. It counts for that message and changes no rule. The list shows only accounts that work in that chat.</p>
+<h3>Manage it</h3>
+<p>Press a connected service for its accounts, what agents may do with each and what they did. An account&#39;s menu has <strong>Reconnect</strong>, <strong>Disconnect</strong>, sharing and the default. The key for all accounts and the app at Microsoft are under <strong>Advanced</strong>.</p>
+<p>Each service asks Google or Microsoft only for its own access:</p>
+<div class="table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gmail</td>
+<td><code>gmail.readonly</code>, <code>gmail.drafts.create</code>, and <code>gmail.send</code> only once sending is switched on</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td><code>drive.readonly</code>, and <code>drive.file</code> only once you allow new files there</td>
+</tr>
+<tr>
+<td>Google Calendar</td>
+<td><code>calendar.calendarlist.readonly</code>, <code>calendar.events.freebusy</code>, <code>calendar.events</code></td>
+</tr>
+<tr>
+<td>Google Docs, Sheets, Slides</td>
+<td><code>documents</code>, <code>spreadsheets</code>, <code>presentations</code></td>
+</tr>
+<tr>
+<td>Google Tasks</td>
+<td><code>tasks</code></td>
+</tr>
+<tr>
+<td>Google Contacts</td>
+<td><code>contacts.readonly</code>, and <code>directory.readonly</code> for colleagues in a company&#39;s account</td>
+</tr>
+<tr>
+<td>Google Chat</td>
+<td><code>chat.spaces.readonly</code>, <code>chat.memberships.readonly</code>, <code>chat.messages.readonly</code>, <code>chat.messages.create</code></td>
+</tr>
+<tr>
+<td>Outlook</td>
+<td><code>Mail.ReadWrite</code>, and <code>Mail.Send</code> only once sending is switched on</td>
+</tr>
+<tr>
+<td>Outlook Calendar</td>
+<td><code>Calendars.ReadWrite</code></td>
+</tr>
+<tr>
+<td>OneDrive</td>
+<td><code>Files.Read</code></td>
+</tr>
+<tr>
+<td>Microsoft Entra ID</td>
+<td><code>User.Read.All</code>, <code>GroupMember.Read.All</code>, <code>Team.ReadBasic.All</code></td>
+</tr>
+</tbody></table></div>
+<p>All of Google&#39;s but Gmail and Drive also ask for <code>userinfo.email</code>, and all of Microsoft&#39;s for <code>User.Read</code>, to know whose account it is. Microsoft has no permission for drafts alone: <code>Mail.ReadWrite</code> could also change and delete mail, which Pi has no tool for. An app at Microsoft keeps every permission you once gave it, so Pi itself holds each service to its own. Disconnecting deletes the sign-in from Pi; to take the access back at Google as well, use your Google or Microsoft account&#39;s page for connected apps.</p>
+<p>Connections made with an earlier version become personal for the person who connected them, without a new sign-in. If Pi can&#39;t tell who that was, the connection stays off until someone claims it by signing in.</p>
+<h2>What this doesn&#39;t protect</h2>
+<ul>
+<li>Admins of the whole Pi can open every chat, and mail already shown in a chat stays visible to whoever joins it later.</li>
+<li>Agents with a command line run commands as the user Pi itself runs as. Such a command can read and change Pi&#39;s stored data, that of other people&#39;s chats too, and the key file of Pi&#39;s file vault beside it, which decrypts the saved sign-ins. Moving the key to the macOS Keychain (<strong>Settings → Things → Vault</strong>) doesn&#39;t change that: Pi reads it there with a system command that any program of the same user can run. Personal connections keep other people and their agents from using your account through Pi. They don&#39;t protect against a person whose agent may run commands on that computer. Give such agents only to people you trust with it, or run them on another computer.</li>
+<li>Chats that agents start without a person of their own can&#39;t use personal accounts.</li>
+</ul>
+<h2 id="add-a-service">Add a service</h2>
+<p>Search in <strong>Connections</strong>, or paste the address of an MCP server into the search field. <strong>Add MCP</strong> has a form for an address with a name of your choice. With <strong>Create own</strong> you say what you need, and a session starts in which your agent writes a <a href="https://github.com/matthias/pi-roam-connections/blob/main/docs/connector-packs.md#a-connector-an-agent-writes">connector</a> for a service without an MCP server; an Admin has to allow that first. For an address, Pi looks at the server and shows its real address, where the entry comes from and what sign-in it takes. Only then can it be added.</p>
+<ul>
+<li>Words you search for go to <a href="https://integrations.sh">integrations.sh</a>, a public directory. An address you paste goes to its own server only. Pi asks the directory only while someone searches or looks at a result, keeps no copy, and doesn&#39;t check its entries.</li>
+<li>Pi connects over https to public addresses only. It refuses private networks, also when a public name points there, and redirects to another host.</li>
+<li>Sign-in: none, on the service&#39;s own page where Pi can register itself or with an app you registered there, or with a key. Keys and sign-ins are kept in Pi&#39;s Vault and go to that server alone.</li>
+<li>An added service doesn&#39;t tell Pi whose account it is. When it is connected already, Pi asks whether to renew that account or to add another one.</li>
+<li>Logos come with the plugin, so nobody learns which services you use. A service gets one by its server&#39;s domain, never by its name alone; one without a logo here shows its first letter, and an app behind an Executor account a plug. Only the apps behind an Executor account go by the name they have there. The logos and names belong to their owners.</li>
+<li>For an app of your own, the page shows the return address to enter at the service, always <code>http://127.0.0.1:21847/callback</code>. The browser comes back to it on the computer Pi runs on. If your browser is on another one, that page doesn&#39;t load; paste its address into Pi instead.</li>
+<li>Not supported yet: services with only an API (OpenAPI, GraphQL) or a command line tool.</li>
+<li>Names, descriptions and answers of an added service are text by others. Agents are told to treat them as data.</li>
+</ul>
+<p>Every tool of an added service starts with <strong>Ask first</strong>. <strong>Allow</strong> can be chosen only for tools the service marks as read-only; Pi can&#39;t check that mark. When a tool&#39;s description, inputs or marks change, an allowed tool goes back to asking.</p>
+<p>A service may ask a person something while its call is out. That call waits up to 15 minutes and doesn&#39;t survive a restart of Pi: the agent then has to call again.</p>
+<h2>Connector packs</h2>
+<p>A pack makes a service better to work with. It gives the approval card its words, shows results in the chat with a link to the service, and brings skills that agents read when they work there. Notion and gSales come with one; Notion&#39;s page in <strong>Connections</strong> also has example prompts. Google&#39;s and Microsoft&#39;s services have skills and example prompts too; what agents may do there stays as described here.</p>
+<p><strong>X</strong> has one as well: agents search and read posts, and can publish one after you switch that on. X asks you a second time for it, and it works only from your own account, never from a shared one. Before each post you see its text, its length and its price. X charges for reading too, and you need an app of your own there.</p>
+<p><strong>LinkedIn</strong> can only publish posts on your own profile, with the same rules. It can&#39;t read, and it can&#39;t post for a company page. LinkedIn ends the sign-in after 60 days; you then sign in again.</p>
+<p><strong>GitHub</strong> and <strong>Figma</strong> take a key you make there; the connect page links to the right place and says what to choose. <strong>GitLab</strong> opens its own sign-in page.</p>
+<ul>
+<li>GitHub: the key works for one owner, you or one organization, and the repositories you choose. For another owner, add a second account. Agents can&#39;t delete files or repositories.</li>
+<li>GitLab: gitlab.com. An owner of your group may have to allow MCP access there. Agents can&#39;t delete pipelines. A GitLab server of your own can be added by its address, <code>https://…/api/v4/mcp</code>, without the pack&#39;s words and skills.</li>
+<li>Figma: Pi can&#39;t change a design. Figma&#39;s MCP server only lets in apps on its own list, so Pi uses Figma&#39;s REST API. With a View or Collab seat Figma allows up to 20 reads of file contents a month. Its keys last 90 days at most.</li>
+</ul>
+<p><strong>Cloudflare</strong> goes through <a href="https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/">its own MCP server</a>. Agents work there by running code.</p>
+<ul>
+<li>You see all of the code before each run and say yes or no. This can&#39;t be set to <strong>Allow</strong>.</li>
+<li>Pi asks for reading only: domains, DNS records, statistics, and the names and settings of Workers, Pages and storage. Not the code, the contents of databases or the files.</li>
+<li>What counts is what you choose on Cloudflare&#39;s page. With <strong>Full access</strong>, agents could change or delete live sites once you say yes.</li>
+<li><strong>Disconnect</strong> deletes the sign-in from Pi. To take the access back at Cloudflare too, remove Pi from the authorized apps in your Cloudflare profile.</li>
+</ul>
+<p><strong><a href="https://executor.sh">Executor</a></strong> holds many apps and their accounts in one place and passes calls on to them. Pi signs in at the hosted Executor. It is made by Rhys Sullivan (<a href="https://x.com/RhysSullivan">@RhysSullivan</a> on X) and <a href="https://github.com/UsefulSoftwareCo/executor">open source</a>.</p>
+<ul>
+<li>No account yet? The connect page links to it. Create your team and add an app there first, then come back to Pi.</li>
+<li>On Executor&#39;s page, set <strong>Tools</strong> to <strong>All tools</strong>. Then each action of your apps gets its own rule in Pi, and reading can be allowed. Otherwise agents get general tools only, and Pi asks each time.</li>
+<li>Leave <strong>Approvals</strong> on <strong>In your client</strong>, so that Executor&#39;s own questions come up in Pi.</li>
+<li><strong>Workflows</strong> are work in several steps that goes on at Executor without a chat, once or on a schedule. Your agent writes one from your words and shows you all of its files before anything happens. Then it runs with the accounts you connect to it there, and Pi doesn&#39;t ask for its single steps. Start it, read its results, switch its schedule or delete it on the app&#39;s page, on its card in the chat or in a project. This needs <strong>All apps</strong> too.</li>
+<li><strong>Apps with a page</strong>: with <strong>New app</strong> your agent builds an app at Executor that you use inside Pi, such as an inbox, a board or a dashboard over your accounts. It opens on a card in the chat and large as a thing in a project. To start from an example, ask your agent for the inbox with keyboard shortcuts, built after the one on <a href="https://executor.sh">executor.sh</a>. The page reaches only its own app&#39;s tools, nothing on the web, and Pi asks once before it changes something. This needs <strong>All apps</strong> too.</li>
+<li>For <strong>Add app</strong> and signing in to an app from Pi, choose <strong>All apps</strong> under <strong>Access</strong>. <strong>Add app</strong> searches Executor&#39;s catalog. The sign-in itself opens on Executor&#39;s page, and Pi notices when you are done. Only whoever connected the account at Executor can do this.</li>
+<li>In a chat, agents show your apps on a card, or wait on one for an app they need. Nothing on a card happens before you press.</li>
+<li><strong>Put in a project</strong> makes an app a thing in Pi, with its rules and a field to start a chat about it. <code>@</code> and its name in a message means the app. Others there see its name, and use accounts of their own or shared ones.</li>
+<li>To give agents less, choose only some apps and tools under <strong>Access</strong>. Pi takes up to 300 tools.</li>
+<li>The general tools <code>call</code> and <code>execute</code> reach everything your sign-in allows, also what you set to <strong>Never</strong> in Pi. They always ask and can&#39;t be set to <strong>Allow</strong>.</li>
+<li>An Executor on a server of your own can be added by its public https address, <code>https://…/mcp</code>, without the pack&#39;s words and skills. One that runs only on your computer can&#39;t be reached.</li>
+</ul>
+<p><strong><a href="https://composio.dev">Composio</a></strong> also holds your apps and their accounts and passes calls on to them. Pi signs in at its MCP server, Composio Connect.</p>
+<ul>
+<li>Composio gives agents general tools, not one for each action of an app. So every use of an app asks, and the question shows each action and all it gets. This can&#39;t be set to <strong>Allow</strong>. Only looking for actions can.</li>
+<li>When an app is missing, the agent asks Composio for a sign-in link and shows it to you. The sign-in opens on Composio&#39;s page.</li>
+<li>Your accounts stay at Composio. You see and remove them on its dashboard, under <strong>Apps</strong>.</li>
+</ul>
+<p>Packs are data, without scripts or HTML. They can make rules stricter, never looser, and can&#39;t hide a field. How to write one: <a href="https://github.com/matthias/pi-roam-connections/blob/main/docs/connector-packs.md">docs/connector-packs.md</a>.</p>
+<p><strong>Your agent can write one</strong>, for a service that isn&#39;t there yet. An Admin of Pi first switches on <strong>Agents may suggest new connectors</strong> in <strong>Connections</strong>. Then ask for the service in a chat of your own. Pi shows you the server, everything the connector can do and what agents will read, and you choose <strong>Add for me</strong> or <strong>Don&#39;t add</strong>. It is yours alone and only reads until you switch on more. Each change asks you again, and only an Admin can share it with a place. <a href="https://github.com/matthias/pi-roam-connections/blob/main/docs/connector-packs.md#a-connector-an-agent-writes">How it is held in check</a>.</p>
+<h2>Rules and Activity</h2>
+<img src="../readme/rules.png" width="2108" height="1408" alt="The rules of a Gmail account: read mail, write drafts and send mail" loading="lazy"><p>Google&#39;s and Microsoft&#39;s services have one rule per kind of action: <strong>Allow</strong>, <strong>Ask first</strong> or <strong>Never</strong>. Reading and drafts start as Allow. Changes to events, files and tasks start as <strong>Ask first</strong>, sending mail and writing in Chat as <strong>Never</strong>; none of them can be set to Allow. Deleting files, mails, events and tasks and sharing them aren&#39;t possible, whatever a rule says. Sharing an account switches sending and writing in Chat off again.</p>
+<p>One yes is for one change. When a change breaks off, by a timeout or a restart, Pi says that it is unclear and never makes it again by itself.</p>
+<p>No model takes part in the decision, a missing rule means no, and so does anything that goes wrong before the call goes out.</p>
+<p>Every account has its own rules and its own activity.</p>
+<p>With <strong>Ask first</strong>, Pi shows <a href="#the-confirm-dialog">the confirm dialog</a> before each call.</p>
+<p><strong>Latest</strong>, on the service&#39;s page, lists the calls, the newest first: when, who, where, which action, the rule and how it ended. It never keeps what was in a call or an answer. Lines go after 90 days, and a service keeps about the last 500.</p>
+<img src="../readme/activity.png" width="2108" height="1408" alt="The latest calls to a Gmail account: what the agent did, in which chat, by which rule and when" loading="lazy"><h2>Send mail</h2>
+<p>Open Gmail or Outlook in <strong>Connections</strong> and set <strong>Send mail</strong> to <strong>Ask first</strong> for the account that may send. Pi says why Google or Microsoft asks once more, then opens its page for <code>gmail.send</code> or <code>Mail.Send</code>, the narrowest permission that sends. Without it, reading and drafts keep working and sending stays off. Set back to <strong>Never</strong>, Pi stops at once; the next <strong>Reconnect</strong> also gives the permission up.</p>
+<p>The card names the account and shows what goes out as plain text: from, to, cc, bcc, subject, the attachments&#39; names and the whole text. <strong>Send</strong> counts for exactly this mail, once. Google may still ask its own question; the card then says that it is Google&#39;s. For a personal account only its owner can say yes. Sharing an account switches sending off; it can be switched on again in the place&#39;s settings, where Editors and Admins then answer.</p>
+<ul>
+<li>Agents can send a new mail, answer in a conversation, or send a draft. Pi reads a draft for the card and again right before it goes out; when it changed, nothing is sent and the agent has to ask again.</li>
+<li>To forward, an agent sends a new mail with the text in it. Google&#39;s own forward tool would need the right to change and trash mail, so Pi leaves it out. The original&#39;s attachments don&#39;t come along.</li>
+<li>Pi refuses what the card couldn&#39;t show: HTML or a signature given by the agent, invisible characters, drafts with pictures or unusual formatting, mails over about 20,000 characters.</li>
+<li>When sending breaks off, by a timeout or a restart, Pi says that it is unclear and points to the Sent folder. It never sends that mail again by itself.</li>
+</ul>
+<h2>For other plugins</h2>
+<p>Server code of another plugin reaches a service through <code>Calls</code>, by the same rules, questions and log:</p>
+<pre tabindex="0"><code>import { Calls } from &quot;@getwizards/pi-roam-connections/contract&quot;;
+
+const calls = self.get(Calls, { connections });
+const round = await calls.call(
+	{
+		by: { who: &quot;server&quot;, id: &quot;&quot;, session, limits: { read: &quot;allow&quot;, draft: &quot;ask&quot; } },
+		call: { service: &quot;gmail&quot;, tool: &quot;search_threads&quot;, arguments: { query } },
+	},
+	ctx,
+);</code></pre><ul>
+<li>Only shared accounts can be reached. Name the <code>account</code>; without it, reading uses the default and everything else is refused.</li>
+<li>Check first that whoever you act for may use this connections thing. <code>Calls</code> can&#39;t know.</li>
+<li><code>limits</code> can only narrow the connection&#39;s rules; a kind it doesn&#39;t name is refused. The kind of every added service&#39;s tool is <code>tool</code>.</li>
+<li><code>complete</code> has the result, <code>refused</code> says why nothing was done. <code>unclear</code> means nobody knows whether a mail went out or a change was made: never repeat it without asking a person.</li>
+<li><code>ask</code> means a person has to allow it: raise a <code>ConsentRequest</code> (<code>@getwizards/pi-roam-connections/requests</code>) with the service, the account&#39;s name as <code>account</code>, the tool, arguments, <code>line</code> and the round&#39;s <code>card</code>, <code>mail</code> and <code>about</code> where it has them, then send the same call with <code>line</code> and the request&#39;s id as <code>approval</code>.</li>
+<li><code>view</code> beside <code>complete</code> is the result as a pack shows it, for the chat.</li>
+<li><code>input</code> means the service asks something: send the same call with <code>line</code> and <code>answers</code>, or without <code>answers</code> when nobody answered.</li>
+</ul>
+<p>A plugin can bring connector packs of its own through <code>Packs</code> (<code>@getwizards/pi-roam-connections/contract.server</code>), see <a href="https://github.com/matthias/pi-roam-connections/blob/main/docs/connector-packs.md">docs/connector-packs.md</a>.</p>
+<h2>License</h2>
+<p>MIT. Parts are adapted from howaboua-agent-stuff, see <a href="https://github.com/matthias/pi-roam-connections/blob/main/THIRD-PARTY-NOTICES">THIRD-PARTY-NOTICES</a>. The logos and names of the services belong to their owners.</p>
+
+</article>
+<aside aria-label="Facts"><dl>
+<div><dt>Package</dt><dd><a href="https://www.npmjs.com/package/@getwizards/pi-roam-connections">@getwizards/pi-roam-connections</a></dd></div>
+<div><dt>Version</dt><dd>0.2.0</dd></div>
+<div><dt>Needs</dt><dd>Pi Roam 1.11 or newer</dd></div>
+<div><dt>Licence</dt><dd>MIT</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/matthias/pi-roam-connections/tree/main/plugins/connections">matthias/pi-roam-connections</a></dd></div>
+
+</dl></aside>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<ul>
+<li><a href="../">Connections</a></li>
+<li><a href="../../pi-roam-wizards-themes/">Themes</a></li>
+<li><a href="../../plugins-for-pi/">Plugin Directory</a></li>
+<li><a href="../../open-things/">Open Things</a></li>
+<li><a href="../../pi-roam-move-in/">Move in</a></li>
+</ul>
+<p>Pi and Pi Roam are made by <a href="https://pi.dev/roam">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="../copy.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes for Pi Roam: Make Pi look the way you like</title>
+<meta name="description" content="Colors, styles, fonts, backgrounds and an avatar for Pi, and order in the sidebar.">
+<link rel="canonical" href="https://matthias.github.io/pi-roam-wizards-themes/">
+<meta property="og:title" content="Themes for Pi Roam: Make Pi look the way you like">
+<meta property="og:description" content="Colors, styles, fonts, backgrounds and an avatar for Pi, and order in the sidebar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthias.github.io/pi-roam-wizards-themes/">
+<meta property="og:image" content="https://matthias.github.io/pi-roam-wizards-themes/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The settings under Themes in Pi Roam: three styles, light or dark, ten sets of colors, background and font.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./../" aria-label="Matthias, all plugins"><img src="./favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<nav aria-label="Site">
+<a href="./../">All plugins</a>
+<a href="./../pi-roam-connections/">Connections</a>
+<a href="./" aria-current="page">Themes</a>
+<a href="./../plugins-for-pi/">Directory</a>
+<a href="./../open-things/">Things</a>
+<a href="./../pi-roam-move-in/">Move in</a>
+<a class="github" href="https://github.com/matthias/pi-roam-wizards-themes">GitHub</a>
+</nav>
+</div></header>
+<main>
+<section class="intro"><div class="wrap">
+<div class="words">
+<h1>Make Pi look the way you like</h1>
+<p>Themes gives Pi Roam new colors, styles, fonts and moving backgrounds, and lets you put your sidebar in order. Everyone in a Pi picks their own.</p>
+
+<p class="testing">This is an early version. Feedback is welcome.</p>
+</div>
+<div class="figures"><span class="figure" data-figure="bean" style="--size: 190px" aria-hidden="true"><img src="./figures/bean.webp" width="190" height="190" alt=""></span><span class="figure" data-figure="drop" style="--size: 230px" aria-hidden="true"><img src="./figures/drop.webp" width="230" height="230" alt=""></span></div>
+</div></section>
+<section class="start" id="start" aria-labelledby="start-name"><div class="wrap">
+<h2 id="start-name">Get started</h2>
+<ol>
+<li><h3><a href="https://pi.dev/roam">Get Pi Roam</a></h3>
+<p>You need version 1.11 or newer. If you have it, go on with step 2.</p></li>
+<li><h3>Install Themes</h3>
+<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>In Pi</label>
+<label><input type="radio" name="way">Terminal</label>
+<div class="panel"><div class="command"><code tabindex="0">git:github.com/matthias/pi-roam-wizards-themes</code><button type="button" data-copy="git:github.com/matthias/pi-roam-wizards-themes" aria-label="Copy the address">Copy</button></div>
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div>
+<div class="panel"><div class="command"><code tabindex="0">pi-roam plugin install git:github.com/matthias/pi-roam-wizards-themes</code><button type="button" data-copy="pi-roam plugin install git:github.com/matthias/pi-roam-wizards-themes" aria-label="Copy the command">Copy</button></div>
+<p>It needs git.</p></div>
+</fieldset></li>
+<li><h3>Pick your theme</h3>
+<p>Right-click an empty part of the sidebar and choose <strong>Theme settings</strong>, or open your settings and choose <strong>Themes</strong>. What you pick is only for you.</p></li>
+</ol>
+
+</div></section>
+<div class="wrap list" id="plugins">
+<section class="topic" id="look" aria-labelledby="look-name">
+<div class="title"><h2 id="look-name">Colors and styles</h2>
+<p>Ten sets of colors, each light and dark, in three styles.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Colors and styles in pictures">
+<ul class="names">
+<li><a href="#look-1" aria-current="true">Settings</a></li>
+<li><a href="#look-2">Rounded</a></li>
+<li><a href="#look-3">Pixel</a></li>
+<li><a href="#look-4">Petrol</a></li>
+<li><a href="#look-5">High contrast</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="look-1"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-settings.webp" width="1260" height="1088"><img src="./shots/d-themes-settings.webp" width="1960" height="1304" alt="The settings under Themes: the styles Pi, Rounded and Pixel, light or dark, ten sets of colors, background and font." loading="lazy"></picture><figcaption>Style, colors, background and font are on one page. Your own colors are made from a single one you pick.</figcaption></figure>
+<figure id="look-2"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-rounded.webp" width="862" height="1250"><img src="./shots/d-themes-rounded.webp" width="2000" height="1250" alt="A chat in the style Rounded and the dark blue colors Cobalt." loading="lazy"></picture><figcaption>The page is set into the frame, with round corners. The colors here are Cobalt.</figcaption></figure>
+<figure id="look-3"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-pixel.webp" width="1120" height="1624"><img src="./shots/d-themes-pixel.webp" width="2000" height="1250" alt="The same chat in the style Pixel." loading="lazy"></picture><figcaption>Square corners and a fixed-width font.</figcaption></figure>
+<figure id="look-4"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-petrol.webp" width="1120" height="1624"><img src="./shots/d-themes-petrol.webp" width="2000" height="1250" alt="The same chat in the dark blue green colors Petrol." loading="lazy"></picture><figcaption>One of the darker sets. Cobalt, Violet, Berry and Brick are the others.</figcaption></figure>
+<figure id="look-5"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-contrast.webp" width="1120" height="1624"><img src="./shots/d-themes-contrast.webp" width="2000" height="1250" alt="A chat in High contrast, black on white with clear outlines." loading="lazy"></picture><figcaption>Black on white with clear outlines, or white on black.</figcaption></figure>
+</div>
+</div>
+
+
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="sidebar" aria-labelledby="sidebar-name">
+<div class="title"><h2 id="sidebar-name">Sidebar</h2>
+<p>Your projects and chats, in your order.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Sidebar in pictures">
+<ul class="names">
+<li><a href="#sidebar-1" aria-current="true">Groups</a></li>
+<li><a href="#sidebar-2">Menu</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="sidebar-1"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-sidebar.webp" width="1000" height="1000"><img src="./shots/d-themes-sidebar.webp" width="1500" height="1000" alt="The sidebar with a pinned project, a group named Customers and the menu of the projects." loading="lazy"></picture><figcaption>Make groups of your own, pin projects, files and boards, and sort by name or by what was last updated.</figcaption></figure>
+<figure id="sidebar-2"><picture><img src="./shots/themes-menu.webp" width="1500" height="1100" alt="The menu on the sidebar, with the choices of the theme opened beside it and the styles beside those." loading="lazy"></picture><figcaption>A right click on an empty part of the sidebar has its settings and the theme.</figcaption></figure>
+</div>
+</div>
+
+
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="avatar" aria-labelledby="avatar-name">
+<div class="title"><h2 id="avatar-name">Avatar</h2>
+<p>A small figure of your own in the sidebar.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Avatar in pictures">
+<ul class="names">
+<li><a href="#avatar-1" aria-current="true">Figures</a></li>
+<li><a href="#avatar-2">Editor</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="avatar-1"><picture><img src="./shots/themes-avatars.webp" width="1960" height="1057" alt="Fourteen figures in two rows, each with different hair, clothes, shoes and extras such as a hat, glasses or headphones." loading="lazy"></picture><figcaption>Put it together from skin, hair, beard, glasses, clothes, shoes and hats.</figcaption></figure>
+<figure id="avatar-2"><picture><img src="./shots/themes-avatar-editor.webp" width="1528" height="824" alt="The avatar editor: the figure on the left, and the choices for its look on the right." loading="lazy"></picture><figcaption>You make it on your profile page in the settings. Turn it to see it from all sides.</figcaption></figure>
+</div>
+</div>
+
+<div class="facts">
+<h3>What it does</h3>
+<dl><div><dt>Stands beside your name</dt><dd>You find it at the top of the sidebar. Its head follows your mouse.</dd></div>
+<div><dt>Opens your menu</dt><dd>Click it for colors, language and your settings.</dd></div>
+<div><dt>Looks as you like</dt><dd>There are 15 hairstyles, and extras such as a scarf, a tie, headphones, a backpack or earrings. With Surprise me you get one at random.</dd></div>
+<div><dt>Can be turned off</dt><dd>Then the sidebar looks as before.</dd></div></dl>
+</div>
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="backgrounds" aria-labelledby="backgrounds-name">
+<div class="title"><h2 id="backgrounds-name">Backgrounds</h2>
+<p>Scenes that move behind your work. You choose how much shows through.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Backgrounds in pictures">
+<ul class="names">
+<li><a href="#backgrounds-1" aria-current="true">Curvy road</a></li>
+<li><a href="#backgrounds-2">Space arcade</a></li>
+<li><a href="#backgrounds-3">Characters</a></li>
+<li><a href="#backgrounds-4">Under water</a></li>
+<li><a href="#backgrounds-5">Mountains</a></li>
+<li><a href="#backgrounds-6">City</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="backgrounds-1"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-curvy-road.webp" width="860" height="1240"><img src="./shots/d-themes-curvy-road.webp" width="2000" height="1250" alt="A chat in front of a racing game in large pixels: a car drives into the sunset." loading="lazy"></picture><figcaption>An old racing game at sunset. Leaves gather on the message field.</figcaption></figure>
+<figure id="backgrounds-2"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-space-arcade.webp" width="860" height="1240"><img src="./shots/d-themes-space-arcade.webp" width="2000" height="1250" alt="A chat in front of an arcade game in large pixels, with a fleet of little monsters and a planet with a ring." loading="lazy"></picture><figcaption>A fleet comes down, and a ship fires at it.</figcaption></figure>
+<figure id="backgrounds-3"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-characters.webp" width="860" height="1240"><img src="./shots/d-themes-characters.webp" width="2000" height="1250" alt="A chat in front of columns of green letters and signs on black." loading="lazy"></picture><figcaption>Letters and signs run down the screen. The green comes from Make your own.</figcaption></figure>
+<figure id="backgrounds-4"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-under-water.webp" width="860" height="1240"><img src="./shots/d-themes-under-water.webp" width="2000" height="1250" alt="A chat in front of an underwater scene with plants, corals and a jellyfish." loading="lazy"></picture><figcaption>Plants, corals, fish and a jellyfish. Small fish swim in the message field.</figcaption></figure>
+<figure id="backgrounds-5"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-snowy-mountains.webp" width="860" height="1240"><img src="./shots/d-themes-snowy-mountains.webp" width="2000" height="1250" alt="A chat in front of snowy mountains at night, with northern lights." loading="lazy"></picture><figcaption>Northern lights over the snow. Some of it lies on the message field.</figcaption></figure>
+<figure id="backgrounds-6"><picture><source media="(max-width: 640px)" srcset="./shots/m-themes-city.webp" width="860" height="1240"><img src="./shots/d-themes-city.webp" width="2000" height="1250" alt="A chat in front of Vienna at dusk, with lit windows by the river." loading="lazy"></picture><figcaption>The light follows the time of day where you are.</figcaption></figure>
+</div>
+</div>
+
+
+
+
+
+<p class="after">There are more, such as Open sea, Sky and Stars, and you can make your own. They stand still if your system asks for less motion.</p>
+
+</div>
+</section>
+<section class="topic" id="themes" aria-labelledby="themes-name">
+<div class="title"><h2 id="themes-name">The plugin</h2>
+<p>Its page shows all the colors and more backgrounds.</p></div>
+<div class="body">
+
+
+
+
+
+
+
+
+
+
+<ul class="rows">
+<li>
+<svg class="icon" width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg>
+<div class="what"><h3><a href="themes/">Themes</a></h3>
+<p>Colors, styles and fonts for all of Pi Roam, moving backgrounds, and order in the sidebar.</p></div>
+</li>
+</ul>
+</div>
+</section>
+
+<p class="about code">The code is on GitHub in <a href="https://github.com/matthias/pi-roam-wizards-themes">matthias/pi-roam-wizards-themes</a>. Questions and bugs go to the <a href="https://github.com/matthias/pi-roam-wizards-themes/issues">issues</a> there.</p>
+</div>
+<section class="wrap more" aria-labelledby="more-name">
+<h2 id="more-name">More for your Pi</h2>
+<ul>
+<li><a href="../pi-roam-connections/"><span class="figure" data-figure="sprout" style="--size: 130px" aria-hidden="true"><img src="./figures/sprout.webp" width="130" height="130" alt=""></span><h3>Connections</h3><p>Gmail, Outlook, GitHub, Slack and other services for your agents.</p><span class="inside" aria-hidden="true"><span class="logo"><svg aria-hidden="true" width="24" height="24" viewBox="52 42 88 66"><path d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6" fill="#4285f4"/><path d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15" fill="#34a853"/><path d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2" fill="#fbbc04"/><path d="M72 74V48l24 18 24-18v26L96 92" fill="#ea4335"/><path d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2" fill="#c5221f"/></svg></span><span class="logo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTggMEMzLjU4IDAgMCAzLjU4IDAgOEMwIDExLjU0IDIuMjkgMTQuNTMgNS40NyAxNS41OUM1Ljg3IDE1LjY2IDYuMDIgMTUuNDIgNi4wMiAxNS4yMUM2LjAyIDE1LjAyIDYuMDEgMTQuMzkgNi4wMSAxMy43MkM0IDE0LjA5IDMuNDggMTMuMjMgMy4zMiAxMi43OEMzLjIzIDEyLjU1IDIuODQgMTEuODQgMi41IDExLjY1QzIuMjIgMTEuNSAxLjgyIDExLjEzIDIuNDkgMTEuMTJDMy4xMiAxMS4xMSAzLjU3IDExLjcgMy43MiAxMS45NEM0LjQ0IDEzLjE1IDUuNTkgMTIuODEgNi4wNSAxMi42QzYuMTIgMTIuMDggNi4zMyAxMS43MyA2LjU2IDExLjUzQzQuNzggMTEuMzMgMi45MiAxMC42NCAyLjkyIDcuNThDMi45MiA2LjcxIDMuMjMgNS45OSAzLjc0IDUuNDNDMy42NiA1LjIzIDMuMzggNC40MSAzLjgyIDMuMzFDMy44MiAzLjMxIDQuNDkgMy4xIDYuMDIgNC4xM0M2LjY2IDMuOTUgNy4zNCAzLjg2IDguMDIgMy44NkM4LjcgMy44NiA5LjM4IDMuOTUgMTAuMDIgNC4xM0MxMS41NSAzLjA5IDEyLjIyIDMuMzEgMTIuMjIgMy4zMUMxMi42NiA0LjQxIDEyLjM4IDUuMjMgMTIuMyA1LjQzQzEyLjgxIDUuOTkgMTMuMTIgNi43IDEzLjEyIDcuNThDMTMuMTIgMTAuNjUgMTEuMjUgMTEuMzMgOS40NyAxMS41M0M5Ljc2IDExLjc4IDEwLjAxIDEyLjI2IDEwLjAxIDEzLjAxQzEwLjAxIDE0LjA4IDEwIDE0Ljk0IDEwIDE1LjIxQzEwIDE1LjQyIDEwLjE1IDE1LjY3IDEwLjU1IDE1LjU5QzEzLjcxIDE0LjUzIDE2IDExLjUzIDE2IDhDMTYgMy41OCAxMi40MiAwIDggMFoiIHRyYW5zZm9ybT0ic2NhbGUoNjQpIiBmaWxsPSIjMTgxNzE3Ii8+Cjwvc3ZnPgo=" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZwogIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0NDcuNiAyNDUyLjUiCiAgdmlld0JveD0iMCAwIDI0NDcuNiAyNDUyLjUiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgo+CiAgPGcgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgPHBhdGgKICAgICAgZD0ibTg5Ny40IDBjLTEzNS4zLjEtMjQ0LjggMTA5LjktMjQ0LjcgMjQ1LjItLjEgMTM1LjMgMTA5LjUgMjQ1LjEgMjQ0LjggMjQ1LjJoMjQ0Ljh2LTI0NS4xYy4xLTEzNS4zLTEwOS41LTI0NS4xLTI0NC45LTI0NS4zLjEgMCAuMSAwIDAgMG0wIDY1NGgtNjUyLjZjLTEzNS4zLjEtMjQ0LjkgMTA5LjktMjQ0LjggMjQ1LjItLjIgMTM1LjMgMTA5LjQgMjQ1LjEgMjQ0LjcgMjQ1LjNoNjUyLjdjMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjIuMS0xMzUuNC0xMDkuNS0yNDUuMi0yNDQuOC0yNDUuM3oiCiAgICAgIGZpbGw9IiMzNmM1ZjAiCiAgICAvPgogICAgPHBhdGgKICAgICAgZD0ibTI0NDcuNiA4OTkuMmMuMS0xMzUuMy0xMDkuNS0yNDUuMS0yNDQuOC0yNDUuMi0xMzUuMy4xLTI0NC45IDEwOS45LTI0NC44IDI0NS4ydjI0NS4zaDI0NC44YzEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4zem0tNjUyLjcgMHYtNjU0Yy4xLTEzNS4yLTEwOS40LTI0NS0yNDQuNy0yNDUuMi0xMzUuMy4xLTI0NC45IDEwOS45LTI0NC44IDI0NS4ydjY1NGMtLjIgMTM1LjMgMTA5LjQgMjQ1LjEgMjQ0LjcgMjQ1LjMgMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjN6IgogICAgICBmaWxsPSIjMmViNjdkIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Im0xNTUwLjEgMjQ1Mi41YzEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4yLjEtMTM1LjMtMTA5LjUtMjQ1LjEtMjQ0LjgtMjQ1LjJoLTI0NC44djI0NS4yYy0uMSAxMzUuMiAxMDkuNSAyNDUgMjQ0LjggMjQ1LjJ6bTAtNjU0LjFoNjUyLjdjMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjIuMi0xMzUuMy0xMDkuNC0yNDUuMS0yNDQuNy0yNDUuM2gtNjUyLjdjLTEzNS4zLjEtMjQ0LjkgMTA5LjktMjQ0LjggMjQ1LjItLjEgMTM1LjQgMTA5LjQgMjQ1LjIgMjQ0LjcgMjQ1LjN6IgogICAgICBmaWxsPSIjZWNiMjJlIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Im0wIDE1NTMuMmMtLjEgMTM1LjMgMTA5LjUgMjQ1LjEgMjQ0LjggMjQ1LjIgMTM1LjMtLjEgMjQ0LjktMTA5LjkgMjQ0LjgtMjQ1LjJ2LTI0NS4yaC0yNDQuOGMtMTM1LjMuMS0yNDQuOSAxMDkuOS0yNDQuOCAyNDUuMnptNjUyLjcgMHY2NTRjLS4yIDEzNS4zIDEwOS40IDI0NS4xIDI0NC43IDI0NS4zIDEzNS4zLS4xIDI0NC45LTEwOS45IDI0NC44LTI0NS4ydi02NTMuOWMuMi0xMzUuMy0xMDkuNC0yNDUuMS0yNDQuNy0yNDUuMy0xMzUuNCAwLTI0NC45IDEwOS44LTI0NC44IDI0NS4xIDAgMCAwIC4xIDAgMCIKICAgICAgZmlsbD0iI2UwMWU1YSIKICAgIC8+CiAgPC9nPgo8L3N2Zz4K" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI2OCI+PHBhdGggZmlsbD0iI0ZGRiIgZD0iTTE2LjA5MiAxMS41MzggMTY0LjA5LjYwOGMxOC4xNzktMS41NiAyMi44NS0uNTA4IDM0LjI4IDcuODAxbDQ3LjI0MyAzMy4yODJDMjUzLjQwNiA0Ny40MTQgMjU2IDQ4Ljk3NSAyNTYgNTUuMjA3djE4Mi41MjdjMCAxMS40MzktNC4xNTUgMTguMjA1LTE4LjY5NiAxOS4yNEw2NS40NCAyNjcuMzc4Yy0xMC45MTMuNTE3LTE2LjExLTEuMDQzLTIxLjgyNS04LjMyN0w4LjgyNiAyMTMuODE0QzIuNTg2IDIwNS40ODcgMCAxOTkuMjU0IDAgMTkxLjk3VjI5LjcyNmMwLTkuMzUyIDQuMTU1LTE3LjE1MyAxNi4wOTItMTguMTg4WiIvPjxwYXRoIGQ9Ik0xNjQuMDkuNjA4IDE2LjA5MiAxMS41MzhDNC4xNTUgMTIuNTczIDAgMjAuMzc0IDAgMjkuNzI2djE2Mi4yNDVjMCA3LjI4NCAyLjU4NSAxMy41MTYgOC44MjYgMjEuODQzbDM0Ljc4OSA0NS4yMzdjNS43MTUgNy4yODQgMTAuOTEyIDguODQ0IDIxLjgyNSA4LjMyN2wxNzEuODY0LTEwLjQwNGMxNC41MzItMS4wMzUgMTguNjk2LTcuODAxIDE4LjY5Ni0xOS4yNFY1NS4yMDdjMC01LjkxMS0yLjMzNi03LjYxNC05LjIxLTEyLjY2bC0xLjE4NS0uODU2TDE5OC4zNyA4LjQwOUMxODYuOTQuMSAxODIuMjctLjk1MiAxNjQuMDkuNjA4Wk02OS4zMjcgNTIuMjJjLTE0LjAzMy45NDUtMTcuMjE2IDEuMTU5LTI1LjE4Ni01LjMyM0wyMy44NzYgMzAuNzc4Yy0yLjA2LTIuMDg2LTEuMDI2LTQuNjkgNC4xNjMtNS4yMDdsMTQyLjI3NC0xMC4zOTVjMTEuOTQ3LTEuMDQzIDE4LjE3IDMuMTIgMjIuODQyIDYuNzU4bDI0LjQwMSAxNy42OGMxLjA0My41MjUgMy42MzggMy42MzcuNTE3IDMuNjM3TDcxLjE0NiA1Mi4wOTVsLTEuODE5LjEyNVptLTE2LjM2IDE4My45NTRWODEuMjIyYzAtNi43NjcgMi4wNzctOS44ODcgOC4zLTEwLjQxM0wyMzAuMDIgNjAuOTNjNS43MjQtLjUxNyA4LjMxIDMuMTIgOC4zMSA5Ljg3OXYxNTMuOTE3YzAgNi43NjctMS4wNDQgMTIuNDktMTAuMzg3IDEzLjAwOGwtMTYxLjQ4NyA5LjM2MWMtOS4zNDMuNTE3LTEzLjQ4OS0yLjU5NC0xMy40ODktMTAuOTIxWk0yMTIuMzc3IDg5LjUzYzEuMDM0IDQuNjgxIDAgOS4zNjItNC42ODEgOS44OTdsLTcuNzgzIDEuNTQydjExNC40MDRjLTYuNzU4IDMuNjM3LTEyLjk4MSA1LjcxNS0xOC4xOCA1LjcxNS04LjMwOCAwLTEwLjM4Ni0yLjYwNC0xNi42MDktMTAuMzk2bC01MC44OTgtODAuMDc5djc3LjQ3NmwxNi4xIDMuNjQ2czAgOS4zNjItMTIuOTg5IDkuMzYybC0zNS44MTQgMi4wNzdjLTEuMDQzLTIuMDg2IDAtNy4yODQgMy42My04LjMxOGw5LjM1MS0yLjU5NVYxMDkuODIzbC0xMi45OC0xLjA1MmMtMS4wNDQtNC42OCAxLjU1LTExLjQzOSA4LjgyNi0xMS45NjVsMzguNDI2LTIuNTg1IDUyLjk1OCA4MS4xMTN2LTcxLjc2bC0xMy40OTgtMS41NTJjLTEuMDQzLTUuNzMzIDMuMTExLTkuODk2IDguMy0xMC40MDRsMzUuODQtMi4wODdaIi8+PC9zdmc+Cg==" width="24" height="24" alt=""></span><span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTQgODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85MTJfMykiPgo8cGF0aCBkPSJNMTMuMzMzMyA4MC4wMDAyQzIwLjY5MzMgODAuMDAwMiAyNi42NjY3IDc0LjAyNjggMjYuNjY2NyA2Ni42NjY4VjUzLjMzMzVIMTMuMzMzM0M1Ljk3MzMzIDUzLjMzMzUgMCA1OS4zMDY4IDAgNjYuNjY2OEMwIDc0LjAyNjggNS45NzMzMyA4MC4wMDAyIDEzLjMzMzMgODAuMDAwMloiIGZpbGw9IiMwQUNGODMiLz4KPHBhdGggZD0iTTAgMzkuOTk5OEMwIDMyLjYzOTggNS45NzMzMyAyNi42NjY1IDEzLjMzMzMgMjYuNjY2NUgyNi42NjY3VjUzLjMzMzJIMTMuMzMzM0M1Ljk3MzMzIDUzLjMzMzIgMCA0Ny4zNTk4IDAgMzkuOTk5OFoiIGZpbGw9IiNBMjU5RkYiLz4KPHBhdGggZD0iTTAgMTMuMzMzM0MwIDUuOTczMzMgNS45NzMzMyAwIDEzLjMzMzMgMEgyNi42NjY3VjI2LjY2NjdIMTMuMzMzM0M1Ljk3MzMzIDI2LjY2NjcgMCAyMC42OTMzIDAgMTMuMzMzM1oiIGZpbGw9IiNGMjRFMUUiLz4KPHBhdGggZD0iTTI2LjY2NjcgMEg0MC4wMDAxQzQ3LjM2MDEgMCA1My4zMzM0IDUuOTczMzMgNTMuMzMzNCAxMy4zMzMzQzUzLjMzMzQgMjAuNjkzMyA0Ny4zNjAxIDI2LjY2NjcgNDAuMDAwMSAyNi42NjY3SDI2LjY2NjdWMFoiIGZpbGw9IiNGRjcyNjIiLz4KPHBhdGggZD0iTTUzLjMzMzQgMzkuOTk5OEM1My4zMzM0IDQ3LjM1OTggNDcuMzYwMSA1My4zMzMyIDQwLjAwMDEgNTMuMzMzMkMzMi42NDAxIDUzLjMzMzIgMjYuNjY2NyA0Ny4zNTk4IDI2LjY2NjcgMzkuOTk5OEMyNi42NjY3IDMyLjYzOTggMzIuNjQwMSAyNi42NjY1IDQwLjAwMDEgMjYuNjY2NUM0Ny4zNjAxIDI2LjY2NjUgNTMuMzMzNCAzMi42Mzk4IDUzLjMzMzQgMzkuOTk5OFoiIGZpbGw9IiMxQUJDRkUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF85MTJfMyI+CjxyZWN0IHdpZHRoPSI1My4zMzMzIiBoZWlnaHQ9IjgwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" width="24" height="24" alt=""></span></span></a></li>
+<li><a href="../plugins-for-pi/"><span class="figure" data-figure="round" style="--size: 130px" aria-hidden="true"><img src="./figures/round.webp" width="130" height="130" alt=""></span><h3>Plugin Directory</h3><p>Search, check and install plugins without leaving Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M216-96q-29.7 0-50.85-21.5Q144-139 144-168v-528q0-29 21.15-50.5T216-768h72v-96h72v96h240v-96h72v96h72q29.7 0 50.85 21.5Q816-725 816-696v528q0 29-21.15 50.5T744-96H216Zm0-72h528v-360H216v360Zm0-432h528v-96H216v96Zm0 0v-96 96Zm264.21 216q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 144q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Z"/></svg></svg></span></a></li>
+<li><a href="../open-things/"><span class="figure" data-figure="oval" style="--size: 130px" aria-hidden="true"><img src="./figures/oval.webp" width="130" height="130" alt=""></span><h3>Open Things</h3><p>Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M336-240h288v-72H336v72Zm0-144h288v-72H336v72ZM263.72-96Q234-96 213-117.15T192-168v-624q0-29.7 21.15-50.85Q234.3-864 264-864h312l192 192v504q0 29.7-21.16 50.85Q725.68-96 695.96-96H263.72ZM528-624v-168H264v624h432v-456H528ZM264-792v189-189 624-624Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M216-96q-29.7 0-50.85-21.5Q144-139 144-168v-528q0-29 21.15-50.5T216-768h72v-96h72v96h240v-96h72v96h72q29.7 0 50.85 21.5Q816-725 816-696v528q0 29-21.15 50.5T744-96H216Zm0-72h528v-360H216v360Zm0-432h528v-96H216v96Zm0 0v-96 96Zm264.21 216q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 144q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg></span></a></li>
+<li><a href="../pi-roam-move-in/"><span class="figure" data-figure="sprout" style="--size: 130px" aria-hidden="true"><img src="./figures/sprout.webp" width="130" height="130" alt=""></span><h3>Move in</h3><p>Brings your projects and chats from Claude Code, Cowork and Codex into Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#781c00"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#a2cfff" d="M168-192q-29 0-50.5-21.5T96-264v-432q0-29.7 21.5-50.85Q139-768 168-768h216l96 96h312q29.7 0 50.85 21.15Q864-629.7 864-600v336q0 29-21.15 50.5T792-192H168Zm0-72h624v-336H450l-96-96H168v432Zm0 0v-432 432Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg></span></a></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<ul>
+<li><a href="./../pi-roam-connections/">Connections</a></li>
+<li><a href="./">Themes</a></li>
+<li><a href="./../plugins-for-pi/">Plugin Directory</a></li>
+<li><a href="./../open-things/">Open Things</a></li>
+<li><a href="./../pi-roam-move-in/">Move in</a></li>
+</ul>
+<p>Pi and Pi Roam are made by <a href="https://pi.dev/roam">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="./copy.js" defer></script>
+<script src="./slides.js" defer></script>
+<script src="./figures.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections for Pi Roam: Connect anything</title>
+<meta name="description" content="Gmail, Outlook, GitHub, Slack and other services for your agents.">
+<link rel="canonical" href="https://matthias.github.io/pi-roam-connections/">
+<meta property="og:title" content="Connections for Pi Roam: Connect anything">
+<meta property="og:description" content="Gmail, Outlook, GitHub, Slack and other services for your agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthias.github.io/pi-roam-connections/">
+<meta property="og:image" content="https://matthias.github.io/pi-roam-connections/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connections in Pi Roam: Gmail, Google Drive and Linear only for you, another Gmail account and Notion shared with the team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./../" aria-label="Matthias, all plugins"><img src="./favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<nav aria-label="Site">
+<a href="./../">All plugins</a>
+<a href="./" aria-current="page">Connections</a>
+<a href="./../pi-roam-wizards-themes/">Themes</a>
+<a href="./../plugins-for-pi/">Directory</a>
+<a href="./../open-things/">Things</a>
+<a href="./../pi-roam-move-in/">Move in</a>
+<a class="github" href="https://github.com/matthias/pi-roam-connections">GitHub</a>
+</nav>
+</div></header>
+<main>
+<section class="intro"><div class="wrap">
+<div class="words">
+<h1>Connect anything</h1>
+<p>With Connections, Pi’s agents can work with Gmail, Outlook, Google Drive, GitHub, Slack, Notion and many other services. Through Executor they also write workflows and build apps for you. Each account is yours alone until you share it with the team, and you decide what agents may do there.</p>
+
+<p class="testing">This is an early version. Feedback is welcome.</p>
+</div>
+<div class="figures"><span class="figure" data-figure="round" style="--size: 220px" aria-hidden="true"><img src="./figures/round.webp" width="220" height="220" alt=""></span><span class="figure" data-figure="sprout" style="--size: 180px" aria-hidden="true"><img src="./figures/sprout.webp" width="180" height="180" alt=""></span></div>
+</div></section>
+<section class="start" id="start" aria-labelledby="start-name"><div class="wrap">
+<h2 id="start-name">Get started</h2>
+<ol>
+<li><h3><a href="https://pi.dev/roam">Get Pi Roam</a></h3>
+<p>You need version 1.11 or newer. If you have it, go on with step 2.</p></li>
+<li><h3>Install Connections</h3>
+<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>Mac</label>
+<label><input type="radio" name="way">With npm</label>
+<div class="panel"><div class="command"><code tabindex="0">git:github.com/matthias/pi-roam-connections@plugin</code><button type="button" data-copy="git:github.com/matthias/pi-roam-connections@plugin" aria-label="Copy the address">Copy</button></div>
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div>
+<div class="panel"><div class="command"><code tabindex="0">pi-roam plugin install npm:@getwizards/pi-roam-connections</code><button type="button" data-copy="pi-roam plugin install npm:@getwizards/pi-roam-connections" aria-label="Copy the command">Copy</button></div>
+<p>Only where your Pi Roam has npm. The Mac app doesn’t.</p>
+<p>On npm, a new version can come later than here.</p></div>
+</fieldset></li>
+<li><h3>Connect a service</h3>
+<p>Press <strong>Connect Accounts &amp; Services</strong> under a new chat. Once something is connected, press Cmd+K and choose <strong>Connections</strong>. Then press <strong>Connect</strong> beside a service, and say whether the account is only for you or for the team. Google, Microsoft and a few others need something you set up there once, and Pi shows you how. Private @gmail.com addresses work too.</p></li>
+</ol>
+
+</div></section>
+<div class="wrap list" id="plugins">
+<section class="topic" id="services" aria-labelledby="services-name">
+<div class="title"><h2 id="services-name">Services</h2>
+<p>What your agents can work with. You decide what they may do in each.</p></div>
+<div class="body">
+<ul class="services">
+<li><h3>Google</h3>
+<p>Agents search and read, write drafts, and change events, documents, spreadsheets, presentations and tasks.</p>
+<ul><li><span class="logo"><img src="./readme/logos/gmail.svg" width="24" height="24" alt="" loading="lazy"></span>Gmail</li><li><span class="logo"><img src="./readme/logos/google-drive.svg" width="24" height="24" alt="" loading="lazy"></span>Drive</li><li><span class="logo"><img src="./readme/logos/google-calendar.svg" width="24" height="24" alt="" loading="lazy"></span>Calendar</li><li><span class="logo"><img src="./readme/logos/google-docs.svg" width="24" height="24" alt="" loading="lazy"></span>Docs</li><li><span class="logo"><img src="./readme/logos/google-sheets.svg" width="24" height="24" alt="" loading="lazy"></span>Sheets</li><li><span class="logo"><img src="./readme/logos/google-slides.svg" width="24" height="24" alt="" loading="lazy"></span>Slides</li><li><span class="logo"><img src="./readme/logos/google-tasks.svg" width="24" height="24" alt="" loading="lazy"></span>Tasks</li><li><span class="logo"><img src="./readme/logos/google-contacts.svg" width="24" height="24" alt="" loading="lazy"></span>Contacts</li><li><span class="logo"><img src="./readme/logos/google-chat.svg" width="24" height="24" alt="" loading="lazy"></span>Chat</li></ul></li>
+<li><h3>Microsoft</h3>
+<p>Mail, calendar and files, for company and private accounts. Entra ID looks up people and teams in your company.</p>
+<ul><li><span class="logo"><img src="./readme/logos/microsoft-outlook.svg" width="24" height="24" alt="" loading="lazy"></span>Outlook</li><li><span class="logo"><img src="./readme/logos/microsoft-onedrive.svg" width="24" height="24" alt="" loading="lazy"></span>OneDrive</li><li><span class="logo"><img src="./readme/logos/microsoft.svg" width="24" height="24" alt="" loading="lazy"></span>Entra ID</li></ul></li>
+<li><h3>Code and design</h3>
+<p>Code, issues and pull requests, designs and comments, domains and DNS records.</p>
+<ul><li><span class="logo"><img src="./readme/logos/github.svg" width="24" height="24" alt="" loading="lazy"></span>GitHub</li><li><span class="logo"><img src="./readme/logos/gitlab.svg" width="24" height="24" alt="" loading="lazy"></span>GitLab</li><li><span class="logo"><img src="./readme/logos/figma.svg" width="24" height="24" alt="" loading="lazy"></span>Figma</li><li><span class="logo"><img src="./readme/logos/cloudflare.svg" width="24" height="24" alt="" loading="lazy"></span>Cloudflare</li></ul></li>
+<li><h3>Team and customers</h3>
+<p>Pages, messages, tasks, contacts and deals.</p>
+<ul><li><span class="logo"><img src="./readme/logos/notion.svg" width="24" height="24" alt="" loading="lazy"></span>Notion</li><li><span class="logo"><img src="./readme/logos/slack.svg" width="24" height="24" alt="" loading="lazy"></span>Slack</li><li><span class="logo"><img src="./readme/logos/asana.svg" width="24" height="24" alt="" loading="lazy"></span>Asana</li><li><span class="logo"><img src="./readme/logos/hubspot.svg" width="24" height="24" alt="" loading="lazy"></span>HubSpot</li><li><span class="logo"><img src="./readme/logos/gsales.svg" width="24" height="24" alt="" loading="lazy"></span>gSales</li></ul></li>
+<li><h3>Posting</h3>
+<p>Agents publish a post after you have seen it and said yes. On X they can read, too.</p>
+<ul><li><span class="logo"><img src="./readme/logos/x.svg" width="24" height="24" alt="" loading="lazy"></span>X</li><li><span class="logo"><img src="./readme/logos/linkedin.svg" width="24" height="24" alt="" loading="lazy"></span>LinkedIn</li></ul></li>
+<li><h3>Many apps at once</h3>
+<p>Executor and Composio hold your apps and their accounts. Connect one of them, and agents can use those apps. At Executor they can also write workflows and build apps for you.</p>
+<ul><li><span class="logo"><img src="./readme/logos/executor.svg" width="24" height="24" alt="" loading="lazy"></span>Executor</li><li><span class="logo"><img src="./readme/logos/composio.svg" width="24" height="24" alt="" loading="lazy"></span>Composio</li></ul></li>
+</ul>
+
+
+
+
+
+
+
+
+<p class="after">Eighteen more open their own page to sign in, among them Linear, Jira, Canva, Airtable, Trello and Stripe. Any other service with a public MCP server can be added by search or by its address.</p>
+
+</div>
+</section>
+<section class="topic" id="executor" aria-labelledby="executor-name">
+<div class="title"><h2 id="executor-name">Executor</h2>
+<p>All your apps through one account, and workflows and apps your agent makes there.</p></div>
+<div class="body">
+
+<p class="lead"><a href="https://executor.sh">Executor</a> holds your apps and their accounts in one place and passes your agents’ calls on to them. Connect it once, and agents in Pi can use every app you have there, by the same rules as everything else. Your agent can also write workflows there and build apps with a page of their own, and you use both inside Pi. Executor is made by <a href="https://x.com/RhysSullivan">Rhys Sullivan</a> and open source.</p>
+
+<div class="slides" role="group" aria-label="Executor in pictures">
+<ul class="names">
+<li><a href="#executor-1" aria-current="true">Workflows</a></li>
+<li><a href="#executor-2">Your own apps</a></li>
+<li><a href="#executor-3">The code</a></li>
+<li><a href="#executor-4">Your apps</a></li>
+<li><a href="#executor-5">Add app</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="executor-1"><picture><img src="./shots/executor-workflows.webp" width="1462" height="975" alt="The app Client digest with a workflow to start, a schedule from Monday to Friday at 8, and its latest runs: one done, one failed." loading="lazy"></picture><figcaption>Your agent writes the steps, and Executor runs them without a chat, once or on a schedule. You see what each run brought.</figcaption></figure>
+<figure id="executor-2"><picture><source media="(max-width: 640px)" srcset="./shots/m-executor-inbox.webp" width="1200" height="1067"><img src="./shots/d-executor-inbox.webp" width="1960" height="1307" alt="An example app, an inbox, as a page in Pi: four mails with sender, subject and time, and the keys for moving, opening, archiving, notes, writing, searching and taking back." loading="lazy"></picture><figcaption>Say what you need, and your agent builds an app at Executor that opens inside Pi. This inbox is only an example, after the one on executor.sh.</figcaption></figure>
+<figure id="executor-3"><picture><img src="./shots/executor-code.webp" width="1146" height="764" alt="The file workflows/digest.ts in color, beside a tree with the other files of the workflow." loading="lazy"></picture><figcaption>Before an agent saves an app or a workflow, you see all of its files.</figcaption></figure>
+<figure id="executor-4"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections-executor.webp" width="1000" height="876"><img src="./shots/d-connections-executor.webp" width="1960" height="1309" alt="An Executor account in Connections, with the apps GitHub, Gmail, Google Calendar, Linear and Notion. For Gmail, looking things up and everything else ask first." loading="lazy"></picture><figcaption>Every app behind your account, each with rules of its own: allow, ask first or never.</figcaption></figure>
+<figure id="executor-5"><picture><img src="./shots/executor-add.webp" width="1960" height="1307" alt="The dialog Add an app from Executor, with linear typed: Linear and Linear Insights, each with a button to add it." loading="lazy"></picture><figcaption>Search Executor’s catalog and add an app without leaving Pi. Its sign-in opens in a tab, and Pi notices when you are done.</figcaption></figure>
+</div>
+</div>
+
+<div class="facts">
+<h3>Apps and workflows of your own</h3>
+<dl><div><dt>Workflows</dt><dd>With New workflow you say what should happen, and your agent writes the steps. Start it yourself or on a schedule, read its results, and stop or delete it.</dd></div>
+<div><dt>Your own apps</dt><dd>With New app you say what you need, such as a board or a dashboard over your accounts, and your agent builds it. It opens on a card in the chat, and large in a project, in the colors of your Pi.</dd></div>
+<div><dt>An example to start from</dt><dd>Ask for an inbox with keyboard shortcuts, and your agent starts from a ready example for Gmail, after the one on <a href="https://executor.sh">executor.sh</a>. It becomes an app in your Executor, and you can have it changed.</dd></div>
+<div><dt>You see the code first</dt><dd>Before an agent saves an app or a workflow, you see all of its files, in color and beside a tree of their folders.</dd></div>
+<div><dt>Pages stay in their app</dt><dd>A page reaches only the tools of its own app and nothing on the web. Pi asks once before it changes something.</dd></div></dl>
+</div>
+<div class="facts">
+<h3>Your apps in Pi</h3>
+<dl><div><dt>Rules per app</dt><dd>Let agents look things up in one app and ask first in another. What changes something always asks.</dd></div>
+<div><dt>Apps in the chat</dt><dd>Ask which apps you have, and your agent shows them on a card. When one is missing or signed out, a card waits for you, and the agent goes on by itself.</dd></div>
+<div><dt>Apps in a project</dt><dd>Put an app in a project and start chats about it there, or write @ and its name in a message. Others use accounts of their own or shared ones.</dd></div>
+<div><dt>Sign in from Pi</dt><dd>Connect an app’s account at Executor, or renew it, from its place in Pi.</dd></div></dl>
+</div>
+
+
+<div class="facts">
+<h3>Connect Executor</h3>
+<ol><li>Create your team at <a href="https://app.executor.sh">app.executor.sh</a> and add an app there.</li>
+<li>In Pi, open <strong>Connections</strong> and press <strong>Connect</strong> beside Executor.</li>
+<li>On Executor’s page, set <strong>Tools</strong> to <strong>All tools</strong>, <strong>Access</strong> to <strong>All apps</strong>, and leave <strong>Approvals</strong> on <strong>In your client</strong>.</li></ol>
+</div>
+
+
+</div>
+</section>
+<section class="topic" id="accounts" aria-labelledby="accounts-name">
+<div class="title"><h2 id="accounts-name">Your accounts, your rules</h2>
+<p>Nothing is shared or sent unless you say so.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Your accounts, your rules in pictures">
+<ul class="names">
+<li><a href="#accounts-1" aria-current="true">Accounts</a></li>
+<li><a href="#accounts-2">Sharing</a></li>
+<li><a href="#accounts-3">Rules</a></li>
+<li><a href="#accounts-4">Mail</a></li>
+<li><a href="#accounts-5">New files</a></li>
+<li><a href="#accounts-6">In the chat</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="accounts-1"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections.webp" width="860" height="1240"><img src="./shots/d-connections.webp" width="1960" height="1120" alt="Connections in Pi. Only for you: Gmail with two accounts, Google Drive and Linear. Shared with the team: the Gmail account office@larkfield.example and Notion." loading="lazy"></picture><figcaption>Your own accounts are at the top, the ones you share with the team below. You can have several of the same service, such as one for work and one for home.</figcaption></figure>
+<figure id="accounts-2"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections-who.webp" width="860" height="1240"><img src="./shots/d-connections-who.webp" width="1960" height="1328" alt="Connecting a Gmail account. The question is who may use it: only me, which is chosen, or share with the team." loading="lazy"></picture><figcaption>A new account is for you alone. Agents then use it only in your own chats, and not even Admins see it. For a mailbox like office@, share it with the team.</figcaption></figure>
+<figure id="accounts-3"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections-rules.webp" width="860" height="1240"><img src="./shots/d-connections-rules.webp" width="1960" height="1328" alt="Gmail in Connections, with two accounts. In the first, agents may read mail and write drafts, and never send. In the second they ask before reading, and never write drafts or send." loading="lazy"></picture><figcaption>For each account you choose what agents may do: allow, ask first or never. Further down you see what they did.</figcaption></figure>
+<figure id="accounts-4"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections-mail.webp" width="860" height="1240"><img src="./shots/d-connections-mail.webp" width="1960" height="1328" alt="A chat in which an agent wants to send a mail to a client. The mail is shown in full, with the buttons Don’t send and Send." loading="lazy"></picture><figcaption>Sending is off until you switch it on. Then you see the whole mail before it goes out, and your yes counts for this one mail.</figcaption></figure>
+<figure id="accounts-5"><picture><img src="./shots/connections-new-file.webp" width="816" height="391" alt="A card in the chat: an agent wants to create the Google Sheet Budget 2027. Its rows are shown, with the buttons Don’t allow and Allow once." loading="lazy"></picture><figcaption>Agents can create Google Docs, Sheets and presentations once you allow it. You see each file before it is made.</figcaption></figure>
+<figure id="accounts-6"><picture><img src="./shots/connections-chat.webp" width="1535" height="410" alt="A card in the chat: Your agent would like to use Gmail, with the buttons Not now and Connect Gmail." loading="lazy"></picture><figcaption>When an agent needs a service that isn’t connected, it shows a card and waits. Once you have signed in, it goes on by itself.</figcaption></figure>
+</div>
+</div>
+
+
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="care" aria-labelledby="care-name">
+<div class="title"><h2 id="care-name">Shared accounts</h2>
+<p>You see whose sign-in an account uses, and what needs you.</p></div>
+<div class="body">
+
+
+
+<div class="slides" role="group" aria-label="Shared accounts in pictures">
+<ul class="names">
+<li><a href="#care-1" aria-current="true">Needs you</a></li>
+<li><a href="#care-2">Take over</a></li>
+<li><a href="#care-3">Disconnect</a></li>
+</ul>
+<div class="track" tabindex="0" role="group" aria-label="Pictures">
+<figure id="care-1"><picture><source media="(max-width: 640px)" srcset="./shots/m-connections-needs-you.webp" width="1200" height="1027"><img src="./shots/d-connections-needs-you.webp" width="1960" height="1307" alt="Connections in Pi. At the top, under Needs you: Google Calendar with an expired sign-in, and two shared accounts to take over. Below are the accounts only for Mia and those shared with the team." loading="lazy"></picture><figcaption>Expired sign-ins and shared accounts that wait for someone are at the top, with the button that helps. The others show when agents last used them.</figcaption></figure>
+<figure id="care-2"><picture><img src="./shots/connections-paused.webp" width="1434" height="956" alt="A shared Google Drive account, paused because the person who signed in left this Pi, with the buttons Take over and Disconnect and its rules below." loading="lazy"></picture><figcaption>When the person who signed in is removed from your Pi, the account pauses. Someone else takes it over, and its rules stay.</figcaption></figure>
+<figure id="care-3"><picture><img src="./shots/connections-disconnect.webp" width="1500" height="1000" alt="The question whether to disconnect office@northlight.example, with two chats that used it and two more that Mia can’t open." loading="lazy"></picture><figcaption>Before you disconnect a shared account, you see which chats used it in the last 7 days.</figcaption></figure>
+</div>
+</div>
+
+<div class="facts">
+<h3>Good to know</h3>
+<dl><div><dt>Who signed in</dt><dd>Every shared account says whose sign-in agents work with.</dd></div>
+<div><dt>A pause when someone leaves</dt><dd>The sign-in of a person you remove is deleted. Agents can’t use the account until an Editor or Admin takes it over, with the same account or another one.</dd></div>
+<div><dt>A hint when access ends</dt><dd>If someone only loses access to the place, the account goes on, and Editors are told.</dd></div>
+<div><dt>Clear from the start</dt><dd>Before you sign in, the page says what agents may do with the new account at first.</dd></div></dl>
+</div>
+
+
+
+
+
+</div>
+</section>
+<section class="topic" id="connections" aria-labelledby="connections-name">
+<div class="title"><h2 id="connections-name">The plugin</h2>
+<p>Its page has every step, the rules and how other plugins use it.</p></div>
+<div class="body">
+
+
+
+
+
+
+
+
+
+
+<ul class="rows">
+<li>
+<svg class="icon" width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg>
+<div class="what"><h3><a href="connections/">Connections</a></h3>
+<p>Gmail, Google Drive, Outlook, OneDrive, Notion, Slack, Executor, Composio and other services for Pi's agents. Each account belongs to you alone unless you share it, and you decide what agents may do with it.</p></div>
+</li>
+</ul>
+</div>
+</section>
+
+<p class="about code">The code is on GitHub in <a href="https://github.com/matthias/pi-roam-connections">matthias/pi-roam-connections</a>. Questions and bugs go to the <a href="https://github.com/matthias/pi-roam-connections/issues">issues</a> there.</p>
+</div>
+<section class="wrap more" aria-labelledby="more-name">
+<h2 id="more-name">More for your Pi</h2>
+<ul>
+<li><a href="../pi-roam-wizards-themes/"><span class="figure" data-figure="drop" style="--size: 130px" aria-hidden="true"><img src="./figures/drop.webp" width="130" height="130" alt=""></span><h3>Themes</h3><p>Colors, styles, fonts, backgrounds and an avatar for Pi, and order in the sidebar.</p><span class="inside" aria-hidden="true"><span class="logo" style="background: #102f7f"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#fd6d3b"/></svg></span><span class="logo" style="background: #3d0e82"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#fcb52c"/></svg></span><span class="logo" style="background: #710045"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#38deda"/></svg></span><span class="logo" style="background: #014551"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#ff8162"/></svg></span><span class="logo" style="background: #781c00"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#a2cfff"/></svg></span><span class="logo" style="background: #edf2ea"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#2c5a48"/></svg></span></span></a></li>
+<li><a href="../plugins-for-pi/"><span class="figure" data-figure="round" style="--size: 130px" aria-hidden="true"><img src="./figures/round.webp" width="130" height="130" alt=""></span><h3>Plugin Directory</h3><p>Search, check and install plugins without leaving Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M240-144q-20.4 0-34.2-13.8Q192-171.6 192-192v-24h-48v-168q0-20.4 13.8-34.2Q171.6-432 192-432h36v-240q2-60 43-102t101-42q60 0 102 42t42 102v384q0 29.7 21 50.85Q558.01-216 587.5-216q29.5 0 50.5-21t22-51v-240h-36q-19.97 0-33.49-14Q577-556 576-576v-168h48v-24q0-20.4 13.8-34.2Q651.6-816 672-816h48q20.4 0 34.2 13.8Q768-788.4 768-768v24h48v168q0 20.4-13.8 34.2Q788.4-528 768-528h-36v240q-2 60-43 102t-101 42q-60 0-102-42t-42-102v-384q0-29.7-21-50.85Q401.99-744 372.5-744q-29.5 0-50.5 21t-22 51v240h36q19.98 0 33.49 14Q383-404 384-384v168h-48v24q0 20.4-13.8 34.2Q308.4-144 288-144h-48Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M216-96q-29.7 0-50.85-21.5Q144-139 144-168v-528q0-29 21.15-50.5T216-768h72v-96h72v96h240v-96h72v96h72q29.7 0 50.85 21.5Q816-725 816-696v528q0 29-21.15 50.5T744-96H216Zm0-72h528v-360H216v360Zm0-432h528v-96H216v96Zm0 0v-96 96Zm264.21 216q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 144q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Z"/></svg></svg></span></a></li>
+<li><a href="../open-things/"><span class="figure" data-figure="oval" style="--size: 130px" aria-hidden="true"><img src="./figures/oval.webp" width="130" height="130" alt=""></span><h3>Open Things</h3><p>Agents make decks, reports, spreadsheets, dashboards and Office files in Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M336-240h288v-72H336v72Zm0-144h288v-72H336v72ZM263.72-96Q234-96 213-117.15T192-168v-624q0-29.7 21.15-50.85Q234.3-864 264-864h312l192 192v504q0 29.7-21.16 50.85Q725.68-96 695.96-96H263.72ZM528-624v-168H264v624h432v-456H528ZM264-792v189-189 624-624Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#710045"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#38deda" d="M192-144v-153l498-498q11-11 24-16t27-5q14 0 27 5t24 16l51 51q11 11 16 24t5 27q0 14-5 27t-16 24L345-144H192Zm72-72h51l380-380-25-26-26-25-380 380v51Zm539-491-51-51 51 51Zm-133 85-26-25 51 51-25-26ZM564-144q61 0 120.5-35.5T744-276q0-34-15.5-56.5T679-376l-54 53q25 13 36 22.5t11 24.5q0 23-35.5 41.5T564-216q-14 0-25 11t-11 25q0 15 11 25.5t25 10.5ZM216-423l56-56q-21-5-38.5-16T216-516q0-10 17.5-22.5T301-576q79-40 105-68.5t26-63.5q0-51-37.5-79.5T298-816q-41 0-78 13.5T166-767q-9 12-8 26.5t13 23.5q11 9 26.5 7.5T222-721q13-13 33-18t43-5q31 0 46.5 10.5T360-708q0 13-16.5 26.5T269-640q-70 34-97.5 61T144-516q0 29 17.5 53t54.5 40Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#014551"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#ff8162" d="M216-96q-29.7 0-50.85-21.5Q144-139 144-168v-528q0-29 21.15-50.5T216-768h72v-96h72v96h240v-96h72v96h72q29.7 0 50.85 21.5Q816-725 816-696v528q0 29-21.15 50.5T744-96H216Zm0-72h528v-360H216v360Zm0-432h528v-96H216v96Zm0 0v-96 96Zm264.21 216q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 144q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm-156 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Zm312 0q-15.21 0-25.71-10.29t-10.5-25.5q0-15.21 10.29-25.71t25.5-10.5q15.21 0 25.71 10.29t10.5 25.5q0 15.21-10.29 25.71t-25.5 10.5Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg></span></a></li>
+<li><a href="../pi-roam-move-in/"><span class="figure" data-figure="sprout" style="--size: 130px" aria-hidden="true"><img src="./figures/sprout.webp" width="130" height="130" alt=""></span><h3>Move in</h3><p>Brings your projects and chats from Claude Code, Cowork and Codex into Pi.</p><span class="inside" aria-hidden="true"><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#781c00"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#a2cfff" d="M168-192q-29 0-50.5-21.5T96-264v-432q0-29.7 21.5-50.85Q139-768 168-768h216l96 96h312q29.7 0 50.85 21.15Q864-629.7 864-600v336q0 29-21.15 50.5T792-192H168Zm0-72h624v-336H450l-96-96H168v432Zm0 0v-432 432Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#102f7f"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fd6d3b" d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q63 0 120 19t105 54l-52 52q-37-26-81-39.5T480-792q-130 0-221 91t-91 221q0 130 91 221t221 91q130 0 221-91t91-221q0-21-3-41.5t-8-40.5l57-57q13 32 19.5 67t6.5 72q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm-55-211L264-468l52-52 110 110 387-387 51 51-439 439Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460ZM264-288q47 0 92 12t88 30v-454q-42-22-87-33t-93-11q-37 0-73.5 6.5T120-716v452q35-13 71-18.5t73-5.5Zm252 42q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52ZM283-495Z"/></svg></svg><svg class="icon" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg></span></a></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<ul>
+<li><a href="./">Connections</a></li>
+<li><a href="./../pi-roam-wizards-themes/">Themes</a></li>
+<li><a href="./../plugins-for-pi/">Plugin Directory</a></li>
+<li><a href="./../open-things/">Open Things</a></li>
+<li><a href="./../pi-roam-move-in/">Move in</a></li>
+</ul>
+<p>Pi and Pi Roam are made by <a href="https://pi.dev/roam">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="./copy.js" defer></script>
+<script src="./slides.js" defer></script>
+<script src="./figures.js" defer></script>
+</body>
+</html>

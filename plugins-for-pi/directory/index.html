@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin Directory for Pi Roam</title>
+<meta name="description" content="Find, check and install Pi Roam plugins, by yourself or with an agent.">
+<link rel="canonical" href="https://matthias.github.io/plugins-for-pi/directory/">
+<meta property="og:title" content="Plugin Directory for Pi Roam">
+<meta property="og:description" content="Find, check and install Pi Roam plugins, by yourself or with an agent.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthias.github.io/plugins-for-pi/directory/">
+<meta property="og:image" content="https://matthias.github.io/plugins-for-pi/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Plugin Directory in Pi Roam: a search field, categories, trending plugins and topics.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../" aria-label="Matthias, all plugins"><img src="../favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<nav aria-label="Site">
+<a href="../../">All plugins</a>
+<a href="../../pi-roam-connections/">Connections</a>
+<a href="../../pi-roam-wizards-themes/">Themes</a>
+<a href="../" aria-current="true">Directory</a>
+<a href="../../open-things/">Things</a>
+<a href="../../pi-roam-move-in/">Move in</a>
+<a class="github" href="https://github.com/matthias/plugins-for-pi">GitHub</a>
+</nav>
+</div></header>
+<main class="wrap plugin">
+<p class="back"><a href="../#directory">Plugin Directory: The plugin</a></p>
+<div class="head"><svg class="icon" width="104" height="104" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3d0e82"/><svg x="8" y="8" width="24" height="24" viewBox="0 -960 960 960"><path fill="#fcb52c" d="M765-144 526-383q-30 22-65.79 34.5-35.79 12.5-76.18 12.5Q284-336 214-406t-70-170q0-100 70-170t170-70q100 0 170 70t70 170.03q0 40.39-12.5 76.18Q599-464 577-434l239 239-51 51ZM384-408q70 0 119-49t49-119q0-70-49-119t-119-49q-70 0-119 49t-49 119q0 70 49 119t119 49Z"/></svg></svg><div><h1>Plugin Directory</h1>
+<p class="says">Find, check and install Pi Roam plugins, by yourself or with an agent.</p></div></div>
+<div class="sides">
+<article class="prose">
+<picture><source media="(max-width: 640px)" srcset="../shots/m-directory-start.webp" width="860" height="1240"><img src="../shots/d-directory-start.webp" width="1960" height="1327" alt="The Plugin Directory in Pi: a search field, buttons for thirteen categories, four trending plugins, and the topic A tidier sidebar with four more." loading="lazy"></picture>
+
+
+<h2 id="install">Install</h2>
+<fieldset class="tabs"><legend>Ways to install</legend>
+<label><input type="radio" name="way" checked>In Pi</label>
+<label><input type="radio" name="way">Terminal</label>
+<div class="panel"><div class="command"><code tabindex="0">git:github.com/matthias/plugins-for-pi</code><button type="button" data-copy="git:github.com/matthias/plugins-for-pi" aria-label="Copy the address">Copy</button></div>
+<p>In Pi, press Cmd+K, type “plugins”, choose Add plugin and paste it. Press Look up, then Install.</p>
+<p>It needs git. On a Mac without Apple’s Command Line Tools, run <code>xcode-select --install</code> in Terminal first.</p></div>
+<div class="panel"><div class="command"><code tabindex="0">pi-roam plugin install git:github.com/matthias/plugins-for-pi</code><button type="button" data-copy="pi-roam plugin install git:github.com/matthias/plugins-for-pi" aria-label="Copy the command">Copy</button></div>
+<p>It needs git.</p></div>
+</fieldset>
+
+<h2>What it does</h2>
+<ul>
+<li><strong>Search by what you want to do</strong>, with suggestions while you type (“@” finds authors), or browse by category, by topic, by new and by stars.</li>
+<li><strong>See the basic checks first:</strong> what a program found in the code, and what the plugin can reach.</li>
+<li><strong>Install through Pi:</strong> Pi looks the plugin up, shows what is in it, and installs it when you press Install. Plugins that sit in a folder of a larger repository are downloaded at the commit the directory checked.</li>
+<li><strong>Fly through the map:</strong> every plugin with a picture, grouped by category. Choose one, open its details and install it.</li>
+<li><strong>Agents can search too:</strong> ask in a chat for “a plugin that reviews pull requests”. The two tools only read. Switch them off under Settings, Plugin Directory.</li>
+</ul>
+<p>Only owners of a Pi see the plugin. Open it from Home, with “Find plugins” in Pi’s Settings (below Plugins), with the search at the top of the Plugins page, or with ⌘K and “Open Plugin Directory”.</p>
+<h2>What it sends</h2>
+<p>Your Pi’s server asks plugins-for-pi.directory for searches, suggestions while you type, plugins and pictures. Searches aren’t stored. The map is a page of the site: when you open it, your browser loads it from there directly.</p>
+<p>Counting installs is off. If you say yes, each install and removal in the plugin sends the plugin’s id, its version, and which of the two it was. The site adds that to a daily total. It gets no name and no number for you or your Pi. Plugins you open count as opened, also as a daily total: see the <a href="https://plugins-for-pi.directory/privacy">privacy page</a>. You can stop it at the bottom of the plugin.</p>
+<h2>Needs</h2>
+<p>Pi Roam 1.12 or newer and git. Some plugins need npm as well.</p>
+<p>An independent project, not made by Earendil, the makers of Pi.</p>
+
+</article>
+<aside aria-label="Facts"><dl>
+
+<div><dt>Version</dt><dd>0.4.1</dd></div>
+<div><dt>Needs</dt><dd>Pi Roam 1.12 or newer</dd></div>
+<div><dt>Licence</dt><dd>MIT</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/matthias/plugins-for-pi">matthias/plugins-for-pi</a></dd></div>
+
+</dl></aside>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<ul>
+<li><a href="../../pi-roam-connections/">Connections</a></li>
+<li><a href="../../pi-roam-wizards-themes/">Themes</a></li>
+<li><a href="../">Plugin Directory</a></li>
+<li><a href="../../open-things/">Open Things</a></li>
+<li><a href="../../pi-roam-move-in/">Move in</a></li>
+</ul>
+<p>Pi and Pi Roam are made by <a href="https://pi.dev/roam">Earendil</a>. We’re a separate company that makes plugins for Pi Roam. <a href="https://engenty.ai/imprint">Imprint</a></p>
+</div></footer>
+<script src="../copy.js" defer></script>
+</body>
+</html>
