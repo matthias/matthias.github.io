@@ -626,6 +626,7 @@ export const PAGES = [
 				id: "work",
 				name: "From request to file",
 				text: "You ask in a chat. What you get is a file you can go on with.",
+				video: { name: "open-things", width: 1920, height: 1080, sound: true, says: "A deck from a mail, a change in Excel, a copy in Google Drive. With sound.", alt: "An agent looks up a mail and makes a deck beside the chat. It changes the hours in an Excel file, and the changed cells are marked. The page Things opens with files in several formats, and a spreadsheet is saved to Google Drive." },
 				slides: [
 					{ name: "Beside a chat", text: "Open a chat next to the file. You see what the agent changes while it works.", picture: picture("things-excel", 1960, 1165, undefined, "A chat beside an Excel file. The agent has raised the hours of the workshop from 16 to 24, and the cells that changed are marked.") },
 					{ name: "Things", text: "All your files on one page, each with a preview.", picture: picture("things-things", 1960, 1225, undefined, "The page Things in Pi with previews of slides, an Excel file, a whiteboard, a Word file, a doc, a sheet and a poster.") },

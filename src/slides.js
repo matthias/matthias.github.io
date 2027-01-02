@@ -47,9 +47,9 @@ for (const show of document.querySelectorAll(".slides")) {
 	names[0].closest("ul").append(arrows);
 }
 
-// A film plays once when it comes into view, unless the person wants less motion.
+// A film without sound plays once when it comes into view, unless the person wants less motion.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-	for (const film of document.querySelectorAll(".video video"))
+	for (const film of document.querySelectorAll(".video video[muted]"))
 		new IntersectionObserver(
 			([entry], watch) => {
 				if (!entry.isIntersecting) return;

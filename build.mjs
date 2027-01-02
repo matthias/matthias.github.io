@@ -285,8 +285,8 @@ ${slides.map((slide, i) => `<figure id="${id}-${i + 1}">${shot(slide.picture, ".
 </div>
 </div>`;
 
-/** A short film without sound. `src/slides.js` starts it once it is in view. */
-const video = ({ name, width, height, says, alt }) => `<figure class="video"><video src="./videos/${name}.mp4" poster="./shots/${name}-video.webp" width="${width}" height="${height}" controls muted playsinline preload="none" aria-label="${esc(alt)}"></video>
+/** A short film. Without sound, `src/slides.js` starts it once it is in view; one with `sound` waits for the person. */
+const video = ({ name, width, height, says, alt, sound }) => `<figure class="video"><video src="./videos/${name}.mp4" poster="./shots/${name}-video.webp" width="${width}" height="${height}" controls${sound ? "" : " muted"} playsinline preload="none" aria-label="${esc(alt)}"></video>
 <figcaption>${esc(says)}</figcaption></figure>`;
 
 /** The services an agent can work with, in groups, with their logos. */
