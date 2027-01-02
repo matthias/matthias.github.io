@@ -518,6 +518,41 @@ picture img {
 	margin-top: 16px;
 }
 
+/* The overview: a card for each page, with its picture. */
+.all {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 40px 32px;
+	padding-block: 88px;
+	list-style: none;
+}
+.all a {
+	display: block;
+	height: 100%;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	color: inherit;
+	text-decoration: none;
+}
+.all a:hover h2 {
+	text-decoration: underline;
+}
+.all img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-bottom: 1px solid var(--line);
+}
+.all h2 {
+	padding: 20px 24px 0;
+	color: var(--link);
+	font-size: 24px;
+}
+.all p {
+	padding: 4px 24px 24px;
+}
+
 /* Looks over the edge of its card. */
 .more .figure {
 	position: absolute;
@@ -914,6 +949,11 @@ aside dd {
 	.more ul {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	.all {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+		padding-block: 56px 64px;
+	}
 	.more a {
 		padding-right: 100px;
 	}
@@ -1033,9 +1073,12 @@ aside dd {
 	.top nav {
 		gap: 16px;
 	}
-	.brand span,
 	.github {
 		display: none !important;
+	}
+	/* However many there are: all of them are one tap away, and the one that is open. */
+	.top nav a:not(:first-child, [aria-current]) {
+		display: none;
 	}
 }
 

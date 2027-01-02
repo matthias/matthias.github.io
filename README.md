@@ -4,6 +4,8 @@ A small site on GitHub Pages about our plugins for Pi Roam: a page for each repo
 
 The texts about a plugin are its README. `src/plugins.mjs` has the words of the pages, and says which plugins are listed, in which topic, and with which picture. The figures in `figures` are drawn in the browser; `assets/figures` has still pictures of them for browsers that can't. `src/icons.mjs` has the icon each plugin has in Pi, in the colours of a wizards theme: a new plugin needs its icon there.
 
+The start of the site lists all of them, with the pictures from `assets/previews`. On a phone the menu has only the start and the open page.
+
 `ON` in `src/plugins.mjs` switches each repository on or off. What is off has no page and isn't mentioned on the others; the build stops when it still is.
 
 ```bash
@@ -20,7 +22,7 @@ This writes the site to `dist`, with a folder for each repository that is comple
 
 GitHub can only build the site when every repository on it is public. Until then build it here, and `sh deploy.sh` puts `dist` on the branch `gh-pages`, which GitHub Pages serves. Later set the variable `PAGES` to `on` and let Pages build from the workflow.
 
-`assets/previews` has the picture chats and social networks show for a link, one for each repository: 1200 by 630 pixels, cut from a screenshot.
+`assets/previews` has the picture chats and social networks show for a link and the start of the site has on its cards, one for each repository and one for the start: 1200 by 630 pixels, cut from a screenshot.
 
 ## License
 

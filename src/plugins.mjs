@@ -33,6 +33,19 @@ const INVOICE = picture("invoice", 1852, 1714, undefined, "The draft for Harbour
  * `sources`. `figures`: kind, and size in pixels of the square it stands in.
  * `show`: pictures side by side that tell one story. `ask`: a request that was tried in the app.
  */
+/** The start of the site, with a card for each page below. */
+export const OVERVIEW = {
+	id: "overview",
+	name: "All plugins",
+	slug: "",
+	headline: "Plugins for Pi Roam",
+	short: "Connect your services, make files with agents, change how Pi looks and find more plugins.",
+	preview: "The plugins for Pi Roam on this site, each with a picture.",
+	lead: "Connect your services, make files with agents, change how Pi looks and find more plugins. Each one installs on its own and is open source.",
+	figures: [["round", 200], ["bean", 170]],
+	topics: [],
+};
+
 export const PAGES = [
 	{
 		id: "apps",

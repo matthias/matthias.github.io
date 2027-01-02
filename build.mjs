@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { icon } from "./src/icons.mjs";
 import { DRIVE, GMAIL } from "./src/logos.mjs";
-import { ON, PAGES, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
+import { ON, OVERVIEW, PAGES, RELEASED, ROAM, SITE } from "./src/plugins.mjs";
 
 const ROOT = fileURLToPath(new URL("./", import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -194,10 +194,13 @@ function html(plugin, page, needs) {
 		.replaceAll("</table>", "</table></div>");
 }
 
+/** Where a page of this site is. */
+const placeOf = (page) => (page === OVERVIEW ? SITE : `${SITE}${page.slug}/`);
+
 /** What chats and social networks show for a link: a picture of the repository's plugins. They need its whole address. */
 const shared = (page, path) => `<meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}${page.slug}/${path}">
-<meta property="og:image" content="${SITE}${page.slug}/preview.jpg">
+<meta property="og:url" content="${placeOf(page)}${path}">
+<meta property="og:image" content="${placeOf(page)}preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(page.preview)}">
@@ -205,7 +208,7 @@ const shared = (page, path) => `<meta property="og:type" content="website">
 
 /** `up` leads to the folder of the page's repository, `current` says whether this is its own page. */
 function frame({ page, title, description, path, up, current, body }) {
-	const to = (other) => (other === page ? up : `${up}../${other.slug}/`);
+	const to = (other) => (other === page ? up : page === OVERVIEW ? `${up}${other.slug}/` : other === OVERVIEW ? `${up}../` : `${up}../${other.slug}/`);
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -213,7 +216,7 @@ function frame({ page, title, description, path, up, current, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${page.slug}/${path}">
+<link rel="canonical" href="${placeOf(page)}${path}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${shared(page, path)}
@@ -223,9 +226,9 @@ ${shared(page, path)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="${to(pages[0])}" aria-label="Matthias"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
+<a class="brand" href="${to(OVERVIEW)}" aria-label="Matthias, all plugins"><img src="${up}favicon.svg" width="30" height="30" alt=""><span>Matthias</span></a>
 <nav aria-label="Site">
-${pages.map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.menu ?? one.name)}</a>`).join("\n")}
+${[OVERVIEW, ...pages].map((one) => `<a href="${to(one)}"${one === page ? ` aria-current="${current ? "page" : "true"}"` : ""}>${esc(one.menu ?? one.name)}</a>`).join("\n")}
 ${RELEASED[page.id] ? `<a class="github" href="${page.url}">GitHub</a>` : ""}
 </nav>
 </div></header>
@@ -320,6 +323,29 @@ const more = (others) => `<section class="wrap more" aria-labelledby="more-name"
 ${others.map((one) => `<li><a href="../${one.slug}/">${figure(one.figures.at(-1)[0], 130)}<h3>${esc(one.name)}</h3><p>${esc(one.short)}${RELEASED[one.id] ? "" : " Not released yet."}</p><span class="inside" aria-hidden="true">${INSIDE[one.id](one)}</span></a></li>`).join("\n")}
 </ul>
 </section>`;
+
+/** The start of the site: every repository with its picture, as many as there are. */
+const overview = () =>
+	frame({
+		page: OVERVIEW,
+		title: OVERVIEW.headline,
+		description: OVERVIEW.short,
+		path: "",
+		up: "./",
+		current: true,
+		body: `<main>
+<section class="intro"><div class="wrap">
+<div class="words">
+<h1>${esc(OVERVIEW.headline)}</h1>
+<p>${esc(OVERVIEW.lead)}</p>
+</div>
+<div class="figures">${OVERVIEW.figures.map(([kind, size]) => figure(kind, size)).join("")}</div>
+</div></section>
+<ul class="wrap all">
+${pages.map((one) => `<li><a href="./${one.slug}/"><img src="./${one.slug}/preview.jpg" width="1200" height="630" alt=""><h2>${esc(one.name)}</h2><p>${esc(one.short)}${RELEASED[one.id] ? "" : " Not released yet."}</p></a></li>`).join("\n")}
+</ul>
+</main>`,
+	});
 
 function home(page) {
 	const others = pages.filter((one) => one !== page);
@@ -416,10 +442,11 @@ ${beside.length ? `<div><dt>See also</dt><dd>${beside.map((other) => `<a href=".
 }
 
 rmSync(DIST, { recursive: true, force: true });
-for (const page of pages) {
+// The overview is the bare address, the others are folders in it.
+for (const page of [OVERVIEW, ...pages]) {
 	const to = join(DIST, page.slug);
-	const files = new Map([["index.html", home(page)]]);
-	for (const plugin of pluginsOf(page)) files.set(`${plugin.id}/index.html`, detail(plugin, page));
+	const files = new Map([["index.html", page === OVERVIEW ? overview() : home(page)]]);
+	for (const plugin of page === OVERVIEW ? [] : pluginsOf(page)) files.set(`${plugin.id}/index.html`, detail(plugin, page));
 	mkdirSync(join(to, "fonts"), { recursive: true });
 	for (const [name, text] of files) {
 		// What an off repository is called must not be read anywhere: say it differently above, or in `INSTEAD`.
@@ -443,12 +470,7 @@ for (const page of pages) {
 			join(ROOT, `node_modules/@fontsource-variable/${font}/files/${font}-latin-wght-normal.woff2`),
 			join(to, `fonts/${font}.woff2`),
 		);
-	console.log(`${page.slug}: ${files.size - 1} plugins`);
+	console.log(`${page.slug || "overview"}: ${files.size - 1} plugins`);
 }
-// The bare address leads to the first page.
-writeFileSync(
-	join(DIST, "index.html"),
-	`<!doctype html>\n<meta charset="utf-8">\n<title>Matthias</title>\n<meta property="og:title" content="${esc(pages[0].headline)}">\n<meta property="og:description" content="${esc(pages[0].short)}">\n${shared(pages[0], "")}\n<meta http-equiv="refresh" content="0; url=./${pages[0].slug}/">\n<a href="./${pages[0].slug}/">${esc(pages[0].headline)}</a>\n`,
-);
 // GitHub Pages serves the files as they are.
 writeFileSync(join(DIST, ".nojekyll"), "");
